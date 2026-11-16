@@ -1,0 +1,30 @@
+{
+  "summary": "Frontend testing of new Books feature (BooksIndex + BookReader + Nav/Footer links). Tested nav, 3D book mockup, card navigation, reader deep-link, text indexability, contents jump, progress bar, illustrations, end CTA, mobile layout, regressions. 9/10 scenarios pass fully; 1 minor issue with contents jump landing precision.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BookReader - Contents jump", "issue": "Clicking contents-chapter-N (tested #8) scrolls partway (~60000px) but lands 5116px short of the chapter. A direct window.__lenis.scrollTo call (after letting page settle) lands exactly at offset -72. Root cause: at click time, images/inline illustrations below are still loading/laying out, so Lenis targets the pre-layout y. Chapter-8 ends up well below viewport. Calling scrollToId a second time (or after page fully settles) works correctly. Repro: open /books/slow-days-and-quiet-weeks fresh, immediately click contents-chapter-8 — chapter heading does not appear in viewport.", "selector": "[data-testid='contents-chapter-8']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing (pre-existing, not from this iteration)", "issues": ["12 console errors: SVG <line> attribute x2: Expected length, \"undefined\" — appears on /, /books, /books/slow-days-... Likely a decorative SVG with uninitialized coords. Non-blocking but noisy; recommend main agent inspect SVG line renderers (hero/section background?) for undefined x2 prop."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix contents jump precision: in BookReader, either (a) call scrollToId twice (once on click, once after a short timeout) OR (b) wait for images in the target chapter to load before computing offset OR (c) use requestAnimationFrame-based retry until getBoundingClientRect stabilises OR (d) set explicit width/height on all illustration <img> to prevent layout shift as they load.",
+    "Investigate SVG line 'x2 undefined' console errors on all pages — a chart/decorative component is rendering a <line> with no x2 prop."
+  ],
+  "critical_code_review_comments": [
+    "Illustration <img> likely lacks explicit width/height attributes, causing layout shift during lazy image load and breaking anchor scroll targeting.",
+    "scrollToId uses el.scrollIntoView fallback which doesn't respect -72 offset — minor, Lenis is present so fallback rarely hit."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (not tested per request)", "frontend": "90%"},
+  "test_credentials": "none needed (public pages)",
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Verified: nav-link-books (desktop) + nav-link-books-mobile work; /books renders book-3d + book-card-link navigates to /books/slow-days-and-quiet-weeks; reader renders reader-letter, reader-progress-bar (scaleX grows 0 -> 0.5 at mid), 233KB of indexable text in DOM ('carefully' + 'neighbourhood' both present), illus-p7 and illus-p36 both have naturalWidth=1100; reader-cta-become navigates to / and scrolls to #become (lands at y=72 matching -72 offset); SPA deep-link to /books/slow-days-and-quiet-weeks works; no horizontal overflow on 375px for either page. Only failure: contents-chapter-8 click scrolls too short because page layout shifts as images load (see action_items).",
+  "rca of the issue": "Contents jump target computed at click time, but DOM height grows afterwards as unlit illustration <img>s load, so the target chapter moves further down and the Lenis tween lands early. Fix by adding explicit image dimensions or re-triggering scrollTo after images settle."
+}

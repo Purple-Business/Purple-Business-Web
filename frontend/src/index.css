@@ -1,0 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: "Gilroy";
+    src: url("./fonts/gilroy-semibold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gilroy";
+    src: url("./fonts/gilroy-bold.ttf") format("truetype");
+    font-weight: 700 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 240 5% 5%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45.1%;
+        --accent: 0 0% 95%;
+        --accent-foreground: 240 5% 10%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 240 5% 5%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: "Gilroy", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection {
+        background: #0B0812;
+        color: #fff;
+    }
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+html,
+body {
+    overflow-x: clip;
+}
+
+@keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.animate-marquee-x {
+    animation: marquee-x 48s linear infinite;
+}
+
+@keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-float-soft {
+    animation: float-soft 5s ease-in-out infinite;
+}
+
+/* ---- 3D book mockup ---- */
+.book-scene {
+    perspective: 1400px;
+}
+.book3d {
+    position: relative;
+    width: min(280px, 60vw);
+    aspect-ratio: 900 / 1151;
+    transform-style: preserve-3d;
+    transform: rotateY(-26deg) rotateX(3deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.book-scene:hover .book3d {
+    transform: rotateY(-9deg) rotateX(1deg) translateY(-10px);
+}
+.book3d-face {
+    position: absolute;
+    inset: 0;
+}
+.book3d-front {
+    transform: translateZ(16px);
+    border-radius: 4px 14px 14px 4px;
+    overflow: hidden;
+    box-shadow: inset 6px 0 14px rgba(0, 0, 0, 0.22);
+}
+.book3d-front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.book3d-back {
+    transform: translateZ(-16px);
+    border-radius: 14px 4px 4px 14px;
+    background: #1c1310;
+}
+.book3d-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: 32px;
+    transform: translateX(50%) rotateY(-90deg);
+    background: linear-gradient(to right, #150e0b, #33231b 55%, #150e0b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.book3d-spine span {
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e8dcc8;
+    white-space: nowrap;
+}
+.book3d-pages {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 100%;
+    width: 30px;
+    transform: translateX(-50%) rotateY(90deg);
+    background: repeating-linear-gradient(to right, #f6f1e7 0 2px, #d8d0bf 2px 3px);
+    border-radius: 0 2px 2px 0;
+}
+
+/* ---- book reader typography ---- */
+.reader-p {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 1.125rem;
+    line-height: 1.95;
+    color: #2b251f;
+    margin-top: 1.75rem;
+}
+@media (min-width: 640px) {
+    .reader-p {
+        font-size: 1.1875rem;
+    }
+}
+.reader-drop::first-letter {
+    font-family: "Gilroy", sans-serif;
+    font-weight: 800;
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.82;
+    padding-right: 0.14em;
+    padding-top: 0.08em;
+    color: #0b0812;
+}
+
+/* ---- stickman walking limbs ---- */
+.stickman-limb {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+}
+@keyframes stickman-swing-a {
+    0%, 100% { transform: rotate(20deg); }
+    50% { transform: rotate(-20deg); }
+}
+@keyframes stickman-swing-b {
+    0%, 100% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+}
+.stickman-swing-a {
+    animation: stickman-swing-a 0.55s ease-in-out infinite;
+}
+.stickman-swing-b {
+    animation: stickman-swing-b 0.55s ease-in-out infinite;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
