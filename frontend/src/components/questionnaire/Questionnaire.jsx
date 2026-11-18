@@ -74,7 +74,13 @@ import {
     AlignLeft,
     FileEdit,
     ShoppingCart,
-    Contact
+    Contact,
+    Video,
+    IndianRupee,
+    Landmark,
+    BarChart3,
+    EyeOff,
+    FlaskConical
 } from "lucide-react";
 
 // The 10 main categories from the Figma overview screen
@@ -236,6 +242,20 @@ export default function Questionnaire() {
         selectedTools: ["whatsapp-business", "google-business"]
     });
 
+    // Module 9: People multi-step state (1 to 2)
+    const [peopleStep, setPeopleStep] = useState(1);
+    const [peopleData, setPeopleData] = useState({
+        teamSize: "2-5",
+        helpAreas: ["building-website", "ads-marketing"]
+    });
+
+    // Module 10: Finance multi-step state (1 to 2)
+    const [financeStep, setFinanceStep] = useState(1);
+    const [financeData, setFinanceData] = useState({
+        monthlyProfit: "1-5-lakh",
+        marketingBudget: "5000-10000"
+    });
+
     const [completedMap, setCompletedMap] = useState({
         "business-basics": false,
         "customers": false,
@@ -244,7 +264,9 @@ export default function Questionnaire() {
         "goals-metrics": false,
         "operations": false,
         "technology": false,
-        "tools-systems": false
+        "tools-systems": false,
+        "people": false,
+        "finance": false
     });
 
     const completedCount = Object.values(completedMap).filter(Boolean).length;
@@ -268,6 +290,10 @@ export default function Questionnaire() {
             setTechnologyStep(1);
         } else if (cat.id === "tools-systems") {
             setToolsStep(1);
+        } else if (cat.id === "people") {
+            setPeopleStep(1);
+        } else if (cat.id === "finance") {
+            setFinanceStep(1);
         }
     };
 
@@ -317,6 +343,29 @@ export default function Questionnaire() {
         setCompletedMap(prev => ({ ...prev, "tools-systems": true }));
         setActiveCategory(null);
         setToolsStep(1);
+    };
+
+    const handleFinishPeople = () => {
+        setCompletedMap(prev => ({ ...prev, "people": true }));
+        setActiveCategory(null);
+        setPeopleStep(1);
+    };
+
+    const handleFinishFinance = () => {
+        setCompletedMap(prev => ({ ...prev, "finance": true }));
+        setActiveCategory(null);
+        setFinanceStep(1);
+    };
+
+    const toggleHelpArea = (id) => {
+        setPeopleData(prev => {
+            const exists = prev.helpAreas.includes(id);
+            if (exists) {
+                return { ...prev, helpAreas: prev.helpAreas.filter(a => a !== id) };
+            } else {
+                return { ...prev, helpAreas: [...prev.helpAreas, id] };
+            }
+        });
     };
 
     const toggleTool = (id) => {
@@ -782,6 +831,182 @@ export default function Questionnaire() {
             title: "Other",
             subtitle: "Bespoke or alternative tools",
             icon: MoreHorizontal
+        }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 9 Data: People (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const teamSizeOptions = [
+        {
+            id: "just-me",
+            title: "Just me",
+            subtitle: "Solo founder / independent operator",
+            icon: User
+        },
+        {
+            id: "2-5",
+            title: "2–5",
+            subtitle: "Small close-knit core team",
+            icon: Users
+        },
+        {
+            id: "6-10",
+            title: "6–10",
+            subtitle: "Growing team with emerging department leads",
+            icon: Users
+        },
+        {
+            id: "11-25",
+            title: "11–25",
+            subtitle: "Established workforce with structured management",
+            icon: Contact
+        },
+        {
+            id: "more-than-25",
+            title: "More than 25",
+            subtitle: "Multi-tiered organization with distributed teams",
+            icon: Building2
+        }
+    ];
+
+    const helpAreaOptions = [
+        {
+            id: "building-website",
+            title: "Building a website",
+            subtitle: "High-converting custom store, portfolio, or landing pages",
+            icon: Globe
+        },
+        {
+            id: "ads-marketing",
+            title: "Google Ads / Meta Ads",
+            subtitle: "High-ROI paid search, Instagram & Facebook campaigns",
+            icon: Megaphone
+        },
+        {
+            id: "social-media",
+            title: "Social media marketing",
+            subtitle: "Consistent organic presence, reels, and community engagement",
+            icon: Share2
+        },
+        {
+            id: "content-creation",
+            title: "Content creation",
+            subtitle: "Professional copywriting, visual photography, and video assets",
+            icon: Video
+        },
+        {
+            id: "sales",
+            title: "Sales",
+            subtitle: "Lead pipeline generation, conversionscripts, and B2B closing",
+            icon: TrendingUp
+        },
+        {
+            id: "daily-operations",
+            title: "Daily operations",
+            subtitle: "Automating recurring workflows, inventory, and order fulfillment",
+            icon: Settings2
+        },
+        {
+            id: "managing-employees",
+            title: "Managing employees",
+            subtitle: "Hiring, payroll alignment, role onboarding, and delegation SOPs",
+            icon: UserCheck
+        },
+        {
+            id: "other-help",
+            title: "Other",
+            subtitle: "Custom challenges or specialized industry advisory",
+            icon: MoreHorizontal
+        }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 10 Data: Finance (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const monthlyProfitOptions = [
+        {
+            id: "below-50k",
+            title: "Below ₹50,000",
+            subtitle: "Early-stage or break-even operations",
+            icon: IndianRupee
+        },
+        {
+            id: "50k-1lakh",
+            title: "₹50,000–₹1 lakh",
+            subtitle: "Steady baseline profitability",
+            icon: ArrowRight
+        },
+        {
+            id: "1-5-lakh",
+            title: "₹1–5 lakh",
+            badge: "CURRENT",
+            subtitle: "Consistent growth with healthy operating margin",
+            icon: TrendingUp
+        },
+        {
+            id: "5-10-lakh",
+            title: "₹5–10 lakh",
+            subtitle: "Established profitability and reinvestment capacity",
+            icon: Landmark
+        },
+        {
+            id: "10-25-lakh",
+            title: "₹10–25 lakh",
+            subtitle: "High-volume operations with strong cash flow",
+            icon: BarChart3
+        },
+        {
+            id: "above-25-lakh",
+            title: "Above ₹25 lakh",
+            subtitle: "Enterprise-tier commercial profitability",
+            icon: Building2
+        },
+        {
+            id: "prefer-not-say",
+            title: "Prefer not to say",
+            subtitle: "Skip financial disclosure for now",
+            icon: EyeOff
+        }
+    ];
+
+    const marketingBudgetOptions = [
+        {
+            id: "below-2000",
+            title: "Below ₹2,000",
+            subtitle: "Lean experimental testing and micro-budget outreach",
+            icon: FlaskConical
+        },
+        {
+            id: "2000-5000",
+            title: "₹2,000–₹5,000",
+            subtitle: "Targeted local awareness and initial ad campaigns",
+            icon: Megaphone
+        },
+        {
+            id: "5000-10000",
+            title: "₹5,000–₹10,000",
+            badge: "RECOMMENDED",
+            subtitle: "Balanced growth budget across social and search ads",
+            icon: Sparkles
+        },
+        {
+            id: "10000-25000",
+            title: "₹10,000–₹25,000",
+            subtitle: "Aggressive customer acquisition and conversion scaling",
+            icon: Rocket
+        },
+        {
+            id: "25000-plus",
+            title: "₹25,000+",
+            subtitle: "High-velocity omnichannel paid marketing campaigns",
+            icon: Wallet
+        },
+        {
+            id: "not-sure-yet",
+            title: "Not sure yet",
+            subtitle: "We will help determine your optimal budget during strategy setup",
+            icon: HelpCircle
         }
     ];
 
@@ -2838,6 +3063,406 @@ export default function Questionnaire() {
                                     </button>
                                 </div>
                             </div>
+                        </div>
+                    ) : activeCategory && activeCategory.id === "people" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO I: 9. PEOPLE STEP-BY-STEP (1 to 2)                               */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (peopleStep > 1) {
+                                            setPeopleStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        9. People
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 2 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {peopleStep} of 2
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= peopleStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* PEOPLE STEP 1 OF 2: How many people work in your business?        */}
+                            {/* ----------------------------------------------------------------- */}
+                            {peopleStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How many people work in your business, including yourself?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select your current headcount to help us tailor operational benchmarks and workflow delegation.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {teamSizeOptions.map((item) => {
+                                                const isSelected = peopleData.teamSize === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setPeopleData(prev => ({ ...prev, teamSize: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setPeopleStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* PEOPLE STEP 2 OF 2: Where do you need the most help? (Multi)      */}
+                            {/* ----------------------------------------------------------------- */}
+                            {peopleStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Where do you need the most help?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the primary operational or marketing areas where external expertise will drive the greatest impact.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {helpAreaOptions.map((item) => {
+                                                const isSelected = peopleData.helpAreas.includes(item.id);
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => toggleHelpArea(item.id)}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setPeopleStep(1)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={handleFinishPeople}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "finance" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO J: 10. FINANCE STEP-BY-STEP (1 to 2)                             */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (financeStep > 1) {
+                                            setFinanceStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        10. Finance
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 2 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {financeStep} of 2
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= financeStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* FINANCE STEP 1 OF 2: Monthly profit generation                    */}
+                            {/* ----------------------------------------------------------------- */}
+                            {financeStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Approximately how much profit does your business generate monthly?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select your average monthly net earnings to help us calibrate realistic ROI expectations and growth trajectories.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {monthlyProfitOptions.map((item) => {
+                                                const isSelected = financeData.monthlyProfit === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setFinanceData(prev => ({ ...prev, monthlyProfit: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                        {item.title}
+                                                                    </h4>
+                                                                    {item.badge && (
+                                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setFinanceStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* FINANCE STEP 2 OF 2: Marketing spend allocation                   */}
+                            {/* ----------------------------------------------------------------- */}
+                            {financeStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How much would you be comfortable spending on marketing each month?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Set your targeted monthly allocation for paid campaigns, creative production, and outreach initiatives.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {marketingBudgetOptions.map((item) => {
+                                                const isSelected = financeData.marketingBudget === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setFinanceData(prev => ({ ...prev, marketingBudget: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                        {item.title}
+                                                                    </h4>
+                                                                    {item.badge && (
+                                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setFinanceStep(1)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={handleFinishFinance}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     ) : (
                         /* ========================================================================= */
