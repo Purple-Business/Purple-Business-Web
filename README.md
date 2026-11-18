@@ -1,62 +1,63 @@
-# Purple Business 🚀
+# Purple Business
 
-An AI-powered growth platform designed for small businesses (cafés, salons, boutiques, gyms, and local services). Purple Business helps owners manage their Google Business Profile, run automated Google & Meta ads, collect and reply to Google reviews with AI, and capture waitlist leads.
+An AI-powered growth platform designed for small businesses (cafes, salons, boutiques, gyms, and local services). Purple Business helps owners manage their Google Business Profile, run automated Google and Meta ads, collect and reply to Google reviews with AI, and capture waitlist leads.
 
 Built with a Birdeye-inspired aesthetic featuring clean neutral tones, Gilroy typography, smooth animations, interactive ROI calculators, and 3D book readers.
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Architecture](#-project-architecture)
-- [Prerequisites](#-prerequisites)
-- [Quick Start Guide](#-quick-start-guide)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Architecture](#project-architecture)
+- [Prerequisites](#prerequisites)
+- [Quick Start Guide](#quick-start-guide)
   - [1. Backend Setup (FastAPI)](#1-backend-setup-fastapi)
   - [2. Frontend Setup (React)](#2-frontend-setup-react)
-- [Environment Variables](#-environment-variables)
-- [API Reference](#-api-reference)
-- [Key Pages & Routes](#-key-pages--routes)
-- [Troubleshooting & FAQs](#-troubleshooting--faqs)
+- [Environment Variables](#environment-variables)
+- [API Reference](#api-reference)
+- [Key Pages and Routes](#key-pages-and-routes)
+- [Troubleshooting and FAQs](#troubleshooting-and-faqs)
+- [License](#license)
 
 ---
 
-## ✨ Features
+## Features
 
 - **Interactive Landing Canvas**:
   - **Hero Section**: Two-column responsive hero with live waitlist counter and real-time business URL slug preview (`purplebusiness.in/<your-business>`).
   - **Video Ads Collage**: Masonry showcase of high-converting vertical and widescreen video ads.
   - **Interactive Bento Grid**: Visual mocks of customer journeys, automated review replies, and ad performance.
-  - **Growth & ROI Calculator**: Dynamic scenario sliders with multiplier presets (3×) to project revenue and customer returns.
+  - **Growth and ROI Calculator**: Dynamic scenario sliders with multiplier presets (3x) to project revenue and customer returns.
   - **Lead Capture Forms**: Instant validation for Email and WhatsApp contacts, saving leads directly to MongoDB.
 - **Interactive Book Reader (`/books`)**:
   - Built-in 3D book covers, chapter navigation, progress tracking, and reader layout for business guides.
-- **Smooth UX & Motion**:
+- **Smooth UX and Motion**:
   - Parallax and scroll reveals powered by **Framer Motion**.
   - Inertial smooth-scrolling powered by **Lenis**.
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
-- **Framework**: React 19 (via Create React App & CRACO)
+- **Framework**: React 19 (via Create React App and CRACO)
 - **Styling**: Tailwind CSS, PostCSS, Lucide React Icons
-- **Animation & Interaction**: Framer Motion, Lenis Smooth Scroll
-- **State & Data Fetching**: TanStack React Query, Axios, Sonner Toasts
+- **Animation and Interaction**: Framer Motion, Lenis Smooth Scroll
+- **State and Data Fetching**: TanStack React Query, Axios, Sonner Toasts
 - **UI Components**: Radix UI Primitives (Shadcn style)
 
 ### Backend
 - **Framework**: FastAPI (Python 3.12+)
 - **Server**: Uvicorn (ASGI)
-- **Database**: MongoDB (via Motor async driver & PyMongo)
-- **Validation**: Pydantic v2 & Email Validator
+- **Database**: MongoDB (via Motor async driver and PyMongo)
+- **Validation**: Pydantic v2 and Email Validator
 - **Testing**: Pytest
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 ```
 Purple-Business-Web/
@@ -65,22 +66,22 @@ Purple-Business-Web/
 │   ├── .env                    # Backend environment config (git-ignored)
 │   ├── pytest.ini              # Pytest configuration
 │   ├── requirements.txt        # Python backend dependencies
-│   └── server.py               # FastAPI application & MongoDB models
+│   └── server.py               # FastAPI application and MongoDB models
 ├── frontend/
 │   ├── public/                 # Static assets, logos, fonts, demo videos
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── books/          # 3D Book reader & index components
+│   │   │   ├── books/          # 3D Book reader and index components
 │   │   │   ├── site/           # Landing page sections (Hero, Nav, Compare, etc.)
 │   │   │   └── ui/             # Radix UI components (Dialog, Buttons, Forms)
 │   │   ├── data/               # Static datasets and book content
 │   │   ├── fonts/              # Gilroy custom fonts
 │   │   ├── App.js              # Routing and Lenis setup
 │   │   ├── index.css           # Global typography and design tokens
-│   │   └── index.js            # React root & QueryClient provider
+│   │   └── index.js            # React root and QueryClient provider
 │   ├── .env                    # Frontend environment config (git-ignored)
-│   ├── craco.config.js         # CRACO build & dev-server overrides
-│   ├── package.json            # Frontend dependencies & scripts
+│   ├── craco.config.js         # CRACO build and dev-server overrides
+│   ├── package.json            # Frontend dependencies and scripts
 │   └── tailwind.config.js      # Custom theme colors and borderRadius
 ├── memory/                     # PRD and product design specs
 ├── .gitignore                  # Root Git ignore rules
@@ -89,7 +90,7 @@ Purple-Business-Web/
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 Before running the project, ensure you have the following installed:
 
@@ -100,7 +101,7 @@ Before running the project, ensure you have the following installed:
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
 Open two separate terminal windows (one for Backend, one for Frontend).
 
@@ -168,11 +169,11 @@ Open two separate terminal windows (one for Backend, one for Frontend).
    ```
 
 5. Open your browser:
-   👉 **[http://localhost:3000](http://localhost:3000)**
+   [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 ### Backend (`backend/.env`)
 | Variable | Description | Default |
@@ -189,7 +190,7 @@ Open two separate terminal windows (one for Backend, one for Frontend).
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 Base URL: `http://localhost:8000/api`
 
@@ -222,7 +223,7 @@ Content-Type: application/json
 
 ---
 
-## 🗺 Key Pages & Routes
+## Key Pages and Routes
 
 - **`/`**: Full landing page containing Hero, Features, Video Showcase, Bento Grid, Calculator, Pricing, Founders, and Lead capture.
 - **`/books`**: Collection of business and growth guides.
@@ -230,7 +231,7 @@ Content-Type: application/json
 
 ---
 
-## 🔧 Troubleshooting & FAQs
+## Troubleshooting and FAQs
 
 ### 1. `npm : The term 'npm' is not recognized` (Windows)
 If you recently installed or updated Node.js, your current terminal may not have refreshed its `PATH`.
@@ -253,6 +254,6 @@ If the backend starts but lead submissions fail, ensure MongoDB is active:
 
 ---
 
-## 📄 License
+## License
 
 This project is proprietary and built for Purple Business. All rights reserved.
