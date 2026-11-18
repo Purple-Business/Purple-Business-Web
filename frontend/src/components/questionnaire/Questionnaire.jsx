@@ -48,7 +48,22 @@ import {
     Star,
     Flame,
     Sliders,
-    Layers
+    Layers,
+    CircleDollarSign,
+    Eye,
+    Megaphone,
+    Sprout,
+    CheckCircle2,
+    Camera,
+    Search,
+    Volume2,
+    User,
+    Calendar,
+    Swords,
+    TrendingDown,
+    RefreshCw,
+    Clock,
+    UserX
 } from "lucide-react";
 
 // The 10 main categories from the Figma overview screen
@@ -175,10 +190,27 @@ export default function Questionnaire() {
         profitableProducts: ["salmon-nigiri", "omakase-special"]
     });
 
+    // Module 4: Marketing & Sales multi-step state (1 to 3)
+    const [marketingStep, setMarketingStep] = useState(1);
+    const [marketingData, setMarketingData] = useState({
+        adPerformance: "generated-more",
+        triedPaidAds: "yes",
+        discoveryChannels: ["instagram-facebook", "google-search"]
+    });
+
+    // Module 5: Goals & Metrics multi-step state (1 to 2)
+    const [goalsStep, setGoalsStep] = useState(1);
+    const [goalsData, setGoalsData] = useState({
+        mainGoal: "get-more-customers",
+        mainChallenge: "not-enough-customers"
+    });
+
     const [completedMap, setCompletedMap] = useState({
         "business-basics": false,
         "customers": false,
-        "products-services": false
+        "products-services": false,
+        "marketing-sales": false,
+        "goals-metrics": false
     });
 
     const completedCount = Object.values(completedMap).filter(Boolean).length;
@@ -192,6 +224,10 @@ export default function Questionnaire() {
             setCustomersStep(1);
         } else if (cat.id === "products-services") {
             setProductsStep(1);
+        } else if (cat.id === "marketing-sales") {
+            setMarketingStep(1);
+        } else if (cat.id === "goals-metrics") {
+            setGoalsStep(1);
         }
     };
 
@@ -211,6 +247,29 @@ export default function Questionnaire() {
         setCompletedMap(prev => ({ ...prev, "products-services": true }));
         setActiveCategory(null);
         setProductsStep(1);
+    };
+
+    const handleFinishMarketing = () => {
+        setCompletedMap(prev => ({ ...prev, "marketing-sales": true }));
+        setActiveCategory(null);
+        setMarketingStep(1);
+    };
+
+    const handleFinishGoals = () => {
+        setCompletedMap(prev => ({ ...prev, "goals-metrics": true }));
+        setActiveCategory(null);
+        setGoalsStep(1);
+    };
+
+    const toggleDiscoveryChannel = (id) => {
+        setMarketingData(prev => {
+            const exists = prev.discoveryChannels.includes(id);
+            if (exists) {
+                return { ...prev, discoveryChannels: prev.discoveryChannels.filter(c => c !== id) };
+            } else {
+                return { ...prev, discoveryChannels: [...prev.discoveryChannels, id] };
+            }
+        });
     };
 
     const toggleReason = (id) => {
@@ -316,6 +375,179 @@ export default function Questionnaire() {
         { id: "tuna-roll", title: "Spicy Tuna Crunch Roll", subtitle: "Consistent margins, ~55% margin", icon: Layers },
         { id: "omakase-special", title: "Chef Omakase Lunch Special", subtitle: "Premium tier, ~72% estimated margin", icon: Award },
         { id: "not-sure", title: "Not sure", subtitle: "Need financial audit or recipe costing breakdown", icon: HelpCircle }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 4 Data: Marketing & Sales (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const adPerformanceOptions = [
+        {
+            id: "generated-more",
+            title: "Generated more customers and sales",
+            subtitle: "Clear positive ROI and direct conversion lift",
+            icon: CircleDollarSign
+        },
+        {
+            id: "increased-enquiries",
+            title: "Increased enquiries but not conversions",
+            subtitle: "High engagement or leads, but low closing rate",
+            icon: HelpCircle
+        },
+        {
+            id: "improved-awareness",
+            title: "Improved brand awareness",
+            subtitle: "Good visibility and recall, but direct sales were unmeasured",
+            icon: Eye
+        },
+        {
+            id: "didnt-generate-results",
+            title: "Didn't generate expected results",
+            subtitle: "High cost per lead, poor return, or negative ROI",
+            icon: Zap
+        },
+        {
+            id: "not-sure-measure",
+            title: "Not sure how to measure performance",
+            subtitle: "Lacked tracking pixels, analytics, or attribution setup",
+            icon: HelpCircle
+        }
+    ];
+
+    const paidAdsOptions = [
+        {
+            id: "yes",
+            title: "Yes",
+            subtitle: "I have run digital, social, local, or display ad campaigns",
+            tag: "Historical data available",
+            tagIcon: TrendingUp,
+            icon: Megaphone
+        },
+        {
+            id: "no",
+            title: "No",
+            subtitle: "All growth has been organic, word-of-mouth, or direct",
+            tag: "Ready for baseline launch",
+            tagIcon: CheckCircle2,
+            icon: Sprout
+        }
+    ];
+
+    const discoveryOptions = [
+        { id: "instagram-facebook", title: "Instagram / Facebook", subtitle: "Meta social media", icon: Camera },
+        { id: "google-search", title: "Google Search / Maps", subtitle: "Organic & SEO local", icon: Search },
+        { id: "word-of-mouth", title: "Word of mouth", subtitle: "Direct advocacy", icon: Volume2 },
+        { id: "referrals", title: "Referrals", subtitle: "Client programs", icon: Users },
+        { id: "walk-ins", title: "Walk-ins", subtitle: "Physical storefront", icon: User },
+        { id: "website", title: "Website", subtitle: "Direct domain traffic", icon: Globe },
+        { id: "online-marketplaces", title: "Online Marketplaces", subtitle: "E-com channels", icon: ShoppingBag },
+        { id: "paid-advertisements", title: "Paid Advertisements", subtitle: "PPC & sponsored", icon: Megaphone },
+        { id: "other", title: "Other", subtitle: "Alternative or custom channels", icon: MoreHorizontal }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 5 Data: Goals & Metrics (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const businessGoalOptions = [
+        {
+            id: "get-more-customers",
+            title: "Get more customers",
+            subtitle: "Expand market reach and acquire first-time patrons",
+            icon: UserPlus
+        },
+        {
+            id: "increase-sales-revenue",
+            title: "Increase sales and revenue",
+            subtitle: "Maximize basket size, ticket values, and turnover",
+            icon: TrendingUp
+        },
+        {
+            id: "more-enquiries-bookings",
+            title: "Generate more enquiries/ bookings",
+            subtitle: "Drive high-intent appointment and consultation leads",
+            icon: Calendar
+        },
+        {
+            id: "improve-retention",
+            title: "Improve customer retention",
+            subtitle: "Boost repeat visits and customer lifetime value",
+            icon: Repeat
+        },
+        {
+            id: "build-brand-awareness",
+            title: "Build brand awareness",
+            subtitle: "Establish strong local reputation and recall",
+            icon: Megaphone
+        },
+        {
+            id: "launch-new-offering",
+            title: "Launch a new product/ service",
+            subtitle: "Bring innovative offerings to market successfully",
+            icon: Rocket
+        },
+        {
+            id: "expand-locations",
+            title: "Expand to new locations",
+            subtitle: "Open new branches, kitchens, or regional outlets",
+            icon: Store
+        },
+        {
+            id: "other-goal",
+            title: "Other",
+            subtitle: "Specific bespoke milestone or target",
+            icon: MoreHorizontal
+        }
+    ];
+
+    const businessChallengeOptions = [
+        {
+            id: "low-brand-awareness",
+            title: "Low brand awareness",
+            subtitle: "Prospective buyers don't know your business exists",
+            icon: Eye
+        },
+        {
+            id: "not-enough-customers",
+            title: "Not enough customers",
+            badge: "ACTIVE",
+            subtitle: "Footfall or inbound visitor volume is below capacity",
+            icon: UserX
+        },
+        {
+            id: "high-competition",
+            title: "High competition",
+            subtitle: "Market crowded with alternative providers and price wars",
+            icon: Swords
+        },
+        {
+            id: "low-conversions",
+            title: "Low conversions",
+            subtitle: "Traffic visits but fails to buy, book, or transact",
+            icon: TrendingDown
+        },
+        {
+            id: "difficulty-retaining",
+            title: "Difficulty retaining customers",
+            subtitle: "High churn rate with too few repeat visits",
+            icon: RefreshCw
+        },
+        {
+            id: "limited-budget",
+            title: "Limited marketing budget",
+            subtitle: "Capital constraints restricting paid customer acquisition",
+            icon: Wallet
+        },
+        {
+            id: "lack-of-time",
+            title: "Lack of time for marketing",
+            subtitle: "Daily operational bandwidth leaves little room for outreach",
+            icon: Clock
+        },
+        {
+            id: "other-challenge",
+            title: "Other challenge",
+            subtitle: "Operational, supply chain, or staffing limitations",
+            icon: MoreHorizontal
+        }
     ];
 
     return (
@@ -1367,6 +1599,469 @@ export default function Questionnaire() {
                                         >
                                             <span>Complete & Save</span>
                                             <Check className="w-4 h-4 stroke-[3]" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "marketing-sales" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO D: 4. MARKETING & SALES STEP-BY-STEP (1 to 3)                    */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (marketingStep > 1) {
+                                            setMarketingStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        4. Marketing & Sales
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 3 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {marketingStep} of 3
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2, 3].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= marketingStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* MARKETING STEP 1 OF 3: How did your advertising perform?          */}
+                            {/* ----------------------------------------------------------------- */}
+                            {marketingStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How did your advertising perform?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the outcome that best reflects your past campaign return on investment.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {adPerformanceOptions.map((item) => {
+                                                const isSelected = marketingData.adPerformance === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setMarketingData(prev => ({ ...prev, adPerformance: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setMarketingStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* MARKETING STEP 2 OF 3: Have you tried paid advertising before?     */}
+                            {/* ----------------------------------------------------------------- */}
+                            {marketingStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Have you tried paid advertising before?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select whether you have run ads on social media, Google, print, or local channels.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-4 pb-6">
+                                            {paidAdsOptions.map((item) => {
+                                                const isSelected = marketingData.triedPaidAds === item.id;
+                                                const ItemIcon = item.icon;
+                                                const TagIcon = item.tagIcon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setMarketingData(prev => ({ ...prev, triedPaidAds: item.id }))}
+                                                        className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-start gap-4">
+                                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center mt-0.5 ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-5 h-5 stroke-[2]" />
+                                                            </div>
+                                                            <div className="space-y-1.5">
+                                                                <h4 className={`text-base font-bold ${isSelected ? "text-purple-950" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-500 max-w-xs leading-relaxed">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                                <div className="flex items-center gap-1.5 pt-1">
+                                                                    <TagIcon className={`w-3.5 h-3.5 ${isSelected ? "text-purple-600" : "text-neutral-400"}`} />
+                                                                    <span className={`text-[11px] font-medium ${isSelected ? "text-purple-700" : "text-neutral-500"}`}>
+                                                                        {item.tag}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setMarketingStep(3)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* MARKETING STEP 3 OF 3: How do customers usually discover you?     */}
+                            {/* ----------------------------------------------------------------- */}
+                            {marketingStep === 3 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How do customers usually discover your business?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select all channels that drive customer traffic and awareness.
+                                            </p>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3 pb-6">
+                                            {discoveryOptions.map((item) => {
+                                                const isSelected = marketingData.discoveryChannels.includes(item.id);
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => toggleDiscoveryChannel(item.id)}
+                                                        className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[110px] ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-start justify-between">
+                                                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            {isSelected && (
+                                                                <div className="w-5 h-5 rounded-full flex items-center justify-center border border-purple-600 bg-purple-600 text-white transition-all">
+                                                                    <Check className="w-3 h-3 stroke-[3]" />
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                        <div className="mt-3">
+                                                            <h4 className={`text-xs sm:text-sm font-bold truncate ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                {item.title}
+                                                            </h4>
+                                                            <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+                                                                {item.subtitle}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={handleFinishMarketing}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "goals-metrics" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO E: 5. GOALS & METRICS STEP-BY-STEP (1 to 2)                      */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (goalsStep > 1) {
+                                            setGoalsStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        5. Goals & Metrics
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 2 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {goalsStep} of 2
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= goalsStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* GOALS STEP 1 OF 2: What is your biggest business goal right now? */}
+                            {/* ----------------------------------------------------------------- */}
+                            {goalsStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What is your biggest business goal right now?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select your main strategic priority to align your growth roadmap.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {businessGoalOptions.map((item) => {
+                                                const isSelected = goalsData.mainGoal === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setGoalsData(prev => ({ ...prev, mainGoal: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setGoalsStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* GOALS STEP 2 OF 2: What is the biggest challenge holding back?    */}
+                            {/* ----------------------------------------------------------------- */}
+                            {goalsStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What is the biggest challenge holding your business back?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Identify the critical friction point slowing your current momentum.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {businessChallengeOptions.map((item) => {
+                                                const isSelected = goalsData.mainChallenge === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setGoalsData(prev => ({ ...prev, mainChallenge: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                        {item.title}
+                                                                    </h4>
+                                                                    {item.badge && (
+                                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setGoalsStep(1)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={handleFinishGoals}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
                                         </button>
                                     </div>
                                 </div>
