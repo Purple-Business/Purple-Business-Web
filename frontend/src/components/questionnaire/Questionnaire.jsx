@@ -63,7 +63,16 @@ import {
     TrendingDown,
     RefreshCw,
     Clock,
-    UserX
+    UserX,
+    Headphones,
+    ClipboardList,
+    Receipt,
+    Bot,
+    FileText,
+    MessageSquare,
+    Bell,
+    AlignLeft,
+    FileEdit
 } from "lucide-react";
 
 // The 10 main categories from the Figma overview screen
@@ -205,12 +214,28 @@ export default function Questionnaire() {
         mainChallenge: "not-enough-customers"
     });
 
+    // Module 6: Operations multi-step state (1 to 2)
+    const [operationsStep, setOperationsStep] = useState(1);
+    const [operationsData, setOperationsData] = useState({
+        timeConsumer: "orders-bookings",
+        automationTask: ""
+    });
+
+    // Module 7: Technology multi-step state (1 to 2)
+    const [technologyStep, setTechnologyStep] = useState(1);
+    const [technologyData, setTechnologyData] = useState({
+        comfortLevel: "somewhat-comfortable",
+        usePlatforms: "yes"
+    });
+
     const [completedMap, setCompletedMap] = useState({
         "business-basics": false,
         "customers": false,
         "products-services": false,
         "marketing-sales": false,
-        "goals-metrics": false
+        "goals-metrics": false,
+        "operations": false,
+        "technology": false
     });
 
     const completedCount = Object.values(completedMap).filter(Boolean).length;
@@ -228,6 +253,10 @@ export default function Questionnaire() {
             setMarketingStep(1);
         } else if (cat.id === "goals-metrics") {
             setGoalsStep(1);
+        } else if (cat.id === "operations") {
+            setOperationsStep(1);
+        } else if (cat.id === "technology") {
+            setTechnologyStep(1);
         }
     };
 
@@ -259,6 +288,18 @@ export default function Questionnaire() {
         setCompletedMap(prev => ({ ...prev, "goals-metrics": true }));
         setActiveCategory(null);
         setGoalsStep(1);
+    };
+
+    const handleFinishOperations = () => {
+        setCompletedMap(prev => ({ ...prev, "operations": true }));
+        setActiveCategory(null);
+        setOperationsStep(1);
+    };
+
+    const handleFinishTechnology = () => {
+        setCompletedMap(prev => ({ ...prev, "technology": true }));
+        setActiveCategory(null);
+        setTechnologyStep(1);
     };
 
     const toggleDiscoveryChannel = (id) => {
@@ -547,6 +588,106 @@ export default function Questionnaire() {
             title: "Other challenge",
             subtitle: "Operational, supply chain, or staffing limitations",
             icon: MoreHorizontal
+        }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 6 Data: Operations (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const operationsTimeOptions = [
+        {
+            id: "managing-customers",
+            title: "Managing customers",
+            subtitle: "Inquiries, customer support, and direct communication",
+            icon: Headphones
+        },
+        {
+            id: "marketing-promotions",
+            title: "Marketing and promotions",
+            subtitle: "Social posts, campaign creation, and outreach",
+            icon: Megaphone
+        },
+        {
+            id: "orders-bookings",
+            title: "Managing orders and bookings",
+            subtitle: "Fulfilling orders, scheduling tables, or appointment slots",
+            icon: ClipboardList
+        },
+        {
+            id: "inventory-stock",
+            title: "Inventory and stock management",
+            subtitle: "Tracking supplies, restocking, and vendor orders",
+            icon: Boxes
+        },
+        {
+            id: "accounting-finances",
+            title: "Accounting and finances",
+            subtitle: "Bookkeeping, invoicing, GST, and cash flow tracking",
+            icon: Receipt
+        },
+        {
+            id: "employee-management",
+            title: "Employee management",
+            subtitle: "Staff scheduling, payroll, training, and coordination",
+            icon: UserCheck
+        },
+        {
+            id: "other-operations",
+            title: "Other",
+            subtitle: "Bespoke administrative or supply bottlenecks",
+            icon: MoreHorizontal
+        }
+    ];
+
+    const automationSuggestions = [
+        { label: "Invoice Generation", text: "Automatically generating invoices and GST-compliant receipts after every purchase.", icon: FileText },
+        { label: "Customer Follow-ups", text: "Automatically sending WhatsApp order confirmations and post-visit review requests.", icon: MessageSquare },
+        { label: "Inventory Alerts", text: "Real-time low stock detection and automated reorder alerts sent directly to suppliers.", icon: Bell },
+        { label: "Shift Scheduling", text: "Automating weekly team shifts, absence coverage, and overtime tracking.", icon: Clock }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 7 Data: Technology (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const techComfortOptions = [
+        {
+            id: "beginner",
+            title: "Beginner",
+            subtitle: "I mostly manage things manually (spreadsheets, paper registers, pen and notebook)",
+            icon: AlignLeft
+        },
+        {
+            id: "somewhat-comfortable",
+            title: "Somewhat comfortable",
+            badge: "CURRENT",
+            subtitle: "I use a few digital tools (basic POS, WhatsApp, social apps)",
+            icon: Smartphone
+        },
+        {
+            id: "very-comfortable",
+            title: "Very comfortable",
+            subtitle: "I regularly use technology to manage my business (cloud ERP, CRM, automated marketing, analytics)",
+            icon: Rocket
+        }
+    ];
+
+    const digitalPlatformOptions = [
+        {
+            id: "yes",
+            title: "Yes",
+            badge: "Connected Ecosystem",
+            badgeColor: "purple",
+            subtitle: "We use software platforms for sales, customer records, billing, or promotion.",
+            includes: ["POS", "CRM", "Shopify", "WhatsApp Business", "Mailchimp"],
+            icon: Share2
+        },
+        {
+            id: "no",
+            title: "No",
+            badge: "Manual Workflow",
+            badgeColor: "neutral",
+            subtitle: "All customer interactions, sales records, and promotions are handled offline or manually.",
+            icon: FileEdit
         }
     ];
 
@@ -2058,6 +2199,439 @@ export default function Questionnaire() {
                                         </button>
                                         <button
                                             onClick={handleFinishGoals}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "operations" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO F: 6. OPERATIONS STEP-BY-STEP (1 to 2)                           */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (operationsStep > 1) {
+                                            setOperationsStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        6. Operations
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 2 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {operationsStep} of 2
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= operationsStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* OPERATIONS STEP 1 OF 2: Which part takes up most of your time?    */}
+                            {/* ----------------------------------------------------------------- */}
+                            {operationsStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Which part of running your business takes up most of your time?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the operational area that consumes the largest share of your daily hours.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {operationsTimeOptions.map((item) => {
+                                                const isSelected = operationsData.timeConsumer === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setOperationsData(prev => ({ ...prev, timeConsumer: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setOperationsStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* OPERATIONS STEP 2 OF 2: What is one task you wish you could ...   */}
+                            {/* ----------------------------------------------------------------- */}
+                            {operationsStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What is one task you wish you could automate or make easier?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Describe the repetitive chore or friction point you want solved with automated workflows.
+                                            </p>
+                                        </div>
+
+                                        {/* Automation Input Card */}
+                                        <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-3">
+                                            <div className="flex items-center gap-2 text-xs font-bold text-purple-900">
+                                                <div className="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">
+                                                    <Bot className="w-3.5 h-3.5" />
+                                                </div>
+                                                <span>Automation Opportunity</span>
+                                            </div>
+                                            <div className="p-3 rounded-xl bg-purple-50/20 border border-purple-100/80">
+                                                <textarea
+                                                    rows={4}
+                                                    maxLength={200}
+                                                    value={operationsData.automationTask}
+                                                    onChange={(e) => setOperationsData(prev => ({ ...prev, automationTask: e.target.value }))}
+                                                    placeholder="e.g., Automatically sending WhatsApp order confirmations and syncing daily inventory with vendor restocking alerts..."
+                                                    className="w-full text-xs sm:text-sm text-neutral-800 placeholder:text-neutral-400 outline-none resize-none leading-relaxed bg-transparent"
+                                                />
+                                            </div>
+                                            <div className="flex items-center justify-between pt-1 text-[11px] text-neutral-400">
+                                                <span>Keep it to 1–2 sentences. Our AI maps this to playbooks.</span>
+                                                <span className="font-medium text-neutral-500">{operationsData.automationTask.length}/200</span>
+                                            </div>
+                                        </div>
+
+                                        {/* Quick Suggestions Chips */}
+                                        <div className="pt-6 pb-2">
+                                            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-2.5">
+                                                Tap Quick Suggestions
+                                            </p>
+                                            <div className="flex flex-wrap gap-2">
+                                                {automationSuggestions.map((sug, idx) => {
+                                                    const SugIcon = sug.icon;
+                                                    const isCurrent = operationsData.automationTask === sug.text;
+                                                    return (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => setOperationsData(prev => ({ ...prev, automationTask: sug.text }))}
+                                                            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
+                                                                isCurrent
+                                                                    ? "border-purple-600 bg-purple-100/70 text-purple-950 font-semibold shadow-xs"
+                                                                    : "border-neutral-200 hover:border-purple-300 bg-purple-50/40 text-neutral-700 hover:bg-purple-50"
+                                                            }`}
+                                                        >
+                                                            <SugIcon className="w-3.5 h-3.5 text-purple-600" />
+                                                            <span>{sug.label}</span>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setOperationsStep(1)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={handleFinishOperations}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "technology" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO G: 7. TECHNOLOGY STEP-BY-STEP (1 to 2)                           */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (technologyStep > 1) {
+                                            setTechnologyStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        7. Technology
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: 2 steps */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {technologyStep} of 2
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= technologyStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* TECHNOLOGY STEP 1 OF 2: How comfortable using digital tools?      */}
+                            {/* ----------------------------------------------------------------- */}
+                            {technologyStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How comfortable are you using digital tools to manage your business?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the option that best describes your team's familiarity with modern software.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {techComfortOptions.map((item) => {
+                                                const isSelected = technologyData.comfortLevel === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setTechnologyData(prev => ({ ...prev, comfortLevel: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                        {item.title}
+                                                                    </h4>
+                                                                    {item.badge && (
+                                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs text-neutral-400 mt-0.5 max-w-md">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setTechnologyStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* TECHNOLOGY STEP 2 OF 2: Currently use any digital platforms?      */}
+                            {/* ----------------------------------------------------------------- */}
+                            {technologyStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Do you currently use any digital platforms to manage sales, customers or marketing?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Indicate whether you operate active software systems for commerce, CRM, or outreach.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-4 pb-6">
+                                            {digitalPlatformOptions.map((item) => {
+                                                const isSelected = technologyData.usePlatforms === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setTechnologyData(prev => ({ ...prev, usePlatforms: item.id }))}
+                                                        className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-start justify-between">
+                                                            <div className="flex items-start gap-3.5">
+                                                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                                                                    isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                                }`}>
+                                                                    <ItemIcon className="w-5 h-5 stroke-[2]" />
+                                                                </div>
+                                                                <div>
+                                                                    <div className="flex items-center gap-2">
+                                                                        <h4 className={`text-base font-bold ${isSelected ? "text-purple-950" : "text-ink"}`}>
+                                                                            {item.title}
+                                                                        </h4>
+                                                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                                                                            item.badgeColor === "purple"
+                                                                                ? "bg-purple-100 text-purple-700"
+                                                                                : "bg-neutral-100 text-neutral-700"
+                                                                        }`}>
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    </div>
+                                                                    <p className="text-xs text-neutral-500 mt-1 max-w-md leading-relaxed">
+                                                                        {item.subtitle}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                                isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                            }`}>
+                                                                {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                            </div>
+                                                        </div>
+
+                                                        {item.includes && (
+                                                            <div className="mt-4 pt-3 border-t border-neutral-100/80 flex flex-wrap items-center gap-2">
+                                                                <span className="text-[10px] font-bold text-neutral-400 tracking-wider">
+                                                                    INCLUDES:
+                                                                </span>
+                                                                {item.includes.map((tool, idx) => (
+                                                                    <span
+                                                                        key={idx}
+                                                                        className="px-2.5 py-1 rounded-lg text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200/60"
+                                                                    >
+                                                                        {tool}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setTechnologyStep(1)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={handleFinishTechnology}
                                             className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
                                         >
                                             <span>Next</span>
