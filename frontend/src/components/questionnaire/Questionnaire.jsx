@@ -72,7 +72,9 @@ import {
     MessageSquare,
     Bell,
     AlignLeft,
-    FileEdit
+    FileEdit,
+    ShoppingCart,
+    Contact
 } from "lucide-react";
 
 // The 10 main categories from the Figma overview screen
@@ -228,6 +230,12 @@ export default function Questionnaire() {
         usePlatforms: "yes"
     });
 
+    // Module 8: Tools & Systems multi-step state (Step 1 of 1)
+    const [toolsStep, setToolsStep] = useState(1);
+    const [toolsData, setToolsData] = useState({
+        selectedTools: ["whatsapp-business", "google-business"]
+    });
+
     const [completedMap, setCompletedMap] = useState({
         "business-basics": false,
         "customers": false,
@@ -235,7 +243,8 @@ export default function Questionnaire() {
         "marketing-sales": false,
         "goals-metrics": false,
         "operations": false,
-        "technology": false
+        "technology": false,
+        "tools-systems": false
     });
 
     const completedCount = Object.values(completedMap).filter(Boolean).length;
@@ -257,6 +266,8 @@ export default function Questionnaire() {
             setOperationsStep(1);
         } else if (cat.id === "technology") {
             setTechnologyStep(1);
+        } else if (cat.id === "tools-systems") {
+            setToolsStep(1);
         }
     };
 
@@ -300,6 +311,23 @@ export default function Questionnaire() {
         setCompletedMap(prev => ({ ...prev, "technology": true }));
         setActiveCategory(null);
         setTechnologyStep(1);
+    };
+
+    const handleFinishTools = () => {
+        setCompletedMap(prev => ({ ...prev, "tools-systems": true }));
+        setActiveCategory(null);
+        setToolsStep(1);
+    };
+
+    const toggleTool = (id) => {
+        setToolsData(prev => {
+            const exists = prev.selectedTools.includes(id);
+            if (exists) {
+                return { ...prev, selectedTools: prev.selectedTools.filter(t => t !== id) };
+            } else {
+                return { ...prev, selectedTools: [...prev.selectedTools, id] };
+            }
+        });
     };
 
     const toggleDiscoveryChannel = (id) => {
@@ -688,6 +716,72 @@ export default function Questionnaire() {
             badgeColor: "neutral",
             subtitle: "All customer interactions, sales records, and promotions are handled offline or manually.",
             icon: FileEdit
+        }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 8 Data: Tools & Systems (from latest screenshot)
+    // -------------------------------------------------------------------------
+    const toolsOptions = [
+        {
+            id: "whatsapp-business",
+            title: "WhatsApp Business",
+            subtitle: "Customer chat, orders, support",
+            icon: MessageSquare
+        },
+        {
+            id: "google-business",
+            title: "Google Business Profile",
+            subtitle: "Local search presence & maps",
+            icon: Store
+        },
+        {
+            id: "instagram",
+            title: "Instagram",
+            subtitle: "Meta social media & direct selling",
+            icon: Camera
+        },
+        {
+            id: "facebook",
+            title: "Facebook",
+            subtitle: "Meta community & page management",
+            icon: Users
+        },
+        {
+            id: "google-ads",
+            title: "Google Ads",
+            subtitle: "PPC search & local search ads",
+            icon: Target
+        },
+        {
+            id: "meta-ads",
+            title: "Meta Ads Manager",
+            subtitle: "Instagram & Facebook ad campaigns",
+            icon: Megaphone
+        },
+        {
+            id: "shopify-ecommerce",
+            title: "Shopify / Other e-commerce",
+            subtitle: "Online store & catalog checkout",
+            icon: ShoppingCart
+        },
+        {
+            id: "crm-software",
+            title: "CRM software",
+            subtitle: "HubSpot, Zoho, Salesforce, or lead tracker",
+            icon: Contact
+        },
+        {
+            id: "accounting-software",
+            title: "Accounting software",
+            subtitle: "Tally, QuickBooks, Zoho Books, invoicing",
+            icon: Receipt
+        },
+        {
+            id: "other-tools",
+            title: "Other",
+            subtitle: "Bespoke or alternative tools",
+            icon: MoreHorizontal
         }
     ];
 
@@ -2640,6 +2734,110 @@ export default function Questionnaire() {
                                     </div>
                                 </div>
                             )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "tools-systems" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO H: 8. TOOLS & SYSTEMS (Step 1 of 1)                              */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => setActiveCategory(null)}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        8. Tools & Systems
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator: Step 1 of 1 */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step 1 of 1
+                                </p>
+                                <div className="max-w-xs mx-auto">
+                                    <div className="h-1.5 w-full rounded-full bg-neutral-900 transition-all duration-300" />
+                                </div>
+                            </div>
+
+                            {/* ----------------------------------------------------------------- */}
+                            {/* TOOLS STEP 1 OF 1: Which apps or platforms do you currently use?  */}
+                            {/* ----------------------------------------------------------------- */}
+                            <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                <div>
+                                    <div className="text-center mb-6">
+                                        <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                            Which apps or platforms do you currently use for your business?
+                                        </h3>
+                                        <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                            Select all apps, tools, and platforms that form your daily operational stack.
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-3 pb-6">
+                                        {toolsOptions.map((item) => {
+                                            const isSelected = toolsData.selectedTools.includes(item.id);
+                                            const ItemIcon = item.icon;
+
+                                            return (
+                                                <div
+                                                    key={item.id}
+                                                    onClick={() => toggleTool(item.id)}
+                                                    className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                        isSelected
+                                                            ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                            : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                    }`}
+                                                >
+                                                    <div className="flex items-center gap-3.5">
+                                                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                            isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                        }`}>
+                                                            <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                {item.title}
+                                                            </h4>
+                                                            <p className="text-xs text-neutral-400 mt-0.5">
+                                                                {item.subtitle}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                        isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                    }`}>
+                                                        {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                    <button
+                                        onClick={() => setActiveCategory(null)}
+                                        className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                    >
+                                        Back
+                                    </button>
+                                    <button
+                                        onClick={handleFinishTools}
+                                        className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                    >
+                                        <span>Next</span>
+                                        <ArrowRight className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     ) : (
                         /* ========================================================================= */
