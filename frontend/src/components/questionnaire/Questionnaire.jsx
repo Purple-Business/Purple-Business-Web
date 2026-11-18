@@ -1,0 +1,1554 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+    ChevronLeft,
+    MoreVertical,
+    ChevronRight,
+    Store,
+    Users,
+    Package,
+    Target,
+    Flag,
+    Settings2,
+    Cpu,
+    Share2,
+    UserCheck,
+    Wallet,
+    Check,
+    ArrowRight,
+    Sparkles,
+    Laptop,
+    Smartphone,
+    Utensils,
+    Briefcase,
+    GraduationCap,
+    Wrench,
+    ShoppingBag,
+    Boxes,
+    Rocket,
+    TrendingUp,
+    Building2,
+    Award,
+    Globe,
+    ArrowLeftRight,
+    ArrowLeft,
+    Smile,
+    Plane,
+    BookOpen,
+    Gamepad2,
+    ShieldCheck,
+    Banknote,
+    Zap,
+    Heart,
+    Shield,
+    MoreHorizontal,
+    Repeat,
+    UserPlus,
+    HelpCircle,
+    Star,
+    Flame,
+    Sliders,
+    Layers
+} from "lucide-react";
+
+// The 10 main categories from the Figma overview screen
+const CATEGORIES = [
+    {
+        id: "business-basics",
+        title: "Business Basics",
+        subtitle: "Entity, founding date, team size",
+        icon: Store,
+        step: 1
+    },
+    {
+        id: "customers",
+        title: "Customers",
+        subtitle: "Buyer personas, retention & churn",
+        icon: Users,
+        step: 2
+    },
+    {
+        id: "products-services",
+        title: "Products & Services",
+        subtitle: "Offerings, pricing tiers, margins",
+        icon: Package,
+        step: 3
+    },
+    {
+        id: "marketing-sales",
+        title: "Marketing & Sales",
+        subtitle: "Acquisition loops, CAC, outreach",
+        icon: Target,
+        step: 4
+    },
+    {
+        id: "goals-metrics",
+        title: "Goals & Metrics",
+        subtitle: "What matters most to you",
+        icon: Flag,
+        step: 5
+    },
+    {
+        id: "operations",
+        title: "Operations",
+        subtitle: "Supply, workflows, execution speed",
+        icon: Settings2,
+        step: 6
+    },
+    {
+        id: "technology",
+        title: "Technology",
+        subtitle: "Tech stack, automations, API integrations",
+        icon: Cpu,
+        step: 7
+    },
+    {
+        id: "tools-systems",
+        title: "Tools & Systems",
+        subtitle: "Apps, spreadsheets, databases",
+        icon: Share2,
+        step: 8
+    },
+    {
+        id: "people",
+        title: "People",
+        subtitle: "Teams, roles & responsibilities",
+        icon: UserCheck,
+        step: 9
+    },
+    {
+        id: "finance",
+        title: "Finance",
+        subtitle: "Runway, monthly burn, unit margins",
+        icon: Wallet,
+        step: 10
+    }
+];
+
+// Tree graphic components for the winding trail roadmap
+const TreeIcon = ({ className = "w-4 h-5" }) => (
+    <svg viewBox="0 0 16 20" fill="none" className={className}>
+        <path d="M8 2L13 9H10L14 15H2L6 9H3L8 2Z" fill="#588157" />
+        <rect x="7" y="15" width="2" height="4" fill="#6B705C" rx="0.5" />
+    </svg>
+);
+
+const TreeLight = ({ className = "w-3.5 h-4.5" }) => (
+    <svg viewBox="0 0 16 20" fill="none" className={className}>
+        <path d="M8 3L12 9H9.5L13 14H3L6.5 9H4L8 3Z" fill="#84A98C" />
+        <rect x="7" y="14" width="2" height="4" fill="#7F5539" rx="0.5" />
+    </svg>
+);
+
+export default function Questionnaire() {
+    const navigate = useNavigate();
+    const [viewMode, setViewMode] = useState("web"); // 'web' or 'mobile'
+    const [activeCategory, setActiveCategory] = useState(null);
+
+    // Module 1: Business Basics multi-step state (1 to 4)
+    const [businessBasicsStep, setBusinessBasicsStep] = useState(1);
+    const [basicsData, setBasicsData] = useState({
+        businessType: "restaurant-cafe",
+        stage: "1-3-years",
+        description: "",
+        presence: "both"
+    });
+
+    // Module 2: Customers multi-step state (1 to 4)
+    const [customersStep, setCustomersStep] = useState(1);
+    const [customersData, setCustomersData] = useState({
+        buyerType: "working-professionals",
+        ageGroup: "25-34",
+        reasons: ["better-quality", "unique-offerings"],
+        retentionPattern: "high-repeat"
+    });
+
+    // Module 3: Products & Services multi-step state (1 to 4)
+    const [productsStep, setProductsStep] = useState(1);
+    const [productsData, setProductsData] = useState({
+        bestseller1: "Signature Salmon Nigiri Box",
+        bestseller2: "Spicy Tuna Crunch Roll",
+        bestseller3: "Chef Omakase Lunch Special",
+        minPrice: "350",
+        maxPrice: "1,200",
+        spendRange: "500-1000",
+        profitableProducts: ["salmon-nigiri", "omakase-special"]
+    });
+
+    const [completedMap, setCompletedMap] = useState({
+        "business-basics": false,
+        "customers": false,
+        "products-services": false
+    });
+
+    const completedCount = Object.values(completedMap).filter(Boolean).length;
+    const progressPercent = Math.round((completedCount / CATEGORIES.length) * 100);
+
+    const handleCategoryClick = (cat) => {
+        setActiveCategory(cat);
+        if (cat.id === "business-basics") {
+            setBusinessBasicsStep(1);
+        } else if (cat.id === "customers") {
+            setCustomersStep(1);
+        } else if (cat.id === "products-services") {
+            setProductsStep(1);
+        }
+    };
+
+    const handleFinishBasics = () => {
+        setCompletedMap(prev => ({ ...prev, "business-basics": true }));
+        setActiveCategory(null);
+        setBusinessBasicsStep(1);
+    };
+
+    const handleFinishCustomers = () => {
+        setCompletedMap(prev => ({ ...prev, "customers": true }));
+        setActiveCategory(null);
+        setCustomersStep(1);
+    };
+
+    const handleFinishProducts = () => {
+        setCompletedMap(prev => ({ ...prev, "products-services": true }));
+        setActiveCategory(null);
+        setProductsStep(1);
+    };
+
+    const toggleReason = (id) => {
+        setCustomersData(prev => {
+            const exists = prev.reasons.includes(id);
+            if (exists) {
+                return { ...prev, reasons: prev.reasons.filter(r => r !== id) };
+            } else {
+                return { ...prev, reasons: [...prev.reasons, id] };
+            }
+        });
+    };
+
+    const toggleProfitableProduct = (id) => {
+        setProductsData(prev => {
+            const exists = prev.profitableProducts.includes(id);
+            if (exists) {
+                return { ...prev, profitableProducts: prev.profitableProducts.filter(r => r !== id) };
+            } else {
+                return { ...prev, profitableProducts: [...prev.profitableProducts, id] };
+            }
+        });
+    };
+
+    // -------------------------------------------------------------------------
+    // Module 1 Data: Business Basics
+    // -------------------------------------------------------------------------
+    const businessTypes = [
+        { id: "restaurant-cafe", title: "Restaurant / Café", subtitle: "Dining & Food", icon: Utensils },
+        { id: "retail-boutique", title: "Retail / Boutique", subtitle: "Store & Goods", icon: Store },
+        { id: "beauty-wellness", title: "Beauty / Wellness", subtitle: "Salons & Spa", icon: Sparkles },
+        { id: "professional", title: "Professional", subtitle: "Advisory & Legal", icon: Briefcase },
+        { id: "education", title: "Education", subtitle: "Tutoring & Courses", icon: GraduationCap },
+        { id: "home-services", title: "Home Services", subtitle: "Trades & Repairs", icon: Wrench },
+        { id: "ecommerce", title: "E-commerce", subtitle: "Online Brands", icon: ShoppingBag },
+        { id: "other", title: "Other", subtitle: "Specialized Models", icon: Boxes },
+    ];
+
+    const stageOptions = [
+        { id: "just-starting", title: "Just starting", subtitle: "Idea phase or under 1 year of operation", icon: Rocket },
+        { id: "1-3-years", title: "1–3 years", badge: "Active", subtitle: "Early traction & established routine", icon: TrendingUp },
+        { id: "3-10-years", title: "3–10 years", subtitle: "Growing business with steady customer base", icon: Building2 },
+        { id: "10-plus-years", title: "10+ years", subtitle: "Mature enterprise & seasoned brand", icon: Award },
+    ];
+
+    const presenceOptions = [
+        { id: "physical", title: "Physical Store", subtitle: "Brick-and-mortar location, dining room, retail shop, or studio", icon: Store },
+        { id: "online", title: "Online Only", subtitle: "E-commerce store, digital services, delivery-only, or marketplace", icon: Globe },
+        { id: "both", title: "Both (Hybrid / Omnichannel)", subtitle: "Physical storefront with online ordering, booking, or delivery", icon: ArrowLeftRight },
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 2 Data: Customers
+    // -------------------------------------------------------------------------
+    const buyerTypes = [
+        { id: "students", title: "Students", subtitle: "High schools, universities, campus crowds", icon: GraduationCap },
+        { id: "working-professionals", title: "Working professionals", subtitle: "Corporate, tech, office commuters", icon: Briefcase },
+        { id: "families", title: "Families", subtitle: "Parents with kids, multi-generation households", icon: Users },
+        { id: "young-adults", title: "Young adults", subtitle: "Ages 18–25, trendsetters, social-first", icon: Smile },
+        { id: "business-owners", title: "Business owners", subtitle: "Local merchants, corporate accounts, B2B buyers", icon: Store },
+        { id: "tourists", title: "Tourists / Visitors", subtitle: "Travelers, weekend visitors, foot traffic", icon: Plane },
+        { id: "other", title: "Other", subtitle: "Specialized or niche buyer segments", icon: Boxes },
+    ];
+
+    const ageGroupOptions = [
+        { id: "under-18", title: "Under 18", subtitle: "Teens & school-age consumers", icon: BookOpen },
+        { id: "18-24", title: "18–24", subtitle: "College students & early career starters", icon: Gamepad2 },
+        { id: "25-34", title: "25–34", subtitle: "Core working adults, young professionals & parents", icon: TrendingUp },
+        { id: "35-44", title: "35–44", subtitle: "Established careers, peak purchasing power", icon: Building2 },
+        { id: "45-plus", title: "45+", subtitle: "Mature buyers, high-loyalty patrons", icon: ShieldCheck },
+    ];
+
+    const chooseReasons = [
+        { id: "better-quality", title: "Better quality", subtitle: "Superior craft & ingredients", icon: Award },
+        { id: "affordable-pricing", title: "Affordable pricing", subtitle: "Value-focused, competitive rates", icon: Banknote },
+        { id: "unique-offerings", title: "Unique offerings", subtitle: "One-of-a-kind menu or products", icon: Sparkles },
+        { id: "convenience", title: "Convenience", subtitle: "Fast service & easy ordering", icon: Zap },
+        { id: "customer-service", title: "Customer service", subtitle: "Warm, attentive hospitality", icon: Heart },
+        { id: "trust-reputation", title: "Trust & reputation", subtitle: "Reliability and reviews", icon: Shield },
+        { id: "experience-vibe", title: "Experience & Vibe", subtitle: "Dining ambience & aesthetic", icon: Sparkles },
+        { id: "other-advantage", title: "Other advantage", subtitle: "Distinct niche positioning", icon: MoreHorizontal },
+    ];
+
+    const retentionOptions = [
+        { id: "high-repeat", title: "High Repeat Rate", subtitle: "Strong loyalty with recurring weekly or monthly visits", icon: Repeat },
+        { id: "balanced-mix", title: "Balanced Mix", subtitle: "Healthy blend of first-timers and established regulars", icon: ArrowLeftRight },
+        { id: "primarily-new", title: "Primarily New Buyers", subtitle: "High discovery and top-of-funnel acquisition, room for retention", icon: UserPlus },
+        { id: "not-sure", title: "Not Sure Yet", subtitle: "Need customer tracking and analytics to measure return rate", icon: HelpCircle },
+    ];
+
+    // -------------------------------------------------------------------------
+    // Module 3 Data: Product & Services (from new screenshot)
+    // -------------------------------------------------------------------------
+    const spendOptions = [
+        { id: "under-500", title: "Under ₹500", subtitle: "Quick bite / single beverage / grab & go" },
+        { id: "500-1000", title: "₹500 - ₹1000", badge: "BENCHMARK", subtitle: "Standard individual meal or combo" },
+        { id: "1000-5000", title: "₹1000 - ₹5,000", subtitle: "Duo dining or generous family meal" },
+        { id: "5000-plus", title: "₹5,000+", subtitle: "Large party, catering, or bulk order" }
+    ];
+
+    const profitOptions = [
+        { id: "salmon-nigiri", title: "Signature Salmon Nigiri Box", subtitle: "High volume, ~65% estimated margin", icon: Utensils },
+        { id: "tuna-roll", title: "Spicy Tuna Crunch Roll", subtitle: "Consistent margins, ~55% margin", icon: Layers },
+        { id: "omakase-special", title: "Chef Omakase Lunch Special", subtitle: "Premium tier, ~72% estimated margin", icon: Award },
+        { id: "not-sure", title: "Not sure", subtitle: "Need financial audit or recipe costing breakdown", icon: HelpCircle }
+    ];
+
+    return (
+        <div className="min-h-screen bg-[#F6F5F2] text-[#0B0812] font-body flex flex-col items-center">
+            {/* Top Device View Toggle Bar */}
+            <div className="w-full bg-white border-b border-neutral-200/80 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+                <button
+                    onClick={() => {
+                        if (activeCategory) setActiveCategory(null);
+                        else navigate("/");
+                    }}
+                    className="flex items-center gap-1.5 text-neutral-600 hover:text-black font-semibold transition-colors"
+                >
+                    <ChevronLeft className="w-4 h-4" /> {activeCategory ? "Back to Modules" : "Back to Home"}
+                </button>
+                <div className="flex items-center gap-2 bg-neutral-100 p-1 rounded-xl">
+                    <button
+                        onClick={() => setViewMode("web")}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium transition-all ${viewMode === "web" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"}`}
+                    >
+                        <Laptop className="w-3.5 h-3.5" /> Web Layout
+                    </button>
+                    <button
+                        onClick={() => setViewMode("mobile")}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium transition-all ${viewMode === "mobile" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"}`}
+                    >
+                        <Smartphone className="w-3.5 h-3.5" /> Mobile View (1:1)
+                    </button>
+                </div>
+                <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-500">
+                    <span className="inline-block w-2 h-2 rounded-full bg-purple-600"></span>
+                    <span>Progress: <strong>{progressPercent}%</strong></span>
+                </div>
+            </div>
+
+            {/* Container */}
+            <div className={`w-full py-6 sm:py-10 px-3 sm:px-6 flex justify-center transition-all ${viewMode === "mobile" ? "max-w-[420px]" : "max-w-4xl"}`}>
+                <div className={`w-full bg-white transition-all ${viewMode === "mobile" ? "rounded-[2.5rem] shadow-2xl border-4 border-neutral-800 overflow-hidden" : "rounded-3xl shadow-sm border border-neutral-200/70 p-6 sm:p-10"}`}>
+
+                    {/* ========================================================================= */}
+                    {/* SCENARIO A: 1. BUSINESS BASICS STEP-BY-STEP (1 to 4)                     */}
+                    {/* ========================================================================= */}
+                    {activeCategory && activeCategory.id === "business-basics" ? (
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (businessBasicsStep > 1) {
+                                            setBusinessBasicsStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        1. Business Basics
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {businessBasicsStep} of 4
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2, 3, 4].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= businessBasicsStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Step 1 of 4 */}
+                            {businessBasicsStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What type of business do you own?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the category that best describes your operations
+                                            </p>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3 pb-6">
+                                            {businessTypes.map((item) => {
+                                                const isSelected = basicsData.businessType === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setBasicsData(prev => ({ ...prev, businessType: item.id }))}
+                                                        className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[105px] ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-start justify-between">
+                                                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                                isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                            }`}>
+                                                                {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                            </div>
+                                                        </div>
+                                                        <div className="mt-3">
+                                                            <h4 className={`text-xs sm:text-sm font-bold truncate ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                {item.title}
+                                                            </h4>
+                                                            <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+                                                                {item.subtitle}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setBusinessBasicsStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Step 2 of 4 */}
+                            {businessBasicsStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How long have you been running it?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Choose the stage that matches your business journey
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {stageOptions.map((item) => {
+                                                const isSelected = basicsData.stage === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setBasicsData(prev => ({ ...prev, stage: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                        {item.title}
+                                                                    </h4>
+                                                                    {item.badge && (
+                                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                                            {item.badge}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setBusinessBasicsStep(3)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Step 3 of 4 */}
+                            {businessBasicsStep === 3 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Tell us briefly about your business.
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                What products or services do you offer? Keep it brief and focused.
+                                            </p>
+                                        </div>
+
+                                        <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-3">
+                                            <div className="flex items-center gap-2 text-xs font-bold text-neutral-700">
+                                                <Store className="w-4 h-4 text-purple-600" />
+                                                <span>Business Offerings & Summary</span>
+                                            </div>
+                                            <textarea
+                                                rows={4}
+                                                maxLength={140}
+                                                value={basicsData.description}
+                                                onChange={(e) => setBasicsData(prev => ({ ...prev, description: e.target.value }))}
+                                                placeholder="e.g., We serve fresh handcrafted sushi, poke bowls, and Japanese artisanal teas for dine-in, takeout, and corporate catering."
+                                                className="w-full text-xs sm:text-sm text-neutral-800 placeholder:text-neutral-400 outline-none resize-none leading-relaxed bg-transparent"
+                                            />
+                                            <div className="flex items-center justify-between pt-2 border-t border-neutral-100 text-[11px] text-neutral-400">
+                                                <span>Keep it to 1–2 sentences. This helps tailor your business insights.</span>
+                                                <span className="font-medium text-neutral-500">{basicsData.description.length}/140</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setBusinessBasicsStep(4)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Step 4 of 4 */}
+                            {businessBasicsStep === 4 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Where does your business operate?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Choose your primary sales presence and fulfillment channels
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {presenceOptions.map((item) => {
+                                                const isSelected = basicsData.presence === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setBasicsData(prev => ({ ...prev, presence: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={handleFinishBasics}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Complete & Save</span>
+                                            <Check className="w-4 h-4 stroke-[3]" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "customers" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO B: 2. CUSTOMERS STEP-BY-STEP (1 to 4)                           */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (customersStep > 1) {
+                                            setCustomersStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        2. Customers
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {customersStep} of 4
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2, 3, 4].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= customersStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Customers Step 1 of 4 */}
+                            {customersStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Who buys from you the most?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the group that represents the core of your orders.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {buyerTypes.map((item) => {
+                                                const isSelected = customersData.buyerType === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setCustomersData(prev => ({ ...prev, buyerType: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setCustomersStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Customers Step 2 of 4 */}
+                            {customersStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What age group do most of your customers belong to?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Define the geographic reach of your customer base.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {ageGroupOptions.map((item) => {
+                                                const isSelected = customersData.ageGroup === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setCustomersData(prev => ({ ...prev, ageGroup: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setCustomersStep(3)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Customers Step 3 of 4 (Multi) */}
+                            {customersStep === 3 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Why do customers choose you over competitors?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select all that apply to highlight your edge.
+                                            </p>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3 pb-6">
+                                            {chooseReasons.map((item) => {
+                                                const isSelected = customersData.reasons.includes(item.id);
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => toggleReason(item.id)}
+                                                        className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[110px] ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-start justify-between">
+                                                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                                isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                            }`}>
+                                                                {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                            </div>
+                                                        </div>
+                                                        <div className="mt-3">
+                                                            <h4 className={`text-xs sm:text-sm font-bold truncate ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                {item.title}
+                                                            </h4>
+                                                            <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+                                                                {item.subtitle}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setCustomersStep(4)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Customers Step 4 of 4 */}
+                            {customersStep === 4 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Do most customers return to your business?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the retention pattern that best reflects your customer lifecycle.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {retentionOptions.map((item) => {
+                                                const isSelected = customersData.retentionPattern === item.id;
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setCustomersData(prev => ({ ...prev, retentionPattern: item.id }))}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={handleFinishCustomers}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Complete & Save</span>
+                                            <Check className="w-4 h-4 stroke-[3]" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : activeCategory && activeCategory.id === "products-services" ? (
+                        /* ========================================================================= */
+                        /* SCENARIO C: 3. PRODUCT & SERVICES STEP-BY-STEP (1 to 4)                  */
+                        /* ========================================================================= */
+                        <div className="flex flex-col min-h-[640px] px-3 sm:px-6 py-4 animate-in fade-in duration-200">
+                            {/* Header */}
+                            <div className="relative flex items-center justify-center pt-2 pb-4">
+                                <button
+                                    onClick={() => {
+                                        if (productsStep > 1) {
+                                            setProductsStep(prev => prev - 1);
+                                        } else {
+                                            setActiveCategory(null);
+                                        }
+                                    }}
+                                    className="absolute left-0 w-9 h-9 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-700 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+                                </button>
+                                <div className="text-center">
+                                    <p className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Questionnaire</p>
+                                    <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                                        3. Product & Services
+                                    </h2>
+                                </div>
+                            </div>
+
+                            {/* Stepper indicator */}
+                            <div className="pt-2 pb-6 text-center">
+                                <p className="text-[12px] font-semibold text-neutral-500 mb-2.5">
+                                    Step {productsStep} of 4
+                                </p>
+                                <div className="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                    {[1, 2, 3, 4].map((step) => (
+                                        <div
+                                            key={step}
+                                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                                                step <= productsStep ? "bg-neutral-900" : "bg-purple-100"
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ------------------------------------------------------------- */}
+                            {/* PRODUCT & SERVICES STEP 1: Top three bestselling products    */}
+                            {/* ------------------------------------------------------------- */}
+                            {productsStep === 1 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What are your top three bestselling products or services?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Tell us which offerings drive the highest volume of sales or customer demand.
+                                            </p>
+                                        </div>
+
+                                        {/* 3 Bestseller Input Cards */}
+                                        <div className="space-y-4 pb-6">
+                                            {/* Item 1 */}
+                                            <div className="p-4 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-2">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="font-semibold text-neutral-500">1 &nbsp;Primary Bestseller</span>
+                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 tracking-wider">
+                                                        HIGHEST DEMAND
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/90 focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
+                                                    <Star className="w-4 h-4 text-purple-600 flex-shrink-0 fill-purple-600" />
+                                                    <input
+                                                        type="text"
+                                                        value={productsData.bestseller1}
+                                                        onChange={(e) => setProductsData(prev => ({ ...prev, bestseller1: e.target.value }))}
+                                                        placeholder="e.g. Signature Salmon Nigiri Box"
+                                                        className="w-full text-xs sm:text-sm font-medium text-ink outline-none bg-transparent"
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            {/* Item 2 */}
+                                            <div className="p-4 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-2">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="font-semibold text-neutral-500">2 &nbsp;Second Bestseller</span>
+                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-600 tracking-wider">
+                                                        VOLUME DRIVER
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/90 focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
+                                                    <Flame className="w-4 h-4 text-purple-600 flex-shrink-0" />
+                                                    <input
+                                                        type="text"
+                                                        value={productsData.bestseller2}
+                                                        onChange={(e) => setProductsData(prev => ({ ...prev, bestseller2: e.target.value }))}
+                                                        placeholder="e.g. Spicy Tuna Crunch Roll"
+                                                        className="w-full text-xs sm:text-sm font-medium text-ink outline-none bg-transparent"
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            {/* Item 3 */}
+                                            <div className="p-4 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-2">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="font-semibold text-neutral-500">3 &nbsp;Third Bestseller</span>
+                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-600 tracking-wider">
+                                                        HIGH CONVERSION
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/90 focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
+                                                    <TrendingUp className="w-4 h-4 text-purple-600 flex-shrink-0" />
+                                                    <input
+                                                        type="text"
+                                                        value={productsData.bestseller3}
+                                                        onChange={(e) => setProductsData(prev => ({ ...prev, bestseller3: e.target.value }))}
+                                                        placeholder="e.g. Chef Omakase Lunch Special"
+                                                        className="w-full text-xs sm:text-sm font-medium text-ink outline-none bg-transparent"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Action Buttons */}
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
+                                        <button
+                                            onClick={() => setActiveCategory(null)}
+                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        >
+                                            Back
+                                        </button>
+                                        <button
+                                            onClick={() => setProductsStep(2)}
+                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ------------------------------------------------------------- */}
+                            {/* PRODUCT & SERVICES STEP 2: Price range of these products     */}
+                            {/* ------------------------------------------------------------- */}
+                            {productsStep === 2 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                What is the approximate price range of these products or services?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Provide the typical price bracket or set individual prices for your key offerings.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-4 pb-6">
+                                            {/* Card 1: Typical Price Bracket */}
+                                            <div className="p-4 sm:p-5 rounded-2xl border-2 border-purple-600 bg-purple-50/20 ring-2 ring-purple-100 space-y-4">
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                                                            <Sliders className="w-4 h-4" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className="text-sm font-bold text-purple-950">Typical Price Bracket</h4>
+                                                            <p className="text-xs text-neutral-500">Estimated baseline range across all standard orders</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center">
+                                                        <Check className="w-3 h-3 stroke-[3]" />
+                                                    </div>
+                                                </div>
+
+                                                <div className="space-y-3 pt-2">
+                                                    <div>
+                                                        <label className="text-xs font-semibold text-neutral-700">Minimum Price</label>
+                                                        <div className="mt-1 flex items-center px-3 py-2 rounded-xl border border-neutral-200 bg-white">
+                                                            <span className="text-sm font-bold text-neutral-700 mr-2">₹</span>
+                                                            <input
+                                                                type="text"
+                                                                value={productsData.minPrice}
+                                                                onChange={(e) => setProductsData(prev => ({ ...prev, minPrice: e.target.value }))}
+                                                                placeholder="350"
+                                                                className="w-full text-sm font-semibold outline-none bg-transparent text-ink"
+                                                            />
+                                                        </div>
+                                                        <p className="text-[11px] text-neutral-400 mt-1">Entry tier or baseline service</p>
+                                                    </div>
+
+                                                    <div>
+                                                        <label className="text-xs font-semibold text-neutral-700">Maximum Price</label>
+                                                        <div className="mt-1 flex items-center px-3 py-2 rounded-xl border border-neutral-200 bg-white">
+                                                            <span className="text-sm font-bold text-neutral-700 mr-2">₹</span>
+                                                            <input
+                                                                type="text"
+                                                                value={productsData.maxPrice}
+                                                                onChange={(e) => setProductsData(prev => ({ ...prev, maxPrice: e.target.value }))}
+                                                                placeholder="1,200"
+                                                                className="w-full text-sm font-semibold outline-none bg-transparent text-ink"
+                                                            />
+                                                        </div>
+                                                        <p className="text-[11px] text-neutral-400 mt-1">Premium bespoke offering</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Card 2: Key Offerings Breakdown */}
+                                            <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white space-y-3">
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="w-8 h-8 rounded-xl bg-neutral-100 text-neutral-600 flex items-center justify-center">
+                                                            <Store className="w-4 h-4" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className="text-sm font-bold text-ink">Key Offerings Breakdown</h4>
+                                                            <p className="text-xs text-neutral-400">Customized prices for identified top 3 catalog items</p>
+                                                        </div>
+                                                    </div>
+                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                        3 Items
+                                                    </span>
+                                                </div>
+
+                                                <div className="space-y-2 pt-2 text-xs">
+                                                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50/80">
+                                                        <div>
+                                                            <span className="text-purple-600 font-bold text-[10px] mr-1.5">01</span>
+                                                            <span className="font-semibold text-ink">Standard Core Product</span>
+                                                            <p className="text-[10px] text-neutral-400 ml-4">Standard customer variant</p>
+                                                        </div>
+                                                        <span className="font-bold text-sm text-ink">₹ 450</span>
+                                                    </div>
+                                                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50/80">
+                                                        <div>
+                                                            <span className="text-purple-600 font-bold text-[10px] mr-1.5">02</span>
+                                                            <span className="font-semibold text-ink">Enhanced / Bundled Plan</span>
+                                                            <p className="text-[10px] text-neutral-400 ml-4">Includes priority support</p>
+                                                        </div>
+                                                        <span className="font-bold text-sm text-ink">₹ 650</span>
+                                                    </div>
+                                                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50/80">
+                                                        <div>
+                                                            <span className="text-purple-600 font-bold text-[10px] mr-1.5">03</span>
+                                                            <span className="font-semibold text-ink">Full-Suite Retainer / Pack</span>
+                                                            <p className="text-[10px] text-neutral-400 ml-4">Comprehensive deployment tier</p>
+                                                        </div>
+                                                        <span className="font-bold text-sm text-ink">₹ 1,100</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setProductsStep(3)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ------------------------------------------------------------- */}
+                            {/* PRODUCT & SERVICES STEP 3: Spend per order                    */}
+                            {/* ------------------------------------------------------------- */}
+                            {productsStep === 3 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                How much does a customer usually spend per order?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the typical spend range per order or visit.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {spendOptions.map((item) => {
+                                                const isSelected = productsData.spendRange === item.id;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => setProductsData(prev => ({ ...prev, spendRange: item.id }))}
+                                                        className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div>
+                                                            <div className="flex items-center gap-2">
+                                                                <h4 className={`text-sm sm:text-base font-bold ${isSelected ? "text-purple-950" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                {item.badge && (
+                                                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-[#4338CA] text-white tracking-wider">
+                                                                        {item.badge}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <p className="text-xs text-neutral-400 mt-0.5">
+                                                                {item.subtitle}
+                                                            </p>
+                                                        </div>
+
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={() => setProductsStep(4)}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Next</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ------------------------------------------------------------- */}
+                            {/* PRODUCT & SERVICES STEP 4: Generate the most profit (Multi)   */}
+                            {/* ------------------------------------------------------------- */}
+                            {productsStep === 4 && (
+                                <div className="flex-1 flex flex-col justify-between animate-in fade-in slide-in-from-right-4 duration-200">
+                                    <div>
+                                        <div className="text-center mb-6">
+                                            <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                                                Which products or services generate the most profit?
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-sm mx-auto">
+                                                Select the offerings that deliver your highest net margin percentage.
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-3 pb-6">
+                                            {profitOptions.map((item) => {
+                                                const isSelected = productsData.profitableProducts.includes(item.id);
+                                                const ItemIcon = item.icon;
+
+                                                return (
+                                                    <div
+                                                        key={item.id}
+                                                        onClick={() => toggleProfitableProduct(item.id)}
+                                                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                            isSelected
+                                                                ? "border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                                : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-3.5">
+                                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                                                isSelected ? "bg-purple-100 text-purple-700" : "bg-purple-50 text-purple-600"
+                                                            }`}>
+                                                                <ItemIcon className="w-4 h-4 stroke-[2]" />
+                                                            </div>
+                                                            <div>
+                                                                <h4 className={`text-sm font-bold ${isSelected ? "text-purple-900" : "text-ink"}`}>
+                                                                    {item.title}
+                                                                </h4>
+                                                                <p className="text-xs text-neutral-400 mt-0.5">
+                                                                    {item.subtitle}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            isSelected ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
+                                        <button
+                                            onClick={handleFinishProducts}
+                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        >
+                                            <span>Complete & Save</span>
+                                            <Check className="w-4 h-4 stroke-[3]" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        /* ========================================================================= */
+                        /* SCENARIO D: MAIN QUESTIONNAIRE 10-MODULE DASHBOARD                        */
+                        /* ========================================================================= */
+                        <>
+                            {/* Mobile App Bar Header */}
+                            <div className="px-5 pt-6 pb-2 flex items-center justify-between border-b border-neutral-100">
+                                <button
+                                    onClick={() => navigate("/")}
+                                    className="w-10 h-10 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-800 transition-colors"
+                                    aria-label="Back"
+                                >
+                                    <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+                                </button>
+                                <h1 className="font-display font-bold text-lg sm:text-xl text-[#0B0812] tracking-tight">
+                                    Questionnaire
+                                </h1>
+                                <button
+                                    className="w-10 h-10 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-800 transition-colors"
+                                    aria-label="Options"
+                                >
+                                    <MoreVertical className="w-4 h-4 stroke-[2.2]" />
+                                </button>
+                            </div>
+
+                            {/* Winding Milestones Roadmap Trail (Visual Header) */}
+                            <div className="relative w-full h-36 sm:h-44 px-4 sm:px-6 pt-3 overflow-hidden select-none">
+                                <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 500 130">
+                                    <path
+                                        d="M 10 105 C 80 100, 120 75, 180 72 C 240 68, 280 60, 340 45 C 400 30, 440 20, 490 12"
+                                        fill="none"
+                                        stroke="#EDE9FE"
+                                        strokeWidth="36"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M 10 105 C 80 100, 120 75, 180 72 C 240 68, 280 60, 340 45 C 400 30, 440 20, 490 12"
+                                        fill="none"
+                                        stroke="#DDD6FE"
+                                        strokeWidth="16"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M 10 105 C 80 100, 120 75, 180 72 C 240 68, 280 60, 340 45 C 400 30, 440 20, 490 12"
+                                        fill="none"
+                                        stroke="#C4B5FD"
+                                        strokeWidth="2.5"
+                                        strokeDasharray="6 6"
+                                        strokeLinecap="round"
+                                    />
+                                </svg>
+
+                                <div className="absolute left-[6%] top-[60%]">
+                                    <TreeIcon className="w-4 h-6 opacity-90 drop-shadow-sm" />
+                                </div>
+                                <div className="absolute left-[44%] top-[45%]">
+                                    <TreeLight className="w-3.5 h-5 opacity-90 drop-shadow-sm" />
+                                </div>
+                                <div className="absolute left-[62%] top-[55%]">
+                                    <TreeIcon className="w-4 h-6 opacity-90 drop-shadow-sm" />
+                                </div>
+
+                                <div className="relative z-10 w-full h-full flex items-center justify-between px-3 sm:px-8">
+                                    <div className="flex flex-col items-center translate-y-7">
+                                        <span className="text-xs font-bold text-purple-600 mb-1">1</span>
+                                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#6366F1] flex items-center justify-center text-white shadow-sm ring-4 ring-white">
+                                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col items-center translate-y-2">
+                                        <span className="text-xs font-bold text-purple-600 mb-1">2</span>
+                                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#6366F1] flex items-center justify-center text-white shadow-sm ring-4 ring-white">
+                                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col items-center -translate-y-3">
+                                        <span className="text-xs font-bold text-purple-600 mb-1">3</span>
+                                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#6366F1] flex items-center justify-center text-white shadow-sm ring-4 ring-white">
+                                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col items-center -translate-y-8">
+                                        <span className="text-xs font-bold text-purple-600 mb-1">4</span>
+                                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-[3.5px] border-[#6366F1] flex items-center justify-center shadow-md ring-4 ring-purple-100">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-[#6366F1]/30 animate-ping"></div>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col items-center -translate-y-12">
+                                        <span className="text-xs font-bold text-neutral-400 mb-1">5</span>
+                                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-neutral-300/80 flex items-center justify-center text-neutral-300 ring-2 ring-white">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Headline and Intro Copy */}
+                            <div className="px-5 sm:px-6 pt-2 pb-6">
+                                <h2 className="font-display font-bold text-[28px] sm:text-[34px] text-[#0B0812] tracking-[-0.03em] leading-[1.18]">
+                                    Let's understand your<br className="hidden sm:inline" /> business from the inside.
+                                </h2>
+                                <p className="mt-2 text-[14px] sm:text-[15px] text-neutral-500 font-medium leading-relaxed max-w-xl">
+                                    We'll ask a few questions to map your processes, people, tools and goals.
+                                </p>
+                            </div>
+
+                            {/* 10 Assessment Modules Grid / List */}
+                            <div className={`px-4 sm:px-6 pb-8 ${viewMode === "web" ? "grid grid-cols-1 md:grid-cols-2 gap-3.5" : "flex flex-col space-y-3"}`}>
+                                {CATEGORIES.map((cat) => {
+                                    const IconComponent = cat.icon;
+                                    const isDone = completedMap[cat.id];
+
+                                    return (
+                                        <div
+                                            key={cat.id}
+                                            onClick={() => handleCategoryClick(cat)}
+                                            className={`group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                                                isDone
+                                                    ? "border-emerald-200/80 bg-emerald-50/20 hover:border-emerald-300 hover:shadow-sm"
+                                                    : "border-neutral-150 bg-white hover:border-purple-400 hover:shadow-md"
+                                            }`}
+                                        >
+                                            <div className="flex items-center gap-3.5 min-w-0">
+                                                <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors ${
+                                                    isDone
+                                                        ? "bg-emerald-100 text-emerald-700"
+                                                        : "bg-[#EEF0FF] text-[#6366F1] group-hover:bg-[#E0E4FF]"
+                                                }`}>
+                                                    <IconComponent className="w-5 h-5 sm:w-5.5 sm:h-5.5 stroke-[2]" />
+                                                </div>
+
+                                                <div className="truncate">
+                                                    <div className="flex items-center gap-2">
+                                                        <h3 className="font-display font-bold text-[15px] sm:text-[16px] text-[#0B0812] tracking-tight truncate">
+                                                            {cat.title}
+                                                        </h3>
+                                                        {isDone && (
+                                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                                Done
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <p className="text-[12px] sm:text-[13px] text-neutral-400 group-hover:text-neutral-500 font-normal truncate mt-0.5">
+                                                        {cat.subtitle}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="w-8 h-8 rounded-full bg-neutral-100/70 group-hover:bg-purple-50 flex items-center justify-center text-neutral-400 group-hover:text-purple-600 transition-colors flex-shrink-0 ml-2">
+                                                <ChevronRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            {/* Bottom Action Footer for Web */}
+                            <div className="px-5 sm:px-6 pt-4 pb-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div className="text-xs text-neutral-500">
+                                    Completed <strong>{completedCount}</strong> of <strong>{CATEGORIES.length}</strong> modules
+                                </div>
+                                <button
+                                    onClick={() => handleCategoryClick(CATEGORIES[0])}
+                                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-black hover:bg-neutral-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-sm"
+                                >
+                                    <span>Start Business Basics</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </>
+                    )}
+
+                </div>
+            </div>
+        </div>
+    );
+}
