@@ -159,7 +159,7 @@ You will need **two terminal windows**:
 
 ## Questionnaire: 10-Module Structural Assessment
 
-Located at `/questionnaire`, this framework converts the Figma mobile app onboarding design into an interactive, responsive web experience with a dual-mode device toggle (**Web Layout** vs **Mobile View 1:1**) and animated winding trail milestone roadmap.
+Located at `/questionnaire`, this framework converts the Figma onboarding assessment design into a modern, responsive web application with an animated winding trail milestone roadmap.
 
 Each module renders its steps strictly sequentially:
 

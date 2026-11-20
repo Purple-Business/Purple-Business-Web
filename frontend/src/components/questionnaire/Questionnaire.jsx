@@ -17,7 +17,6 @@ import {
     Check,
     ArrowRight,
     Sparkles,
-    Laptop,
     Smartphone,
     Utensils,
     Briefcase,
@@ -174,7 +173,6 @@ const TreeLight = ({ className = "w-3.5 h-4.5" }) => (
 
 export default function Questionnaire() {
     const navigate = useNavigate();
-    const [viewMode, setViewMode] = useState("web"); // 'web' or 'mobile'
     const [activeCategory, setActiveCategory] = useState(null);
 
     // Module 1: Business Basics multi-step state (1 to 4)
@@ -1012,8 +1010,8 @@ export default function Questionnaire() {
 
     return (
         <div className="min-h-screen bg-[#F6F5F2] text-[#0B0812] font-body flex flex-col items-center">
-            {/* Top Device View Toggle Bar */}
-            <div className="w-full bg-white border-b border-neutral-200/80 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+            {/* Top Bar */}
+            <div className="w-full bg-white border-b border-neutral-200/80 px-4 sm:px-8 py-3 flex items-center justify-between text-xs sm:text-sm">
                 <button
                     onClick={() => {
                         if (activeCategory) setActiveCategory(null);
@@ -1023,29 +1021,15 @@ export default function Questionnaire() {
                 >
                     <ChevronLeft className="w-4 h-4" /> {activeCategory ? "Back to Modules" : "Back to Home"}
                 </button>
-                <div className="flex items-center gap-2 bg-neutral-100 p-1 rounded-xl">
-                    <button
-                        onClick={() => setViewMode("web")}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium transition-all ${viewMode === "web" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"}`}
-                    >
-                        <Laptop className="w-3.5 h-3.5" /> Web Layout
-                    </button>
-                    <button
-                        onClick={() => setViewMode("mobile")}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium transition-all ${viewMode === "mobile" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"}`}
-                    >
-                        <Smartphone className="w-3.5 h-3.5" /> Mobile View (1:1)
-                    </button>
-                </div>
-                <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-500">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 font-medium bg-neutral-100/80 px-3 py-1.5 rounded-full">
                     <span className="inline-block w-2 h-2 rounded-full bg-purple-600"></span>
-                    <span>Progress: <strong>{progressPercent}%</strong></span>
+                    <span>Progress: <strong className="text-neutral-900">{progressPercent}%</strong></span>
                 </div>
             </div>
 
             {/* Container */}
-            <div className={`w-full py-6 sm:py-10 px-3 sm:px-6 flex justify-center transition-all ${viewMode === "mobile" ? "max-w-[420px]" : "max-w-4xl"}`}>
-                <div className={`w-full bg-white transition-all ${viewMode === "mobile" ? "rounded-[2.5rem] shadow-2xl border-4 border-neutral-800 overflow-hidden" : "rounded-3xl shadow-sm border border-neutral-200/70 p-6 sm:p-10"}`}>
+            <div className="w-full py-6 sm:py-10 px-4 sm:px-6 flex justify-center max-w-4xl">
+                <div className="w-full bg-white rounded-3xl shadow-sm border border-neutral-200/70 p-6 sm:p-10">
 
                     {/* ========================================================================= */}
                     {/* SCENARIO A: 1. BUSINESS BASICS STEP-BY-STEP (1 to 4)                     */}
@@ -3573,8 +3557,8 @@ export default function Questionnaire() {
                                 </p>
                             </div>
 
-                            {/* 10 Assessment Modules Grid / List */}
-                            <div className={`px-4 sm:px-6 pb-8 ${viewMode === "web" ? "grid grid-cols-1 md:grid-cols-2 gap-3.5" : "flex flex-col space-y-3"}`}>
+                            {/* 10 Assessment Modules Grid */}
+                            <div className="px-4 sm:px-6 pb-8 grid grid-cols-1 md:grid-cols-2 gap-3.5">
                                 {CATEGORIES.map((cat) => {
                                     const IconComponent = cat.icon;
                                     const isDone = completedMap[cat.id];
