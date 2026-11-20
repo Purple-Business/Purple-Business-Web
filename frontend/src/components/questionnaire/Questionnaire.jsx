@@ -1132,13 +1132,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setBusinessBasicsStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1211,7 +1213,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setBusinessBasicsStep(3)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1256,7 +1259,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setBusinessBasicsStep(4)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1322,7 +1326,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={handleFinishBasics}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Complete & Save</span>
                                             <Check className="w-4 h-4 stroke-[3]" />
@@ -1431,13 +1436,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setCustomersStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1503,7 +1510,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setCustomersStep(3)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1569,7 +1577,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setCustomersStep(4)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1635,7 +1644,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={handleFinishCustomers}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Complete & Save</span>
                                             <Check className="w-4 h-4 stroke-[3]" />
@@ -1772,13 +1782,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setProductsStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -1934,7 +1946,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setProductsStep(3)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2002,7 +2015,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setProductsStep(4)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2071,7 +2085,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={handleFinishProducts}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Complete & Save</span>
                                             <Check className="w-4 h-4 stroke-[3]" />
@@ -2184,13 +2199,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setMarketingStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2266,7 +2283,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={() => setMarketingStep(3)}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2334,7 +2352,8 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-end">
                                         <button
                                             onClick={handleFinishMarketing}
-                                            className="w-full sm:w-auto px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="w-full sm:w-auto min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2447,13 +2466,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setGoalsStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2528,13 +2549,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setGoalsStep(1)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={handleFinishGoals}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2647,13 +2670,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setOperationsStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2733,13 +2758,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setOperationsStep(1)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={handleFinishOperations}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2859,13 +2886,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setTechnologyStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -2961,13 +2990,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setTechnologyStep(1)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={handleFinishTechnology}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -3066,13 +3097,15 @@ export default function Questionnaire() {
                                 <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                     <button
                                         onClick={() => setActiveCategory(null)}
-                                        className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                        className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                     >
                                         Back
                                     </button>
                                     <button
                                         onClick={handleFinishTools}
-                                        className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                        className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                     >
                                         <span>Next</span>
                                         <ArrowRight className="w-4 h-4" />
@@ -3184,13 +3217,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setPeopleStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -3258,13 +3293,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setPeopleStep(1)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={handleFinishPeople}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -3384,13 +3421,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setActiveCategory(null)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={() => setFinanceStep(2)}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -3465,13 +3504,15 @@ export default function Questionnaire() {
                                     <div className="pt-4 pb-2 border-t border-neutral-100 flex items-center justify-between">
                                         <button
                                             onClick={() => setFinanceStep(1)}
-                                            className="px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors"
+                                            className="w-[98px] h-[36px] rounded-[8px] bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-sm transition-colors flex items-center justify-center opacity-100"
+                                            style={{ width: "98px", height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             Back
                                         </button>
                                         <button
                                             onClick={handleFinishFinance}
-                                            className="px-8 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
+                                            className="min-w-[98px] px-6 h-[36px] rounded-[8px] bg-neutral-900 hover:bg-black text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow-sm opacity-100"
+                                            style={{ height: "36px", borderRadius: "8px", opacity: 1 }}
                                         >
                                             <span>Next</span>
                                             <ArrowRight className="w-4 h-4" />
