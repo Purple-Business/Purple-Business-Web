@@ -78,6 +78,7 @@ export const CATEGORIES = [
         title: "Business Basics",
         subtitle: "Entity, founding date, team size",
         icon: Store,
+        iconSvg: "/assets/questionnaire/icons/business-basics.svg",
         step: 1
     },
     {
