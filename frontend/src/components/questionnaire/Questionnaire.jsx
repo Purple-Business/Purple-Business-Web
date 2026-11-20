@@ -3631,7 +3631,7 @@ export default function Questionnaire() {
                             </div>
 
                             {/* 10 Assessment Modules Grid */}
-                            <div className="px-4 sm:px-6 pb-8 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div className="px-4 sm:px-6 pb-8 grid grid-cols-1 md:grid-cols-2 gap-3.5 justify-items-center max-w-[730px] mx-auto">
                                 {CATEGORIES.map((cat) => {
                                     const IconComponent = cat.icon;
                                     const isDone = completedMap[cat.id];
@@ -3640,24 +3640,34 @@ export default function Questionnaire() {
                                         <div
                                             key={cat.id}
                                             onClick={() => handleCategoryClick(cat)}
-                                            className={`group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                                            className={`group flex items-center justify-between w-full max-w-[350px] h-[68px] p-[14px] rounded-[12px] border border-solid transition-all duration-200 cursor-pointer opacity-100 ${
                                                 isDone
                                                     ? "border-emerald-200/80 bg-emerald-50/20 hover:border-emerald-300 hover:shadow-sm"
                                                     : "border-neutral-150 bg-white hover:border-purple-400 hover:shadow-md"
                                             }`}
+                                            style={{
+                                                width: "350px",
+                                                maxWidth: "100%",
+                                                height: "68px",
+                                                borderRadius: "12px",
+                                                borderWidth: "1px",
+                                                padding: "14px",
+                                                justifyContent: "space-between",
+                                                opacity: 1
+                                            }}
                                         >
-                                            <div className="flex items-center gap-3.5 min-w-0">
-                                                <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors ${
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0 transition-colors ${
                                                     isDone
                                                         ? "bg-emerald-100 text-emerald-700"
                                                         : "bg-[#EEF0FF] text-[#6366F1] group-hover:bg-[#E0E4FF]"
                                                 }`}>
-                                                    <IconComponent className="w-5 h-5 sm:w-5.5 sm:h-5.5 stroke-[2]" />
+                                                    <IconComponent className="w-5 h-5 stroke-[2]" />
                                                 </div>
 
-                                                <div className="truncate">
+                                                <div className="truncate min-w-0">
                                                     <div className="flex items-center gap-2">
-                                                        <h3 className="font-display font-bold text-[15px] sm:text-[16px] text-[#0B0812] tracking-tight truncate">
+                                                        <h3 className="font-display font-bold text-[14px] text-[#0B0812] tracking-tight truncate leading-tight">
                                                             {cat.title}
                                                         </h3>
                                                         {isDone && (
@@ -3666,13 +3676,13 @@ export default function Questionnaire() {
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <p className="text-[12px] sm:text-[13px] text-neutral-400 group-hover:text-neutral-500 font-normal truncate mt-0.5">
+                                                    <p className="text-[11px] text-neutral-400 group-hover:text-neutral-500 font-normal truncate mt-0.5 leading-tight">
                                                         {cat.subtitle}
                                                     </p>
                                                 </div>
                                             </div>
 
-                                            <div className="w-8 h-8 rounded-full bg-neutral-100/70 group-hover:bg-purple-50 flex items-center justify-center text-neutral-400 group-hover:text-purple-600 transition-colors flex-shrink-0 ml-2">
+                                            <div className="w-7 h-7 rounded-full bg-neutral-100/70 group-hover:bg-purple-50 flex items-center justify-center text-neutral-400 group-hover:text-purple-600 transition-colors flex-shrink-0 ml-2">
                                                 <ChevronRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
                                             </div>
                                         </div>
