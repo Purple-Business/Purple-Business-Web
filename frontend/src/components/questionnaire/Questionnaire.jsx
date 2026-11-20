@@ -178,80 +178,81 @@ export default function Questionnaire() {
     // Module 1: Business Basics multi-step state (1 to 4)
     const [businessBasicsStep, setBusinessBasicsStep] = useState(1);
     const [basicsData, setBasicsData] = useState({
-        businessType: "restaurant-cafe",
-        stage: "1-3-years",
+        businessType: "",
+        stage: "",
         description: "",
-        presence: "both"
+        presence: ""
     });
 
     // Module 2: Customers multi-step state (1 to 4)
     const [customersStep, setCustomersStep] = useState(1);
     const [customersData, setCustomersData] = useState({
-        buyerType: "working-professionals",
-        ageGroup: "25-34",
-        reasons: ["better-quality", "unique-offerings"],
-        retentionPattern: "high-repeat"
+        buyerType: "",
+        ageGroup: "",
+        reasons: [],
+        retentionPattern: ""
     });
 
     // Module 3: Products & Services multi-step state (1 to 4)
     const [productsStep, setProductsStep] = useState(1);
     const [productsData, setProductsData] = useState({
-        bestseller1: "Signature Salmon Nigiri Box",
-        bestseller2: "Spicy Tuna Crunch Roll",
-        bestseller3: "Chef Omakase Lunch Special",
-        minPrice: "350",
-        maxPrice: "1,200",
-        spendRange: "500-1000",
-        profitableProducts: ["salmon-nigiri", "omakase-special"]
+        pricingMethod: "",
+        bestseller1: "",
+        bestseller2: "",
+        bestseller3: "",
+        minPrice: "",
+        maxPrice: "",
+        spendRange: "",
+        profitableProducts: []
     });
 
     // Module 4: Marketing & Sales multi-step state (1 to 3)
     const [marketingStep, setMarketingStep] = useState(1);
     const [marketingData, setMarketingData] = useState({
-        adPerformance: "generated-more",
-        triedPaidAds: "yes",
-        discoveryChannels: ["instagram-facebook", "google-search"]
+        adPerformance: "",
+        triedPaidAds: "",
+        discoveryChannels: []
     });
 
     // Module 5: Goals & Metrics multi-step state (1 to 2)
     const [goalsStep, setGoalsStep] = useState(1);
     const [goalsData, setGoalsData] = useState({
-        mainGoal: "get-more-customers",
-        mainChallenge: "not-enough-customers"
+        mainGoal: "",
+        mainChallenge: ""
     });
 
     // Module 6: Operations multi-step state (1 to 2)
     const [operationsStep, setOperationsStep] = useState(1);
     const [operationsData, setOperationsData] = useState({
-        timeConsumer: "orders-bookings",
+        timeConsumer: "",
         automationTask: ""
     });
 
     // Module 7: Technology multi-step state (1 to 2)
     const [technologyStep, setTechnologyStep] = useState(1);
     const [technologyData, setTechnologyData] = useState({
-        comfortLevel: "somewhat-comfortable",
-        usePlatforms: "yes"
+        comfortLevel: "",
+        usePlatforms: ""
     });
 
     // Module 8: Tools & Systems multi-step state (Step 1 of 1)
     const [toolsStep, setToolsStep] = useState(1);
     const [toolsData, setToolsData] = useState({
-        selectedTools: ["whatsapp-business", "google-business"]
+        selectedTools: []
     });
 
     // Module 9: People multi-step state (1 to 2)
     const [peopleStep, setPeopleStep] = useState(1);
     const [peopleData, setPeopleData] = useState({
-        teamSize: "2-5",
-        helpAreas: ["building-website", "ads-marketing"]
+        teamSize: "",
+        helpAreas: []
     });
 
     // Module 10: Finance multi-step state (1 to 2)
     const [financeStep, setFinanceStep] = useState(1);
     const [financeData, setFinanceData] = useState({
-        monthlyProfit: "1-5-lakh",
-        marketingBudget: "5000-10000"
+        monthlyProfit: "",
+        marketingBudget: ""
     });
 
     const [completedMap, setCompletedMap] = useState({
@@ -1803,19 +1804,32 @@ export default function Questionnaire() {
 
                                         <div className="space-y-4 pb-6">
                                             {/* Card 1: Typical Price Bracket */}
-                                            <div className="p-4 sm:p-5 rounded-2xl border-2 border-purple-600 bg-purple-50/20 ring-2 ring-purple-100 space-y-4">
+                                            <div
+                                                onClick={() => setProductsData(prev => ({ ...prev, pricingMethod: "bracket" }))}
+                                                className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer space-y-4 ${
+                                                    productsData.pricingMethod === "bracket"
+                                                        ? "border-2 border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                        : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                }`}
+                                            >
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                                                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                                                            productsData.pricingMethod === "bracket" ? "bg-purple-100 text-purple-700" : "bg-neutral-100 text-neutral-600"
+                                                        }`}>
                                                             <Sliders className="w-4 h-4" />
                                                         </div>
                                                         <div>
-                                                            <h4 className="text-sm font-bold text-purple-950">Typical Price Bracket</h4>
+                                                            <h4 className={`text-sm font-bold ${productsData.pricingMethod === "bracket" ? "text-purple-950" : "text-ink"}`}>
+                                                                Typical Price Bracket
+                                                            </h4>
                                                             <p className="text-xs text-neutral-500">Estimated baseline range across all standard orders</p>
                                                         </div>
                                                     </div>
-                                                    <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center">
-                                                        <Check className="w-3 h-3 stroke-[3]" />
+                                                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                        productsData.pricingMethod === "bracket" ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                    }`}>
+                                                        {productsData.pricingMethod === "bracket" && <Check className="w-3 h-3 stroke-[3]" />}
                                                     </div>
                                                 </div>
 
@@ -1827,7 +1841,7 @@ export default function Questionnaire() {
                                                             <input
                                                                 type="text"
                                                                 value={productsData.minPrice}
-                                                                onChange={(e) => setProductsData(prev => ({ ...prev, minPrice: e.target.value }))}
+                                                                onChange={(e) => setProductsData(prev => ({ ...prev, minPrice: e.target.value, pricingMethod: "bracket" }))}
                                                                 placeholder="350"
                                                                 className="w-full text-sm font-semibold outline-none bg-transparent text-ink"
                                                             />
@@ -1842,7 +1856,7 @@ export default function Questionnaire() {
                                                             <input
                                                                 type="text"
                                                                 value={productsData.maxPrice}
-                                                                onChange={(e) => setProductsData(prev => ({ ...prev, maxPrice: e.target.value }))}
+                                                                onChange={(e) => setProductsData(prev => ({ ...prev, maxPrice: e.target.value, pricingMethod: "bracket" }))}
                                                                 placeholder="1,200"
                                                                 className="w-full text-sm font-semibold outline-none bg-transparent text-ink"
                                                             />
@@ -1853,20 +1867,38 @@ export default function Questionnaire() {
                                             </div>
 
                                             {/* Card 2: Key Offerings Breakdown */}
-                                            <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white space-y-3">
+                                            <div
+                                                onClick={() => setProductsData(prev => ({ ...prev, pricingMethod: "breakdown" }))}
+                                                className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer space-y-3 ${
+                                                    productsData.pricingMethod === "breakdown"
+                                                        ? "border-2 border-purple-600 bg-purple-50/20 ring-2 ring-purple-100"
+                                                        : "border-neutral-200 hover:border-neutral-300 bg-white"
+                                                }`}
+                                            >
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-xl bg-neutral-100 text-neutral-600 flex items-center justify-center">
+                                                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                                                            productsData.pricingMethod === "breakdown" ? "bg-purple-100 text-purple-700" : "bg-neutral-100 text-neutral-600"
+                                                        }`}>
                                                             <Store className="w-4 h-4" />
                                                         </div>
                                                         <div>
-                                                            <h4 className="text-sm font-bold text-ink">Key Offerings Breakdown</h4>
+                                                            <h4 className={`text-sm font-bold ${productsData.pricingMethod === "breakdown" ? "text-purple-950" : "text-ink"}`}>
+                                                                Key Offerings Breakdown
+                                                            </h4>
                                                             <p className="text-xs text-neutral-400">Customized prices for identified top 3 catalog items</p>
                                                         </div>
                                                     </div>
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
-                                                        3 Items
-                                                    </span>
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">
+                                                            3 Items
+                                                        </span>
+                                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+                                                            productsData.pricingMethod === "breakdown" ? "border-purple-600 bg-purple-600 text-white" : "border-neutral-300 bg-white"
+                                                        }`}>
+                                                            {productsData.pricingMethod === "breakdown" && <Check className="w-3 h-3 stroke-[3]" />}
+                                                        </div>
+                                                    </div>
                                                 </div>
 
                                                 <div className="space-y-2 pt-2 text-xs">
