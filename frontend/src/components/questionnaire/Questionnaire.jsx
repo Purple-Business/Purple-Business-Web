@@ -284,21 +284,21 @@ export default function Questionnaire() {
                                             }}
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
-                                                {cat.iconSvg && !isDone ? (
-                                                    <img
-                                                        src={`${process.env.PUBLIC_URL}${cat.iconSvg}`}
-                                                        alt={cat.title}
-                                                        className="w-10 h-10 rounded-[10px] object-contain flex-shrink-0"
-                                                    />
-                                                ) : (
-                                                    <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0 transition-colors ${
-                                                        isDone
-                                                            ? "bg-emerald-100 text-emerald-700"
-                                                            : "bg-[#EEF0FF] text-[#6366F1] group-hover:bg-[#E0E4FF]"
-                                                    }`}>
+                                                <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0 transition-colors ${
+                                                    isDone
+                                                        ? "bg-emerald-100 text-emerald-700"
+                                                        : "bg-[#EEF0FF] text-[#6366F1] group-hover:bg-[#E0E4FF]"
+                                                }`}>
+                                                    {cat.iconSvg && !isDone ? (
+                                                        <img
+                                                            src={`${process.env.PUBLIC_URL}${cat.iconSvg}`}
+                                                            alt={cat.title}
+                                                            className="w-10 h-10 object-contain pointer-events-none"
+                                                        />
+                                                    ) : (
                                                         <IconComponent className="w-5 h-5 stroke-[2]" />
-                                                    </div>
-                                                )}
+                                                    )}
+                                                </div>
 
                                                 <div className="truncate min-w-0">
                                                     <div className="flex items-center gap-2">
