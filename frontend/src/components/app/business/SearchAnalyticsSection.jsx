@@ -119,7 +119,7 @@ export default function SearchAnalyticsSection({
           <div className="flex items-start justify-between gap-3 sm:items-center">
             <div className="flex min-w-0 items-center gap-3">
               <img
-                src="/assets/console-icons/icon-gsc.svg"
+                src="/assets/app/business/analytics/icon-gsc.svg"
                 alt="Google Search Console"
                 width={32}
                 height={32}
@@ -242,7 +242,7 @@ export default function SearchAnalyticsSection({
         >
           <div className="flex min-w-0 items-center gap-3">
             <img
-              src="/assets/console-icons/icon-ga4.svg"
+              src="/assets/app/business/analytics/icon-ga4.svg"
               alt="Google Analytics 4"
               width={32}
               height={32}

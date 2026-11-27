@@ -20,7 +20,7 @@ const SAMPLE_PRODUCTS = [
     name: "Crunchy Tempura Maki",
     price: 349,
     currency: "₹",
-    image: "/assets/what-you-sell/product-1.jpg",
+    image: "/assets/app/business/catalog/product-1.jpg",
     category: "Sample Showcase Item",
     description:
       "Sample menu item imported from the Kairo Sushi Figma design until product catalog sync is connected.",

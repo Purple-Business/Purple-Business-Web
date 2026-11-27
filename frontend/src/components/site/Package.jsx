@@ -122,11 +122,11 @@ export const Pricing = () => (
 );
 
 const TEAM = [
-    ["Mayank Mishra", "/assets/team-bhuvanyu.png"],
-    ["Animesh Pimparikar", "/assets/team-anagh.png"],
-    ["Dinesh Reddy", "/assets/team-dinesh.png"],
-    ["Anagh Bisht", "/assets/team-animesh.png"],
-    ["Bhuvanyu Sharma", "/assets/team-mayank.png"],
+    ["Mayank Mishra", "/assets/site/team/team-bhuvanyu.png"],
+    ["Animesh Pimparikar", "/assets/site/team/team-anagh.png"],
+    ["Dinesh Reddy", "/assets/site/team/team-dinesh.png"],
+    ["Anagh Bisht", "/assets/site/team/team-animesh.png"],
+    ["Bhuvanyu Sharma", "/assets/site/team/team-mayank.png"],
 ];
 
 export const Team = () => (
@@ -147,7 +147,7 @@ export const Team = () => (
         <Reveal delay={0.1} className="mx-auto mt-10 max-w-2xl">
             <div className="flex items-center gap-4 rounded-[1.5rem] border border-neutral-200 bg-white p-6" data-testid="meet-call-card">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-paper">
-                    <img src="/assets/meet-logo.png" alt="Google Meet" className="h-7 w-7" />
+                    <img src="/assets/brand/meet-logo.png" alt="Google Meet" className="h-7 w-7" />
                 </span>
                 <div>
                     <p className="font-display text-base font-bold text-ink">Video call with an expert marketer</p>
@@ -182,14 +182,14 @@ const FOUNDERS = [
         role: "Founder.",
         focus: "Product, marketing and growth.",
         bio: "Led Trademarkia, a $14M ARR legal app for small businesses, and always wanted to build something bigger for small business owners.",
-        img: "/assets/founder-b.png",
+        img: "/assets/site/team/founder-b.png",
     },
     {
         name: ["Likhit", "Garimella"],
         role: "Co-Founder.",
         focus: "Tech, app development and AI.",
         bio: "Built Venmo (by PayPal), a go-to payments solution for small businesses, and believes small businesses shouldn’t be left behind in the AI wave.",
-        img: "/assets/founder-a.png",
+        img: "/assets/site/team/founder-a.png",
     },
 ];
 

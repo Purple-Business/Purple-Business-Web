@@ -16,7 +16,7 @@ export default function BooksIndex() {
             <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-8">
                 <div className="flex items-center justify-between">
                     <Link to="/" data-testid="books-home-link" aria-label="Purple Business — home">
-                        <img src="/assets/logo-dark.png" alt="Purple Business" className="h-9 w-auto rounded-lg" />
+                        <img src="/assets/brand/logo-dark.png" alt="Purple Business" className="h-9 w-auto rounded-lg" />
                     </Link>
                     <Link
                         to="/"

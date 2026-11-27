@@ -26,8 +26,6 @@ export const Reveal = ({ children, delay = 0, className = "", y = 36 }) => (
     </motion.div>
 );
 
-export const Eyebrow = () => null;
-
 export const PurpleMark = ({ className = "h-6 w-6" }) => (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
         <path d="M12 14 H52 L32 50 Z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />

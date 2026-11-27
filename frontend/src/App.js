@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
-import "@/App.css";
 import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
 import { Nav } from "@/components/site/Nav";
@@ -88,7 +87,7 @@ function App() {
     }, []);
 
     return (
-        <div className="App bg-paper font-body text-ink">
+        <div className="min-h-screen bg-paper font-body text-ink">
             <BrowserRouter>
                 <ScrollManager />
                 <Routes>

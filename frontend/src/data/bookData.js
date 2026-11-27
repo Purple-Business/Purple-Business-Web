@@ -4,7 +4,7 @@ export const BOOK = {
   "title": "Slow days and quiet weeks",
   "author": "Supreet",
   "authorRole": "Founder, Purple Business",
-  "cover": "/assets/book/cover.webp",
+  "cover": "/assets/books/cover.webp",
   "tagline": "Carefully crafted for every small business owner with bigger ambitions.",
   "ownerTypes": [
     "Café owner",
@@ -124,7 +124,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p7.webp",
+          "src": "/assets/books/illus-p7.webp",
           "w": 1100,
           "h": 1512
         },
@@ -292,7 +292,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p14.webp",
+          "src": "/assets/books/illus-p14.webp",
           "w": 1100,
           "h": 1512
         },
@@ -718,7 +718,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p36.webp",
+          "src": "/assets/books/illus-p36.webp",
           "w": 1100,
           "h": 1513
         },
@@ -1256,7 +1256,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p67.webp",
+          "src": "/assets/books/illus-p67.webp",
           "w": 1100,
           "h": 1513
         }
@@ -1360,7 +1360,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p73.webp",
+          "src": "/assets/books/illus-p73.webp",
           "w": 1100,
           "h": 1513
         },
@@ -1466,7 +1466,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p80.webp",
+          "src": "/assets/books/illus-p80.webp",
           "w": 1100,
           "h": 1513
         },
@@ -1706,7 +1706,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p94.webp",
+          "src": "/assets/books/illus-p94.webp",
           "w": 1100,
           "h": 1513
         },
@@ -2054,7 +2054,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p113.webp",
+          "src": "/assets/books/illus-p113.webp",
           "w": 1100,
           "h": 1513
         },
@@ -2228,7 +2228,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p123.webp",
+          "src": "/assets/books/illus-p123.webp",
           "w": 1100,
           "h": 1513
         }
@@ -2408,7 +2408,7 @@ export const BOOK = {
         },
         {
           "t": "img",
-          "src": "/assets/book/illus-p132.webp",
+          "src": "/assets/books/illus-p132.webp",
           "w": 1100,
           "h": 1513
         },

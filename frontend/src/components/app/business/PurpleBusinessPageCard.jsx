@@ -215,7 +215,7 @@ export default function PurpleBusinessPageCard({
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <img
-              src="/assets/purple-business-page/pbp-logo-badge.svg"
+              src="/assets/app/business/purple-page/pbp-logo-badge.svg"
               alt="Purple Business"
               width={48}
               height={48}
@@ -374,7 +374,7 @@ export default function PurpleBusinessPageCard({
             {/* Embedded Figma QR Code inside White Square Container */}
             <div className="flex h-[100px] w-[100px] shrink-0 items-center justify-center rounded-[16px] border border-[#E0E7FF] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:h-[112px] sm:w-[112px] sm:p-[22px]">
               <img
-                src="/assets/purple-business-page/pbp-review-qr.png"
+                src="/assets/app/business/purple-page/pbp-review-qr.png"
                 alt="Demo QR code for 5 star Google review"
                 width={447}
                 height={447}
@@ -572,7 +572,7 @@ export default function PurpleBusinessPageCard({
           </DialogHeader>
           <div className="flex flex-col items-center gap-3 rounded-xl border border-[#E0E7FF] bg-[#FAF8FF] p-4 text-center">
             <img
-              src="/assets/purple-business-page/pbp-review-qr.png"
+              src="/assets/app/business/purple-page/pbp-review-qr.png"
               alt="Demo QR preview"
               className="h-24 w-24 rounded-lg bg-white p-2 shadow-sm"
             />

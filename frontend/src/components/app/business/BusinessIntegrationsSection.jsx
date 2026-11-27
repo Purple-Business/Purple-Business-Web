@@ -110,7 +110,7 @@ export default function BusinessIntegrationsSection({
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
               <img
-                src="/assets/integrations/meta-emblem.svg"
+                src="/assets/app/business/integrations/meta-emblem.svg"
                 alt="Instagram and Facebook"
                 width={74}
                 height={47}
@@ -122,7 +122,7 @@ export default function BusinessIntegrationsSection({
                     Meta Business Suite
                   </h2>
                   <img
-                    src="/assets/integrations/meta-verified.svg"
+                    src="/assets/app/business/integrations/meta-verified.svg"
                     alt="Verified workspace"
                     width={16}
                     height={16}
@@ -156,7 +156,7 @@ export default function BusinessIntegrationsSection({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <img
-                  src="/assets/integrations/icon-account-at.svg"
+                  src="/assets/app/business/integrations/icon-account-at.svg"
                   alt=""
                   width={16}
                   height={16}
@@ -170,7 +170,7 @@ export default function BusinessIntegrationsSection({
                 </span>
               </div>
               <img
-                src="/assets/integrations/icon-account-check.svg"
+                src="/assets/app/business/integrations/icon-account-check.svg"
                 alt="Connected"
                 width={16}
                 height={16}
@@ -187,7 +187,7 @@ export default function BusinessIntegrationsSection({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <img
-                  src="/assets/integrations/icon-account-store.svg"
+                  src="/assets/app/business/integrations/icon-account-store.svg"
                   alt=""
                   width={16}
                   height={16}
@@ -201,7 +201,7 @@ export default function BusinessIntegrationsSection({
                 </span>
               </div>
               <img
-                src="/assets/integrations/icon-account-check.svg"
+                src="/assets/app/business/integrations/icon-account-check.svg"
                 alt="Connected"
                 width={16}
                 height={16}
@@ -216,7 +216,7 @@ export default function BusinessIntegrationsSection({
             className="mt-3.5 flex items-start gap-2.5 sm:mt-4 sm:items-center"
           >
             <img
-              src="/assets/integrations/icon-followers.svg"
+              src="/assets/app/business/integrations/icon-followers.svg"
               alt=""
               width={18}
               height={18}
@@ -245,7 +245,7 @@ export default function BusinessIntegrationsSection({
           >
             <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <img
-                src="/assets/integrations/icon-whatsapp.svg"
+                src="/assets/app/business/integrations/icon-whatsapp.svg"
                 alt="WhatsApp Business"
                 width={40}
                 height={40}
@@ -274,7 +274,7 @@ export default function BusinessIntegrationsSection({
           >
             <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <img
-                src="/assets/integrations/icon-payments.svg"
+                src="/assets/app/business/integrations/icon-payments.svg"
                 alt="Payments and QR Gateways"
                 width={40}
                 height={40}
@@ -304,7 +304,7 @@ export default function BusinessIntegrationsSection({
             <div className="flex items-start justify-between gap-2 sm:gap-3">
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <img
-                  src="/assets/integrations/icon-pos.svg"
+                  src="/assets/app/business/integrations/icon-pos.svg"
                   alt="POS / Billing"
                   width={44}
                   height={44}
@@ -356,7 +356,7 @@ export default function BusinessIntegrationsSection({
             <div className="flex items-center justify-between gap-2 sm:gap-3">
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <img
-                  src="/assets/integrations/icon-accounting.svg"
+                  src="/assets/app/business/integrations/icon-accounting.svg"
                   alt="Accounting and Tally"
                   width={40}
                   height={40}

@@ -51,7 +51,7 @@ export const Nav = () => {
                         onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))}
                         aria-label="Purple Business — back to top"
                     >
-                        <img src="/assets/logo-dark.png" alt="Purple Business" className="h-8 w-auto rounded-lg" />
+                        <img src="/assets/brand/logo-dark.png" alt="Purple Business" className="h-8 w-auto rounded-lg" />
                     </button>
                     <div className="ml-3 hidden items-center gap-0.5 lg:flex">
                         {LINKS.map(([label, href, id]) => (

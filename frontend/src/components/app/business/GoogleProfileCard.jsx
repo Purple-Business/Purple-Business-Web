@@ -237,7 +237,7 @@ export default function GoogleProfileCard() {
             {/* Mobile (< 768px): Exact Figma SVG header with accessible trigger */}
             <div className="relative w-full md:hidden">
               <img
-                src="/assets/business-profile/gbp-listing-header.svg"
+                src="/assets/app/business/google-profile/gbp-listing-header.svg"
                 alt="Google Business Profile — Kairo Sushi (Live)"
                 className="block h-auto w-full select-none"
               />
@@ -254,7 +254,7 @@ export default function GoogleProfileCard() {
             <div className="hidden items-center justify-between gap-2 md:flex lg:gap-4">
               <div className="flex min-w-0 items-center gap-2.5 lg:gap-3.5">
                 <img
-                  src="/assets/business-profile/gbp-google-icon.svg"
+                  src="/assets/app/business/google-profile/gbp-google-icon.svg"
                   alt="Google"
                   width={44}
                   height={44}
@@ -282,7 +282,7 @@ export default function GoogleProfileCard() {
             {/* SECTION 3: BUSINESS PHOTO GALLERY (Editable merchant illustration.svg) */}
             <div className="mt-3 aspect-[351/158] w-full overflow-hidden rounded-[12px] bg-[#EDE8E2] md:mt-4 md:rounded-[14px] lg:mt-5">
               <img
-                src="/assets/business-profile/gbp-photo-gallery.svg"
+                src="/assets/app/business/google-profile/gbp-photo-gallery.svg"
                 alt="Kairo Sushi storefront and freshly prepared sushi box"
                 className="block h-full w-full select-none object-cover"
               />
@@ -292,7 +292,7 @@ export default function GoogleProfileCard() {
             {/* Mobile (< 768px): Exact Figma SVG details with accessible trigger */}
             <div className="relative mt-3.5 w-full md:hidden">
               <img
-                src="/assets/business-profile/gbp-business-details.svg"
+                src="/assets/app/business/google-profile/gbp-business-details.svg"
                 alt="Kairo Sushi, Restaurant, ₹200–400, Open — 3rd Floor, Food Court, GSM Mall, ICRISAT Colony, Hyderabad, 500049"
                 className="block h-auto w-full select-none"
               />

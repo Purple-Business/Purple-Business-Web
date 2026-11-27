@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
  * Reusable brand header and 3D storefront diorama hero banner.
  */
 export default function BusinessHeroShowcase({
-    brandLogoSrc = `${process.env.PUBLIC_URL}/assets/logo-dark.png`,
+    brandLogoSrc = `${process.env.PUBLIC_URL}/assets/brand/logo-dark.png`,
     brandLogoAlt = "Purple Business",
-    businessLogoSrc = `${process.env.PUBLIC_URL}/assets/business/kairo-sushi-logo.svg`,
+    businessLogoSrc = `${process.env.PUBLIC_URL}/assets/app/business/showcase/kairo-sushi-logo.svg`,
     businessName = "Kairo Sushi",
-    storefrontImageSrc = `${process.env.PUBLIC_URL}/assets/business/kairo-sushi-storefront.svg`,
+    storefrontImageSrc = `${process.env.PUBLIC_URL}/assets/app/business/showcase/kairo-sushi-storefront.svg`,
     storefrontAlt = "Kairo Sushi 3D storefront showcase",
     className = "",
 }) {

@@ -241,7 +241,7 @@ export default function Questionnaire() {
                             {/* Winding Milestones Roadmap Trail (Visual Header from Figma: 410.29 x 279 Hug) */}
                             <div className="w-full flex justify-center px-2 sm:px-6 pt-3 pb-2 overflow-hidden select-none">
                                 <img
-                                    src={`${process.env.PUBLIC_URL}/assets/questionnaire/Question%20Framing%20%26%20Headline_margin.svg`}
+                                    src={`${process.env.PUBLIC_URL}/assets/app/questionnaire/question-framing-roadmap.svg`}
                                     alt="Question Framing & Milestones"
                                     className="w-full max-w-[390px] sm:max-w-[420px] h-auto object-contain select-none"
                                 />

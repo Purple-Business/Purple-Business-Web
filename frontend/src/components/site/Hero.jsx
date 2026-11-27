@@ -24,9 +24,9 @@ export const Hero = ({ businessName, onBusinessName }) => (
                     className="font-display text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl"
                 >
                     Simplest app to manage your Google Profile
-                    <img src="/assets/icon-gbp.png" alt="Google Business Profile" className="mx-1.5 inline-block h-[1.35em] w-auto rounded-full align-[-0.22em]" />
+                    <img src="/assets/site/hero/icon-gbp.png" alt="Google Business Profile" className="mx-1.5 inline-block h-[1.35em] w-auto rounded-full align-[-0.22em]" />
                     , run Google & Meta ads
-                    <img src="/assets/icon-ads.png" alt="Google Ads and Meta" className="mx-1.5 inline-block h-[1.35em] w-auto rounded-full align-[-0.22em]" />
+                    <img src="/assets/site/hero/icon-ads.png" alt="Google Ads and Meta" className="mx-1.5 inline-block h-[1.35em] w-auto rounded-full align-[-0.22em]" />
                     {" "}and create stunning AI ads.
                 </motion.h1>
 
@@ -80,7 +80,7 @@ export const Hero = ({ businessName, onBusinessName }) => (
         >
             <div className="overflow-hidden rounded-[2rem] sm:rounded-[3rem]">
                 <img
-                    src="/assets/hero-wide.webp"
+                    src="/assets/site/hero/hero-wide.webp"
                     alt="Small business owners, with a Purple Business owner at the centre"
                     className="h-auto w-full"
                     data-testid="hero-image"

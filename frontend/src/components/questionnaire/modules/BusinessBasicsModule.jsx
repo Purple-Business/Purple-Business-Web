@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Store } from "lucide-react";
 import StepHeader from "../shared/StepHeader";
 import StepFooter from "../shared/StepFooter";
 import OptionCard from "../shared/OptionCard";
@@ -118,7 +117,7 @@ export default function BusinessBasicsModule({ data, setData, onBack, onComplete
                         <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm space-y-3">
                             <div className="flex items-center gap-2 text-xs font-bold text-neutral-700">
                                 <img
-                                    src={`${process.env.PUBLIC_URL}/assets/questionnaire/icons/business-basics.svg`}
+                                    src={`${process.env.PUBLIC_URL}/assets/app/questionnaire/icons/business-basics.svg`}
                                     alt=""
                                     className="w-5 h-5 rounded-md object-contain"
                                 />
