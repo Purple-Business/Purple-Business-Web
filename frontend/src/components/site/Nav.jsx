@@ -72,11 +72,11 @@ export const Nav = () => {
                             Books
                         </button>
                         <button
-                            data-testid="nav-link-questionnaire"
-                            onClick={() => { setOpen(false); navigate("/questionnaire"); }}
+                            data-testid="nav-link-business"
+                            onClick={() => { setOpen(false); navigate("/business"); }}
                             className="rounded-full px-4 py-2 text-sm font-bold text-purple-700 bg-purple-50 transition-colors hover:bg-purple-100"
                         >
-                            Questionnaire
+                            Business
                         </button>
                     </div>
                 </div>
@@ -120,11 +120,11 @@ export const Nav = () => {
                         Books
                     </button>
                     <button
-                        data-testid="nav-link-questionnaire-mobile"
-                        onClick={() => { setOpen(false); navigate("/questionnaire"); }}
+                        data-testid="nav-link-business-mobile"
+                        onClick={() => { setOpen(false); navigate("/business"); }}
                         className="block w-full py-3 text-left font-display text-xl font-bold text-purple-700"
                     >
-                        Questionnaire
+                        Business
                     </button>
                     <button
                         data-testid="nav-cta-become-mobile"

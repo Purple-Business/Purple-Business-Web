@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import "@/App.css";
 import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
@@ -12,10 +12,19 @@ import { TimeBack } from "@/components/site/Growth";
 import { Calculator, Pricing, Founders, Team } from "@/components/site/Package";
 import { FinalCTA, Faq, Footer } from "@/components/site/Closing";
 import { scrollToId } from "@/components/site/shared";
+import BottomNavigation from "@/components/app/navigation/BottomNavigation";
+import DashboardSectionPlaceholder from "@/components/app/navigation/DashboardSectionPlaceholder";
 
 const BooksIndex = lazy(() => import("@/components/books/BooksIndex"));
 const BookReader = lazy(() => import("@/components/books/BookReader"));
 const Questionnaire = lazy(() => import("@/components/questionnaire/Questionnaire"));
+const BusinessHeroShowcase = lazy(() => import("@/components/app/business/BusinessHeroShowcase"));
+const BusinessOnboardingProgress = lazy(() => import("@/components/app/business/BusinessOnboardingProgress"));
+const GoogleProfileCard = lazy(() => import("@/components/app/business/GoogleProfileCard"));
+const PurpleBusinessPageCard = lazy(() => import("@/components/app/business/PurpleBusinessPageCard"));
+const WhatYouSellSection = lazy(() => import("@/components/app/business/WhatYouSellSection"));
+const BusinessIntegrationsSection = lazy(() => import("@/components/app/business/BusinessIntegrationsSection"));
+const SearchAnalyticsSection = lazy(() => import("@/components/app/business/SearchAnalyticsSection"));
 
 const ScrollManager = () => {
     const { pathname } = useLocation();
@@ -108,6 +117,42 @@ function App() {
                             </Suspense>
                         }
                     />
+                    <Route
+                        element={
+                            <div className="min-h-screen bg-[#F7F7F8]">
+                                <BottomNavigation />
+                                <main className="pb-[calc(6.25rem+env(safe-area-inset-bottom))] md:pb-16">
+                                    <Suspense fallback={<div className="min-h-screen bg-[#F7F7F8]" />}>
+                                        <Outlet />
+                                    </Suspense>
+                                </main>
+                            </div>
+                        }
+                    >
+                        <Route
+                            path="/business"
+                            element={
+                                <>
+                                    <BusinessHeroShowcase />
+                                    <BusinessOnboardingProgress />
+                                    <section
+                                        aria-label="Business channels, offerings, and integrations dashboard"
+                                        className="mx-auto w-full max-w-[1440px] space-y-6 px-4 sm:px-6 md:space-y-8 md:px-10 lg:px-12 xl:px-16"
+                                    >
+                                        <GoogleProfileCard />
+                                        <PurpleBusinessPageCard />
+                                        <WhatYouSellSection />
+                                        <BusinessIntegrationsSection />
+                                        <SearchAnalyticsSection />
+                                    </section>
+                                </>
+                            }
+                        />
+                        <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
+                        <Route path="/plan" element={<DashboardSectionPlaceholder title="Plan" />} />
+                        <Route path="/ads" element={<DashboardSectionPlaceholder title="Ads" />} />
+                        <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
+                    </Route>
                 </Routes>
                 <Toaster position="top-center" richColors />
             </BrowserRouter>
