@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * Screen 01 — Purple Business Storefront Showcase.
  * Reusable brand header and 3D storefront diorama hero banner.
+ * Clicking the merchant brand logo or storefront diorama opens Screen 09 (Brand Details Modal).
  */
 export default function BusinessHeroShowcase({
     brandLogoSrc = `${process.env.PUBLIC_URL}/assets/brand/logo-dark.png`,
@@ -12,8 +13,33 @@ export default function BusinessHeroShowcase({
     businessName = "Kairo Sushi",
     storefrontImageSrc = `${process.env.PUBLIC_URL}/assets/app/business/showcase/kairo-sushi-storefront.svg`,
     storefrontAlt = "Kairo Sushi 3D storefront showcase",
+    onOpenBrandDetails,
     className = "",
 }) {
+    const isInteractive = typeof onOpenBrandDetails === "function";
+
+    const merchantLogo = (
+        <img
+            src={businessLogoSrc}
+            alt={businessName}
+            width={95}
+            height={40}
+            data-testid="business-hero-merchant-logo"
+            className="h-8 w-auto justify-self-start object-contain select-none sm:h-[42px] md:h-[58px] lg:h-[66px] xl:h-[72px]"
+        />
+    );
+
+    const storefrontImage = (
+        <img
+            src={storefrontImageSrc}
+            alt={storefrontAlt}
+            width={363}
+            height={259}
+            data-testid="business-hero-storefront"
+            className="h-auto w-full max-w-[1040px] object-contain select-none md:max-h-[66vh]"
+        />
+    );
+
     return (
         <section
             data-testid="business-hero-showcase"
@@ -41,26 +67,38 @@ export default function BusinessHeroShowcase({
                         className="h-10 w-px bg-[#E2E2E2] sm:h-14 md:h-[74px] lg:h-[84px] xl:h-[92px]"
                     />
 
-                    <img
-                        src={businessLogoSrc}
-                        alt={businessName}
-                        width={95}
-                        height={40}
-                        data-testid="business-hero-merchant-logo"
-                        className="h-8 w-auto justify-self-start object-contain select-none sm:h-[42px] md:h-[58px] lg:h-[66px] xl:h-[72px]"
-                    />
+                    {isInteractive ? (
+                        <button
+                            type="button"
+                            onClick={onOpenBrandDetails}
+                            data-testid="brand-details-trigger"
+                            aria-label={`Open ${businessName} brand details`}
+                            title="Brand details"
+                            className="justify-self-start cursor-pointer rounded-xl transition-opacity duration-150 hover:opacity-85 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5323E6] focus-visible:ring-offset-4"
+                        >
+                            {merchantLogo}
+                        </button>
+                    ) : (
+                        merchantLogo
+                    )}
                 </div>
 
                 {/* 3D Storefront Showcase */}
                 <div className="mt-6 flex w-full justify-center sm:mt-8 md:mt-10 lg:mt-12">
-                    <img
-                        src={storefrontImageSrc}
-                        alt={storefrontAlt}
-                        width={363}
-                        height={259}
-                        data-testid="business-hero-storefront"
-                        className="h-auto w-full max-w-[1040px] object-contain select-none md:max-h-[66vh]"
-                    />
+                    {isInteractive ? (
+                        <button
+                            type="button"
+                            onClick={onOpenBrandDetails}
+                            data-testid="brand-details-storefront-trigger"
+                            aria-label={`View ${businessName} brand details`}
+                            title="View Brand details"
+                            className="flex w-full max-w-[1040px] cursor-pointer justify-center rounded-2xl transition-transform duration-200 hover:scale-[1.005] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5323E6] focus-visible:ring-offset-4"
+                        >
+                            {storefrontImage}
+                        </button>
+                    ) : (
+                        storefrontImage
+                    )}
                 </div>
             </div>
         </section>
