@@ -86,15 +86,6 @@ body {
     animation: marquee-x 48s linear infinite;
 }
 
-@keyframes float-soft {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-.animate-float-soft {
-    animation: float-soft 5s ease-in-out infinite;
-}
-
-/* ---- 3D book mockup ---- */
 .book-scene {
     perspective: 1400px;
 }
@@ -162,7 +153,6 @@ body {
     border-radius: 0 2px 2px 0;
 }
 
-/* ---- book reader typography ---- */
 .reader-p {
     font-family: "Lora", Georgia, serif;
     font-weight: 400;
@@ -188,7 +178,6 @@ body {
     color: #0b0812;
 }
 
-/* ---- stickman walking limbs ---- */
 .stickman-limb {
     transform-box: fill-box;
     transform-origin: 50% 0;

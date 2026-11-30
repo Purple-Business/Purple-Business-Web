@@ -71,7 +71,6 @@ import {
     FlaskConical
 } from "lucide-react";
 
-// The 10 main categories from Figma overview screen
 export const CATEGORIES = [
     {
         id: "business-basics",
@@ -146,7 +145,6 @@ export const CATEGORIES = [
     }
 ];
 
-// Module 1: Business Basics
 export const businessTypes = [
     { id: "restaurant-cafe", title: "Restaurant / Café", subtitle: "Dining & Food", icon: Utensils },
     { id: "retail-boutique", title: "Retail / Boutique", subtitle: "Store & Goods", icon: Store },
@@ -171,7 +169,6 @@ export const presenceOptions = [
     { id: "both", title: "Both (Hybrid / Omnichannel)", subtitle: "Physical storefront with online ordering, booking, or delivery", icon: ArrowLeftRight },
 ];
 
-// Module 2: Customers
 export const buyerTypes = [
     { id: "students", title: "Students", subtitle: "High schools, universities, campus crowds", icon: GraduationCap },
     { id: "working-professionals", title: "Working professionals", subtitle: "Corporate, tech, office commuters", icon: Briefcase },
@@ -208,7 +205,6 @@ export const retentionOptions = [
     { id: "not-sure", title: "Not Sure Yet", subtitle: "Need customer tracking and analytics to measure return rate", icon: HelpCircle },
 ];
 
-// Module 3: Products & Services
 export const spendOptions = [
     { id: "under-500", title: "Under ₹500", subtitle: "Quick bite / single beverage / grab & go" },
     { id: "500-1000", title: "₹500 - ₹1000", badge: "BENCHMARK", subtitle: "Standard individual meal or combo" },
@@ -223,7 +219,6 @@ export const profitOptions = [
     { id: "not-sure", title: "Not sure", subtitle: "Need financial audit or recipe costing breakdown", icon: HelpCircle }
 ];
 
-// Module 4: Marketing & Sales
 export const adPerformanceOptions = [
     {
         id: "generated-more",
@@ -288,7 +283,6 @@ export const discoveryOptions = [
     { id: "other", title: "Other", subtitle: "Alternative or custom channels", icon: MoreHorizontal }
 ];
 
-// Module 5: Goals & Metrics
 export const businessGoalOptions = [
     {
         id: "get-more-customers",
@@ -392,7 +386,6 @@ export const businessChallengeOptions = [
     }
 ];
 
-// Module 6: Operations
 export const operationsTimeOptions = [
     {
         id: "managing-customers",
@@ -445,7 +438,6 @@ export const automationSuggestions = [
     { label: "Shift Scheduling", text: "Automating weekly team shifts, absence coverage, and overtime tracking.", icon: Clock }
 ];
 
-// Module 7: Technology
 export const techComfortOptions = [
     {
         id: "beginner",
@@ -488,7 +480,6 @@ export const digitalPlatformOptions = [
     }
 ];
 
-// Module 8: Tools & Systems
 export const toolsOptions = [
     {
         id: "whatsapp-business",
@@ -552,7 +543,6 @@ export const toolsOptions = [
     }
 ];
 
-// Module 9: People
 export const teamSizeOptions = [
     {
         id: "just-me",
@@ -637,7 +627,6 @@ export const helpAreaOptions = [
     }
 ];
 
-// Module 10: Finance
 export const monthlyProfitOptions = [
     {
         id: "below-50k",

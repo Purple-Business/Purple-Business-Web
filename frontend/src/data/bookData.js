@@ -1,4 +1,3 @@
-// Auto-generated from 'Slow days and quiet weeks' PDF — full book text, indexable.
 export const BOOK = {
   "slug": "slow-days-and-quiet-weeks",
   "title": "Slow days and quiet weeks",
