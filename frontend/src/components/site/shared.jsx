@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -35,16 +36,19 @@ export const PurpleMark = ({ className = "h-6 w-6" }) => (
     </svg>
 );
 
-export const BlackCTA = ({ children, target = "#become", testId, className = "" }) => (
+export const BlackCTA = ({ children, target = "#become", testId, className = "", to }) => {
+    const navigate = useNavigate();
+    return (
     <button
         data-testid={testId}
-        onClick={() => target && scrollToId(target)}
+        onClick={() => (to ? navigate(to) : target && scrollToId(target))}
         className={`group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-bold text-white transition-colors duration-300 hover:bg-neutral-700 ${className}`}
     >
         {children}
         <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
     </button>
-);
+    );
+};
 
 export const Section = ({ id, children, className = "" }) => (
     <section id={id} className="px-3 py-1.5 sm:px-5 sm:py-2.5">

@@ -39,7 +39,7 @@ export const VideoAds = () => (
         </div>
 
         <div className="mt-10 text-center">
-            <BlackCTA testId="video-ads-cta">Make my first video ad</BlackCTA>
+            <BlackCTA testId="video-ads-cta" to="/video-ads">Make my first video ad</BlackCTA>
         </div>
     </Section>
 );

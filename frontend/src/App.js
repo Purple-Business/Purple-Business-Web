@@ -5,6 +5,9 @@ import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import DashboardSectionPlaceholder from "@/components/navigation/DashboardSectionPlaceholder";
+import { Nav } from "@/components/site/Nav";
+import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
+import { CampaignPlanner } from "@/components/site/CampaignPlanner";
 
 const BooksPage = lazy(() => import("@/pages/BooksPage"));
 const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
@@ -69,10 +72,11 @@ function App() {
               </Suspense>
             }
           />
+          <Route path="/video-ads" element={<><Nav /><VideoAdsFlow /></>} />
           <Route element={<DashboardLayout />}>
             <Route path="/business" element={<BusinessPage />} />
             <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
-            <Route path="/plan" element={<DashboardSectionPlaceholder title="Plan" />} />
+            <Route path="/plan" element={<CampaignPlanner />} />
             <Route path="/ads" element={<DashboardSectionPlaceholder title="Ads" />} />
             <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
           </Route>
