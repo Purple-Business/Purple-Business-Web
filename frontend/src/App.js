@@ -76,8 +76,8 @@ function App() {
           <Route element={<DashboardLayout />}>
             <Route path="/business" element={<BusinessPage />} />
             <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
-            <Route path="/plan" element={<CampaignPlanner />} />
-            <Route path="/ads" element={<DashboardSectionPlaceholder title="Ads" />} />
+            <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
+            <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><VideoAdsFlow /></div>} />
             <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
           </Route>
         </Routes>
