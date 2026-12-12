@@ -14,6 +14,7 @@ const BooksPage = lazy(() => import("@/pages/BooksPage"));
 const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));
 const BusinessPage = lazy(() => import("@/pages/BusinessPage"));
+const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
 
 const ScrollManager = () => {
   const { pathname } = useLocation();
@@ -70,6 +71,14 @@ function App() {
             element={
               <Suspense fallback={<div className="min-h-screen bg-paper" />}>
                 <QuestionnairePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/onboarding"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-[#F7F6FA]" />}>
+                <OnboardingPage />
               </Suspense>
             }
           />

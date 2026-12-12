@@ -84,7 +84,7 @@ export const Nav = () => {
                 <div className="flex items-center gap-2">
                     <button
                         data-testid="nav-cta-become"
-                        onClick={() => go("#become")}
+                        onClick={() => { setOpen(false); navigate("/onboarding"); }}
                         className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors duration-300 hover:bg-neutral-700 sm:inline-flex"
                     >
                         Become a Purple Business
@@ -128,7 +128,7 @@ export const Nav = () => {
                     </button>
                     <button
                         data-testid="nav-cta-become-mobile"
-                        onClick={() => go("#become")}
+                        onClick={() => { setOpen(false); navigate("/onboarding"); }}
                         className="mt-3 w-full rounded-full bg-ink py-3.5 text-base font-bold text-white"
                     >
                         Become a Purple Business
