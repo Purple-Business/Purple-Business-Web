@@ -7,6 +7,7 @@ import DashboardLayout from "@/layouts/DashboardLayout";
 import DashboardSectionPlaceholder from "@/components/navigation/DashboardSectionPlaceholder";
 import { Nav } from "@/components/site/Nav";
 import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
+import AdsSection from "@/pages/AdsSection";
 import { CampaignPlanner } from "@/components/site/CampaignPlanner";
 
 const BooksPage = lazy(() => import("@/pages/BooksPage"));
@@ -77,7 +78,7 @@ function App() {
             <Route path="/business" element={<BusinessPage />} />
             <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
             <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
-            <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><VideoAdsFlow /></div>} />
+            <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><AdsSection /></div>} />
             <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
           </Route>
         </Routes>
