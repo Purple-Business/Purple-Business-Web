@@ -1,0 +1,88 @@
+.legalCard {
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .legalCard {
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  }
+}
+
+.legalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legalTitle {
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #161616;
+  margin: 0;
+}
+
+.legalEditBtn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-purple-text);
+  background: none;
+  cursor: pointer;
+}
+
+.legalEditBtn:hover {
+  text-decoration: underline;
+}
+
+.legalRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legalKey {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.legalVal {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.legalValMono {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.fssaiCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.fssaiValidity {
+  font-size: 10px;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.legalDivider {
+  height: 1px;
+  background-color: #f1f5f9;
+}

@@ -15,6 +15,7 @@ import { scrollToId } from "@/components/site/shared";
 
 const BooksIndex = lazy(() => import("@/components/books/BooksIndex"));
 const BookReader = lazy(() => import("@/components/books/BookReader"));
+const PortalApp = lazy(() => import("@/portal/PortalApp"));
 
 const ScrollManager = () => {
     const { pathname } = useLocation();
@@ -96,6 +97,14 @@ function App() {
                         element={
                             <Suspense fallback={<div className="min-h-screen bg-paper" />}>
                                 <BookReader />
+                            </Suspense>
+                        }
+                    />
+                    <Route
+                        path="/business/*"
+                        element={
+                            <Suspense fallback={<div className="min-h-screen bg-[#f9f9fb]" />}>
+                                <PortalApp />
                             </Suspense>
                         }
                     />

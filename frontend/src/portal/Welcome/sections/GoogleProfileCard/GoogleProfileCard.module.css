@@ -1,0 +1,374 @@
+.connectedListingCard {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .connectedListingCard {
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  }
+}
+
+.listingHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.googleMarkContainer {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.googleMarkImg {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.listingHeaderTitles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.listingHeading {
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #161616;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.viewOnGoogleBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-purple-text);
+  letter-spacing: 0.24px;
+  text-align: left;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.viewOnGoogleBtn:hover {
+  text-decoration: underline;
+}
+
+.liveBadgeWrapper {
+  flex-shrink: 0;
+}
+
+.merchantIllustrationBox {
+  width: 100%;
+  height: 158px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ede8e2;
+  cursor: pointer;
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .merchantIllustrationBox {
+    height: 180px;
+  }
+}
+
+.storefrontBannerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.merchantIllustrationBox:hover .storefrontBannerImg {
+  transform: scale(1.03);
+}
+
+.merchantDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.merchantTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.merchantName {
+  font-family: var(--font-family-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #20212a;
+  margin: 0;
+}
+
+.scheduleLinkBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-purple-text);
+  letter-spacing: 0.24px;
+  white-space: nowrap;
+  background: none;
+  cursor: pointer;
+}
+
+.scheduleLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.merchantMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaCategory {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5c6375;
+  margin: 0;
+}
+
+.metaAddress {
+  font-size: 14px;
+  font-weight: 500;
+  color: #62697d;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Optimization box */
+.optimizationBox {
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.optHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.optTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  color: #484556;
+}
+
+.optBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scoreRow {
+  display: flex;
+  align-items: baseline;
+}
+
+.scorePercent {
+  font-family: var(--font-family-sans);
+  font-size: 28px;
+  font-weight: 800;
+  color: #131b2e;
+  letter-spacing: -0.56px;
+  line-height: 1;
+}
+
+.optProgressBar {
+  height: 6px;
+  background-color: #eaedff;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.optProgressFill {
+  height: 100%;
+  background-color: #e62b2b;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.optimizeCtaBtn {
+  background-color: var(--color-purple-cta);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  height: 46px;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+
+/* Reviews Summary */
+.reviewsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewsHeading {
+  font-family: var(--font-family-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #20212a;
+  margin: 0;
+}
+
+.ratingCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.ratingInfoLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ratingLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #484556;
+  letter-spacing: 0.55px;
+}
+
+.ratingTrend {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-purple-text);
+  letter-spacing: 0.24px;
+}
+
+.ratingScoreRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ratingBigNumber {
+  font-size: 28px;
+  font-weight: 800;
+  color: #131b2e;
+  letter-spacing: -0.56px;
+}
+
+.starsWrapper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.goldStar {
+  fill: #f59e0b;
+}
+
+.reviewsStatsRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.reviewsStatCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reviewsStatLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5c6375;
+}
+
+.reviewsStatVal {
+  font-size: 24px;
+  font-weight: 800;
+  color: #20212a;
+}
+
+.viewReviewsBtn {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  color: #454545;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  padding: 6px 16px;
+  height: 36px;
+}
+
+/* AI Reply & Page Card */
+.aiReplyCard {
+  background-color: #f1edff;
+  border: 1px solid #e0d8fe;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aiCardTitle {
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #24212e;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.aiToggleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.aiSparkleIcon {
+  font-size: 20px;
+  color: #603ee7;
+  line-height: 1;
+}
+
+.aiToggleContent {
+  flex: 1;
+}
+
+.aiToggleTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #24212e;
+  line-height: 1.35;
+  margin: 0;
+}

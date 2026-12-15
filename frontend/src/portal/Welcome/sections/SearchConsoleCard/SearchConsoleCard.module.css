@@ -1,0 +1,234 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.searchConsoleCard {
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .searchConsoleCard {
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  }
+}
+
+.gscHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gscIconBox {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #f1edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gscTitleCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.gscTitle {
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #161616;
+  margin: 0;
+}
+
+.gscSub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.impressionsCallout {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.impressionsText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.impressionsLabel {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.impressionsNumber {
+  font-family: var(--font-family-sans);
+  font-size: 24px;
+  font-weight: 800;
+  color: #131b2e;
+}
+
+.miniSparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 42px;
+  padding: 2px;
+}
+
+.sparkBar {
+  width: 10px;
+  background-color: #6849e3;
+  border-radius: 3px;
+  transition: height var(--transition-fast);
+}
+
+.sparkBar:nth-child(even) {
+  opacity: 0.8;
+}
+
+.sparkBar:hover {
+  background-color: #4338ca;
+}
+
+.topQueriesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topQueriesHeading {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.queriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.queryRow {
+  background-color: #f8fafc;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.queryLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rankBadge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ede9fe;
+  color: #5d38ff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.queryInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.queryTerm {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.querySub {
+  font-size: 11px;
+  color: #10b981;
+  font-weight: 600;
+  margin: 0;
+}
+
+.queryClicks {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* GA4 */
+.ga4Card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.ga4Header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ga4IconBox {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #f1edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ga4TitleCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ga4Title {
+  font-family: var(--font-family-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #161616;
+  margin: 0;
+}
+
+.ga4Sub {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+}
+
+.ga4BadgeClickable {
+  cursor: pointer;
+}
+
+.ga4BadgeClickable:hover {
+  background-color: #e2e8f0;
+}
