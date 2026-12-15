@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
@@ -15,6 +15,10 @@ const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));
 const BusinessPage = lazy(() => import("@/pages/BusinessPage"));
 const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
+const CampaignPartsScreen = lazy(() => import("@/components/onboarding/CampaignPartsScreen"));
+const HowAdsReachPeopleScreen = lazy(() => import("@/components/onboarding/HowAdsReachPeopleScreen"));
+const CampaignPartyScreen = lazy(() => import("@/components/onboarding/CampaignPartyScreen"));
+const CompetitorAdSearchScreen = lazy(() => import("@/components/competitor-ads/CompetitorAdSearchScreen"));
 
 const ScrollManager = () => {
   const { pathname } = useLocation();
@@ -24,6 +28,117 @@ const ScrollManager = () => {
   }, [pathname]);
   return null;
 };
+
+/**
+ * Connects a standalone onboarding screen callback to the next client-side route without duplicate pushes.
+ */
+function OnboardingStepRoute({ Component, callbackProp, nextPath }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const handleAdvance = () => {
+    if (pathname !== nextPath) {
+      navigate(nextPath);
+    }
+  };
+
+  return <Component {...{ [callbackProp]: handleAdvance }} />;
+}
+
+export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
+  return (
+    <>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
+        <Route
+          path="/books"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+              <BooksPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/books/:slug"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+              <BookReaderPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/questionnaire"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+              <QuestionnairePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#F7F6FA]" />}>
+              <OnboardingPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/campaign-parts"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#F8F9FB]" />}>
+              <OnboardingStepRoute
+                Component={CampaignPartsScreen}
+                callbackProp="onContinue"
+                nextPath="/onboarding/how-ads-reach-people"
+              />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/how-ads-reach-people"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <OnboardingStepRoute
+                Component={HowAdsReachPeopleScreen}
+                callbackProp="onGetStarted"
+                nextPath="/onboarding/campaign-party"
+              />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/campaign-party"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <OnboardingStepRoute
+                Component={CampaignPartyScreen}
+                callbackProp="onGetStarted"
+                nextPath="/onboarding/competitor-ad-search"
+              />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/competitor-ad-search"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <CompetitorAdSearchScreen />
+            </Suspense>
+          }
+        />
+        <Route path="/video-ads" element={<><Nav /><VideoAdsFlow /></>} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/business" element={<BusinessPage />} />
+          <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
+          <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
+          <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><AdsSection /></div>} />
+          <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
+        </Route>
+      </Routes>
+    </>
+  );
+}
 
 function App() {
   const [businessName, setBusinessName] = useState("");
@@ -47,50 +162,7 @@ function App() {
   return (
     <div className="min-h-screen bg-paper font-body text-ink">
       <BrowserRouter>
-        <ScrollManager />
-        <Routes>
-          <Route path="/" element={<LandingPage businessName={businessName} onBusinessName={setBusinessName} />} />
-          <Route
-            path="/books"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-                <BooksPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/books/:slug"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-                <BookReaderPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/questionnaire"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-                <QuestionnairePage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/onboarding"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-[#F7F6FA]" />}>
-                <OnboardingPage />
-              </Suspense>
-            }
-          />
-          <Route path="/video-ads" element={<><Nav /><VideoAdsFlow /></>} />
-          <Route element={<DashboardLayout />}>
-            <Route path="/business" element={<BusinessPage />} />
-            <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
-            <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
-            <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><AdsSection /></div>} />
-            <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
-          </Route>
-        </Routes>
+        <AppRoutes businessName={businessName} onBusinessName={setBusinessName} />
         <Toaster position="top-center" richColors />
       </BrowserRouter>
     </div>
