@@ -245,7 +245,7 @@ const SampleNote = () => (
     </div>
 );
 
-export function AdCampaignStudio() {
+export function AdCampaignStudio({ onOpenLaunch }) {
     const [view, setView] = useState("studio");
     const [campaignId, setCampaignId] = useState(CAMPAIGNS[0].id);
     const [selected, setSelected] = useState([]);
@@ -303,11 +303,22 @@ export function AdCampaignStudio() {
                                 Drive local demand and grow sales across all major ad platforms.
                             </p>
                         </div>
-                        <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2">
-                            <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-white">
-                                K
-                            </span>
-                            <span className="text-xs font-bold text-ink">KAJRO SUSHI BAR</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                data-testid="campaign-launch-open"
+                                onClick={() => (onOpenLaunch ? onOpenLaunch("account") : toast("Campaign setup is not switched on yet."))}
+                                className="inline-flex items-center gap-2 rounded-full bg-[#7A60E2] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#6846E8]"
+                            >
+                                <Plus className="h-4 w-4" />
+                                Launch a campaign
+                            </button>
+                            <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2">
+                                <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-white">
+                                    K
+                                </span>
+                                <span className="text-xs font-bold text-ink">KAJRO SUSHI BAR</span>
+                            </div>
                         </div>
                     </div>
 
@@ -318,7 +329,8 @@ export function AdCampaignStudio() {
                             <Label>Connected accounts</Label>
                             <button
                                 type="button"
-                                onClick={() => toast("Account linking is not switched on yet.")}
+                                data-testid="accounts-add"
+                                onClick={() => (onOpenLaunch ? onOpenLaunch("connect") : toast("Account linking is not switched on yet."))}
                                 className="inline-flex items-center gap-1 rounded-full border border-neutral-300 px-3 py-1.5 text-[11px] font-bold text-ink transition-colors hover:border-ink"
                             >
                                 <Plus className="h-3 w-3" /> Add account

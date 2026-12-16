@@ -1,14 +1,23 @@
 import { useState } from "react";
 import { AdCampaignStudio } from "@/components/site/AdCampaignStudio";
+import { AdLaunchFlow } from "@/components/site/AdLaunchFlow";
 import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
 
 const TABS = [
   { id: "studio", label: "Campaigns" },
+  { id: "launch", label: "Launch an ad" },
   { id: "video", label: "Video ads" },
 ];
 
 export default function AdsSection() {
   const [tab, setTab] = useState("studio");
+  const [launchStep, setLaunchStep] = useState("account");
+
+  const openLaunch = (step = "account") => {
+    setLaunchStep(step);
+    setTab("launch");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div data-testid="ads-section">
@@ -31,7 +40,9 @@ export default function AdsSection() {
         </div>
       </div>
 
-      {tab === "studio" ? <AdCampaignStudio /> : <VideoAdsFlow />}
+      {tab === "studio" && <AdCampaignStudio onOpenLaunch={openLaunch} />}
+      {tab === "launch" && <AdLaunchFlow initialStep={launchStep} onExit={() => setTab("studio")} />}
+      {tab === "video" && <VideoAdsFlow />}
     </div>
   );
 }
