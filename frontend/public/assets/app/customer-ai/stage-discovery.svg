@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE7FF"/>
+      <stop offset="55%" stop-color="#F8F0FF"/>
+      <stop offset="100%" stop-color="#FFEAF2"/>
+    </linearGradient>
+    <linearGradient id="phone1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5D38FF"/>
+      <stop offset="100%" stop-color="#B04DF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="340" rx="24" fill="url(#bg1)"/>
+  <circle cx="110" cy="70" r="80" fill="#DDD2FF" fill-opacity="0.5"/>
+  <circle cx="620" cy="270" r="95" fill="#FFD1E4" fill-opacity="0.5"/>
+  <!-- Phone Mockup -->
+  <rect x="330" y="34" width="160" height="272" rx="24" fill="#FFFFFF" stroke="#5D38FF" stroke-width="5"/>
+  <rect x="344" y="54" width="132" height="100" rx="14" fill="url(#phone1)"/>
+  <circle cx="410" cy="104" r="24" fill="#FFFFFF" fill-opacity="0.25"/>
+  <polygon points="403,92 403,116 423,104" fill="#FFFFFF"/>
+  <rect x="344" y="168" width="132" height="58" rx="12" fill="#F4F1FF"/>
+  <rect x="356" y="182" width="70" height="10" rx="5" fill="#5D38FF" fill-opacity="0.4"/>
+  <rect x="356" y="200" width="98" height="8" rx="4" fill="#C4B7FF"/>
+  <rect x="344" y="238" width="60" height="52" rx="10" fill="#FFE6EF"/>
+  <rect x="416" y="238" width="60" height="52" rx="10" fill="#E8F5FF"/>
+  <!-- Floating Social Bubbles -->
+  <rect x="130" y="112" width="132" height="72" rx="18" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="164" cy="148" r="18" fill="#E1306C"/>
+  <rect x="192" y="138" width="52" height="8" rx="4" fill="#20212A" fill-opacity="0.7"/>
+  <rect x="192" y="152" width="38" height="6" rx="3" fill="#8C8F9B"/>
+  <rect x="526" y="96" width="118" height="64" rx="16" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="556" cy="128" r="14" fill="#FFB800"/>
+  <rect x="580" y="118" width="48" height="8" rx="4" fill="#20212A" fill-opacity="0.7"/>
+  <rect x="580" y="132" width="36" height="6" rx="3" fill="#8C8F9B"/>
+  <text x="64" y="274" font-family="sans-serif" font-size="18" font-weight="700" fill="#4626C9">Stage 1 · Discovery</text>
+  <text x="64" y="298" font-family="sans-serif" font-size="13" fill="#6F6A86">Reels, social buzz &amp; Google search</text>
+</svg>

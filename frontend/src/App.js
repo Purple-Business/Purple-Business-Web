@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
@@ -14,6 +14,7 @@ const BooksPage = lazy(() => import("@/pages/BooksPage"));
 const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));
 const BusinessPage = lazy(() => import("@/pages/BusinessPage"));
+const CustomerAiPage = lazy(() => import("@/pages/CustomerAiPage"));
 const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
 const CampaignPartsScreen = lazy(() => import("@/components/onboarding/CampaignPartsScreen"));
 const HowAdsReachPeopleScreen = lazy(() => import("@/components/onboarding/HowAdsReachPeopleScreen"));
@@ -128,9 +129,10 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           }
         />
         <Route path="/video-ads" element={<><Nav /><VideoAdsFlow /></>} />
+        <Route path="/customer-ai" element={<Navigate to="/customer" replace />} />
         <Route element={<DashboardLayout />}>
           <Route path="/business" element={<BusinessPage />} />
-          <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
+          <Route path="/customer" element={<CustomerAiPage />} />
           <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
           <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><AdsSection /></div>} />
           <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />

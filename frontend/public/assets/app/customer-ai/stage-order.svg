@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3E6"/>
+      <stop offset="60%" stop-color="#FFF9EE"/>
+      <stop offset="100%" stop-color="#F1ECFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="340" rx="24" fill="url(#bg3)"/>
+  <circle cx="120" cy="84" r="76" fill="#FFE0C2" fill-opacity="0.5"/>
+  <!-- Menu board -->
+  <rect x="290" y="64" width="290" height="190" rx="22" fill="#FFFFFF" stroke="#F0D9C0" stroke-width="4"/>
+  <rect x="318" y="92" width="110" height="64" rx="12" fill="#FFE5CC"/>
+  <rect x="442" y="92" width="110" height="64" rx="12" fill="#FFE0E0"/>
+  <rect x="318" y="168" width="110" height="64" rx="12" fill="#E6F7EA"/>
+  <rect x="442" y="168" width="110" height="64" rx="12" fill="#EAE6FF"/>
+  <!-- Timer badge -->
+  <circle cx="164" cy="144" r="42" fill="#FFFFFF" stroke="#F59E0B" stroke-width="5"/>
+  <path d="M164 122V144L178 154" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+  <text x="64" y="274" font-family="sans-serif" font-size="18" font-weight="700" fill="#B45309">Stage 3 · Ordering</text>
+  <text x="64" y="298" font-family="sans-serif" font-size="13" fill="#7D6A54">Menu browse, checkout &amp; wait time</text>
+</svg>
