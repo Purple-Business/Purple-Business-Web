@@ -540,7 +540,7 @@ function matchesSearch(ad, rawQuery) {
 /**
  * Competitor Ad Search screen supporting local search, filters, sorting, and bookmarks.
  */
-export default function CompetitorAdSearchScreen() {
+export default function CompetitorAdSearchScreen({ onContinue }) {
   const [query, setQuery] = useState(INITIAL_SEARCH_QUERY);
   const [hasModifiedQuery, setHasModifiedQuery] = useState(false);
   const [industry, setIndustry] = useState("All");
@@ -781,6 +781,19 @@ export default function CompetitorAdSearchScreen() {
             )}
           </>
         )}
+
+        <div className="mt-5 border-t border-[#F0F1F5] pt-4">
+          <button
+            type="button"
+            data-testid="competitor-continue"
+            onClick={() => {
+              if (typeof onContinue === "function") onContinue();
+            }}
+            className="flex min-h-[52px] w-full items-center justify-center rounded-[14px] bg-[#111318] px-5 py-3.5 font-display text-[15px] font-bold tracking-[-0.01em] text-white transition-colors hover:bg-[#1E222B] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6846E8] focus-visible:ring-offset-2"
+          >
+            Continue
+          </button>
+        </div>
       </section>
     </main>
   );

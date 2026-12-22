@@ -50,8 +50,8 @@ export const BlackCTA = ({ children, target = "#become", testId, className = "",
     );
 };
 
-export const Section = ({ id, children, className = "" }) => (
-    <section id={id} className="px-3 py-1.5 sm:px-5 sm:py-2.5">
+export const Section = ({ id, children, className = "", testId }) => (
+    <section id={id} data-testid={testId} className="px-3 py-1.5 sm:px-5 sm:py-2.5">
         <div className={cn("mx-auto max-w-[1320px] rounded-[2rem] bg-white px-5 py-16 sm:rounded-[3rem] sm:px-12 sm:py-24", className)}>
             <div className="mx-auto max-w-6xl">{children}</div>
         </div>

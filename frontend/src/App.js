@@ -19,6 +19,8 @@ const CampaignPartsScreen = lazy(() => import("@/components/onboarding/CampaignP
 const HowAdsReachPeopleScreen = lazy(() => import("@/components/onboarding/HowAdsReachPeopleScreen"));
 const CampaignPartyScreen = lazy(() => import("@/components/onboarding/CampaignPartyScreen"));
 const CompetitorAdSearchScreen = lazy(() => import("@/components/competitor-ads/CompetitorAdSearchScreen"));
+const PricingPlanScreen = lazy(() => import("@/components/onboarding/PricingPlanScreen"));
+const AutopayApprovalScreen = lazy(() => import("@/components/onboarding/AutopayApprovalScreen"));
 
 const ScrollManager = () => {
   const { pathname } = useLocation();
@@ -43,6 +45,27 @@ function OnboardingStepRoute({ Component, callbackProp, nextPath }) {
   };
 
   return <Component {...{ [callbackProp]: handleAdvance }} />;
+}
+
+function PricingPlanRoute() {
+  const navigate = useNavigate();
+  return (
+    <PricingPlanScreen
+      onSubscribe={() => navigate("/onboarding/autopay")}
+      onContinueFree={() => navigate("/business")}
+    />
+  );
+}
+
+function AutopayApprovalRoute() {
+  const navigate = useNavigate();
+  return (
+    <AutopayApprovalScreen
+      onApprove={() => navigate("/business")}
+      onDecline={() => navigate("/onboarding/pricing")}
+      onBack={() => navigate("/onboarding/pricing")}
+    />
+  );
 }
 
 export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
@@ -123,7 +146,27 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/onboarding/competitor-ad-search"
           element={
             <Suspense fallback={<div className="min-h-screen bg-white" />}>
-              <CompetitorAdSearchScreen />
+              <OnboardingStepRoute
+                Component={CompetitorAdSearchScreen}
+                callbackProp="onContinue"
+                nextPath="/onboarding/pricing"
+              />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/pricing"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <PricingPlanRoute />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/onboarding/autopay"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <AutopayApprovalRoute />
             </Suspense>
           }
         />

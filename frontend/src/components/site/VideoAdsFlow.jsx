@@ -10,8 +10,10 @@ import {
     ChevronLeft,
     ChevronRight,
     Clapperboard,
+    Globe,
     Hand,
     Image as ImageIcon,
+    ImagePlus,
     Languages,
     Mic,
     Package,
@@ -19,10 +21,12 @@ import {
     Play,
     Plus,
     RotateCcw,
+    Shapes,
     Shirt,
     Shuffle,
     Sparkles,
     Trash2,
+    Type,
     Upload,
     UserRound,
     Video,
@@ -31,6 +35,31 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { LazyVideo } from "./shared";
+import UpgradeToKeepCreatingScreen from "../video-ads/UpgradeToKeepCreatingScreen";
+import PurplePlansScreen from "../video-ads/PurplePlansScreen";
+import TrialActiveScreen from "../video-ads/TrialActiveScreen";
+import CreditTopUpsScreen from "../video-ads/CreditTopUpsScreen";
+import ExportAdvertisementScreen from "../video-ads/ExportAdvertisementScreen";
+import RemixDialog from "../video-ads/RemixDialog";
+import AdEditorScreen from "../video-ads/AdEditorScreen";
+import {
+    MAX_BUSINESS_IMAGES,
+    extractBusinessFromWebsite,
+    readBusinessSnapshot,
+    writeBusinessSnapshot,
+} from "../video-ads/businessContext";
+import { readImageFile } from "../video-ads/imageUpload";
+import { sceneTimes } from "../video-ads/studioTiming";
+import {
+    COST_NEW_AD,
+    COST_REMIX,
+    addTopUp,
+    applyPlan,
+    hdExportsUnlocked,
+    readWallet,
+    spendCredits,
+    writeWallet,
+} from "../video-ads/studioWallet";
 
 const STORAGE_KEY = "purple-business-video-ads";
 
@@ -42,6 +71,9 @@ const STEPS = [
     { id: "settings", label: "Video settings" },
     { id: "prompt", label: "Prompt & voice" },
 ];
+
+// Graphic Creation skips the actor step. Human Creation keeps it.
+const stepsFor = (mode) => STEPS.filter((step) => step.id !== "actor" || mode !== "graphic");
 
 const AI_ACTORS = [
     { id: "aanya", name: "Aanya Mehra", src: "/assets/video-ads/actors/aanya.jpg" },
@@ -78,6 +110,10 @@ const SAMPLE_VIDEOS = {
     offer: "/assets/site/videos/ad-1.mp4",
     problem: "/assets/site/videos/ad-5.mp4",
     founder: "/assets/site/videos/ad-2.mp4",
+    "logo-reveal": "/assets/site/videos/ad-4.mp4",
+    typography: "/assets/site/videos/ad-4.mp4",
+    "motion-graphics": "/assets/site/videos/ad-1.mp4",
+    "product-showcase": "/assets/site/videos/ad-3.mp4",
 };
 
 const sampleVideoFor = (concept) => SAMPLE_VIDEOS[concept] || "/assets/site/videos/ad-3.mp4";
@@ -116,18 +152,35 @@ const BACKGROUND_GROUPS = [
 
 const ALL_BACKGROUNDS = BACKGROUND_GROUPS.flatMap((group) => group.items);
 
-const CONCEPTS = [
-    { id: "testimonial", label: "Testimonial", blurb: "A customer tells it straight to camera." },
-    { id: "offer", label: "Offer spotlight", blurb: "Lead with the thing you want people to act on." },
-    { id: "problem", label: "Problem to solution", blurb: "Name the everyday problem, then show the fix." },
-    { id: "founder", label: "Founder story", blurb: "A short, human intro to why you started." },
-];
+const CONCEPTS = {
+    human: [
+        { id: "testimonial", label: "Testimonial", blurb: "A customer tells it straight to camera." },
+        { id: "offer", label: "Offer spotlight", blurb: "Lead with the thing you want people to act on." },
+        { id: "problem", label: "Problem to solution", blurb: "Name the everyday problem, then show the fix." },
+        { id: "founder", label: "Founder story", blurb: "A short, human intro to why you started." },
+    ],
+    graphic: [
+        { id: "logo-reveal", label: "Logo reveal", blurb: "Your logo takes the lead, then the offer lands." },
+        { id: "typography", label: "Typography", blurb: "Big, bold words carry the offer." },
+        { id: "motion-graphics", label: "Motion graphics", blurb: "Animated shapes and icons explain what you do." },
+        { id: "product-showcase", label: "Product showcase", blurb: "Product images with captions and offer cards." },
+    ],
+};
+
+const conceptsFor = (mode) => CONCEPTS[mode === "graphic" ? "graphic" : "human"];
+const conceptById = (id) =>
+    [...CONCEPTS.human, ...CONCEPTS.graphic].find((concept) => concept.id === id) || CONCEPTS.human[0];
+const categoryLabel = (mode) => (mode === "graphic" ? "Graphic creation" : "Human creation");
+const categoryShort = (mode) => (mode === "graphic" ? "Graphic" : "Human");
 
 const EMPTY_DRAFT = {
-    mode: "ai",
+    mode: "human",
     business: "",
     offer: "",
     city: "",
+    website: "",
+    businessContext: null,
+    images: [],
     concept: "testimonial",
     scenes: [],
     scenesDirty: false,
@@ -145,7 +198,31 @@ const EMPTY_DRAFT = {
     prompt: "",
 };
 
-const conceptById = (id) => CONCEPTS.find((concept) => concept.id === id) || CONCEPTS[0];
+// New ads reuse the business context saved from the last ad, the website reader, or onboarding.
+const freshDraft = (mode = "human") => {
+    const saved = readBusinessSnapshot();
+    const graphic = mode === "graphic";
+    return {
+        ...EMPTY_DRAFT,
+        ...saved,
+        mode,
+        concept: conceptsFor(mode)[0].id,
+        scenes: [],
+        scenesDirty: false,
+        actorMode: "preset",
+        actorId: graphic ? null : AI_ACTORS[0].id,
+        customActor: null,
+    };
+};
+
+// Keeps ads saved before Graphic Creation existed working: old "ai" ads become Human Creation.
+const normalizeAdDraft = (ad) => ({
+    ...EMPTY_DRAFT,
+    ...ad,
+    mode: ad.mode === "graphic" ? "graphic" : "human",
+    scenes: (ad.scenes || []).map((scene) => ({ ...scene })),
+    images: Array.isArray(ad.images) ? ad.images.map((image) => ({ ...image })) : [],
+});
 const actorById = (id) => AI_ACTORS.find((actor) => actor.id === id) || AI_ACTORS[0];
 const voiceById = (id) => VOICES.find((voice) => voice.id === id) || VOICES[0];
 const backgroundById = (id) => ALL_BACKGROUNDS.find((background) => background.id === id);
@@ -153,16 +230,39 @@ const placementById = (id) => PLACEMENTS.find((placement) => placement.id === id
 
 const lowerFirst = (value) => (value ? value.charAt(0).toLowerCase() + value.slice(1) : value);
 
-const sceneTimes = (duration) => {
-    if (duration === "60s") return ["0:00", "0:06", "0:20", "0:38", "0:52"];
-    if (duration === "30s") return ["0:00", "0:04", "0:12", "0:22", "0:27"];
-    return ["0:00", "0:03", "0:08", "0:12", "0:14"];
+const shorten = (value, max = 72) => {
+    const clean = (value || "").replace(/\s+/g, " ").trim();
+    return clean.length > max ? `${clean.slice(0, max - 1).trim()}…` : clean;
 };
 
-const creditsFor = (duration, actorMode) => {
-    const base = duration === "60s" ? 32 : duration === "30s" ? 18 : 10;
-    return actorMode === "custom" ? base + 2 : base;
+const quotedText = (text) => {
+    const match = text.match(/["“]([^"”]{2,})["”]/);
+    return match ? match[1].trim() : null;
 };
+
+const toValue = (text) => {
+    const match = text.match(/\bto\s+["“]?([^"”]{3,})["”]?\s*$/i);
+    return match ? match[1].trim().replace(/[.]$/, "") : null;
+};
+
+// Words used to read a remix or edit prompt and pick only the parts it asks to change.
+const BG_INTENT = /\b(background|backdrop|setting|location|behind)\b/i;
+const TEXT_INTENT = /\b(text|line|caption|script|copy|headline|wording|say|says|write|tagline|title)\b/i;
+const TONE_INTENT =
+    /\b(tone|voice|mood|calm|calmer|energetic|suspense|dramatic|professional|warm|emotional|supportive|friendly|serious|playful|pace|pacing|slower|faster)\b/i;
+const ACTOR_INTENT = /\b(actor|face|person|model|presenter|speaker|character)\b/i;
+const CONCEPT_INTENT = /\b(concept|structure|story|storyline|angle|idea|fresh|new take)\b/i;
+
+const VOICE_MATCH = [
+    { pattern: /calm|conversational|soft|relax/i, id: "aaditya-calm" },
+    { pattern: /deep|suspense|dramatic|intense|cinematic/i, id: "aaditya-deep" },
+    { pattern: /professional|formal|corporate/i, id: "aakash-professional" },
+    { pattern: /support|helpful|friendly|guide/i, id: "aakash-supportive" },
+    { pattern: /helpline|slow|patient|gentle/i, id: "aaliyah-helpline" },
+    { pattern: /warm|emotional|heart|family/i, id: "adarsh-warm" },
+];
+
+const creditsFor = () => COST_NEW_AD;
 
 const buildScenes = (conceptId, draft) => {
     const business = draft.business.trim() || "your business";
@@ -208,7 +308,93 @@ const buildScenes = (conceptId, draft) => {
     }
 };
 
+const buildGraphicScenes = (conceptId, draft) => {
+    const business = draft.business.trim() || "Your business";
+    const offer = draft.offer.trim() || "An offer worth a look";
+    const ctx = draft.businessContext || {};
+    const description = shorten(ctx.description || offer, 84);
+    const audience = shorten(ctx.audience || "local customers", 56);
+    const place = draft.city.trim() || draft.website || "";
+    const productName = draft.images?.[0]?.name?.replace(/\s*\(sample\)\s*/i, "") || "the product";
+    const stamp = Date.now();
+    const line = (i, label, script) => ({ id: `g${stamp}-${i}`, label, script });
+    const endCard = place ? `${business} · ${place}` : `${business} · Visit today`;
+
+    switch (conceptId) {
+        case "typography":
+            return [
+                line(1, "Hook", offer),
+                line(2, "Brand", business),
+                line(3, "Detail", description),
+                line(4, "Proof", `Made for ${audience}`),
+                line(5, "Close", endCard),
+            ];
+        case "motion-graphics":
+            return [
+                line(1, "Hook", `${business} makes it simple.`),
+                line(2, "Step 1", offer),
+                line(3, "Step 2", description),
+                line(4, "Step 3", `Built for ${audience}`),
+                line(5, "Close", endCard),
+            ];
+        case "product-showcase":
+            return [
+                line(1, "Reveal", `${business} — ${offer}`),
+                line(2, "Product", shorten(description, 64)),
+                line(3, "Feature", `See ${productName} up close`),
+                line(4, "Offer card", offer),
+                line(5, "End card", endCard),
+            ];
+        case "logo-reveal":
+        default:
+            return [
+                line(1, "Logo reveal", business),
+                line(2, "Tagline", shorten(ctx.description ? ctx.description.split(/[.,]/)[0] : offer, 56)),
+                line(3, "Offer", offer),
+                line(4, "Trust line", `For ${audience}`),
+                line(5, "End card", endCard),
+            ];
+    }
+};
+
+const generateScenes = (mode, conceptId, draft) =>
+    mode === "graphic" ? buildGraphicScenes(conceptId, draft) : buildScenes(conceptId, draft);
+
 const buildPrompt = (draft) => {
+    const graphic = draft.mode === "graphic";
+    const business = draft.business.trim() || "your business";
+    const offer = draft.offer.trim() || "your offer";
+    const ctx = draft.businessContext;
+    const contextLine = ctx
+        ? [
+              ctx.category ? `Category: ${ctx.category}.` : "",
+              ctx.description ? `Business summary: ${ctx.description}` : "",
+              ctx.audience ? `Target audience: ${ctx.audience}.` : "",
+              ctx.tone ? `Brand tone: ${ctx.tone}.` : "",
+              Array.isArray(ctx.colors) && ctx.colors.length
+                  ? `Brand colours: ${ctx.colors.map((color) => color.hex).join(", ")}.`
+                  : "",
+          ]
+              .filter(Boolean)
+              .join(" ")
+        : "";
+    const websiteLine = draft.website ? `Website: ${draft.website}.` : "";
+    const imagesLine = draft.images?.length
+        ? ` Use ${draft.images.length} business image${draft.images.length === 1 ? "" : "s"} in the scenes.`
+        : "";
+
+    if (graphic) {
+        const concept = conceptById(draft.concept);
+        const copy = (draft.scenes || [])
+            .map((scene) => `“${scene.script}”`)
+            .join(" → ");
+        const coloursLine =
+            Array.isArray(ctx?.colors) && ctx.colors.length
+                ? ` Build the palette from the brand colours ${ctx.colors.map((color) => color.hex).join(", ")}.`
+                : "";
+        return `A ${draft.duration} ${draft.ratio} graphic-led video ad for ${business} in the “${concept.label}” style. On-screen copy: ${copy || offer}. Use the logo, kinetic typography and motion graphics only — no live actor.${coloursLine}${imagesLine} ${contextLine} ${websiteLine} Text language: ${draft.language}. Keep the type bold, the layout clean and readable on a phone.`;
+    }
+
     const actor = draft.actorMode === "custom" ? draft.customActor?.name || "your actor" : actorById(draft.actorId).name;
     const background =
         draft.backgroundId === "default"
@@ -216,10 +402,8 @@ const buildPrompt = (draft) => {
             : draft.backgroundId === "custom"
                 ? draft.customBackground?.name || "your uploaded backdrop"
                 : backgroundById(draft.backgroundId)?.name || "a studio backdrop";
-    const business = draft.business.trim() || "your business";
-    const offer = draft.offer.trim() || "your offer";
 
-    return `A ${draft.duration} ${draft.ratio} ${conceptById(draft.concept).label.toLowerCase()} video ad for ${business}, fronted by ${actor}. Open on a strong hook, then cut naturally while the actor speaks. Highlight “${offer}” with the product placement set to ${placementById(draft.placement).label.toLowerCase()}. Backdrop: ${background}. Use ${draft.language} voiceover, ${voiceById(draft.voiceId).name} (${voiceById(draft.voiceId).style}), short on-screen captions, and end on a clear call to action. Keep the edit high-contrast and readable on a phone.`;
+    return `A ${draft.duration} ${draft.ratio} ${conceptById(draft.concept).label.toLowerCase()} video ad for ${business}, fronted by ${actor}. Open on a strong hook, then cut naturally while the actor speaks. Highlight “${offer}” with the product placement set to ${placementById(draft.placement).label.toLowerCase()}. Backdrop: ${background}. Use ${draft.language} voiceover, ${voiceById(draft.voiceId).name} (${voiceById(draft.voiceId).style}), short on-screen captions, and end on a clear call to action.${imagesLine} ${contextLine} ${websiteLine} Keep the edit high-contrast and readable on a phone.`;
 };
 
 const readSavedAds = () => {
@@ -234,34 +418,6 @@ const readSavedAds = () => {
 
 const formatDate = (date) =>
     new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" }).format(new Date(date));
-
-const readImageFile = (file, maxSize = 900) =>
-    new Promise((resolve, reject) => {
-        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-            reject(new Error("Use a JPG, PNG or WebP photo."));
-            return;
-        }
-        if (file.size > 10 * 1024 * 1024) {
-            reject(new Error("That photo is larger than 10 MB."));
-            return;
-        }
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Could not read that photo."));
-        reader.onload = () => {
-            const image = new Image();
-            image.onload = () => {
-                const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.round(image.width * scale);
-                canvas.height = Math.round(image.height * scale);
-                canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-                resolve(canvas.toDataURL("image/jpeg", 0.82));
-            };
-            image.onerror = () => reject(new Error("Could not read that photo."));
-            image.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-    });
 
 const matchBackground = (text) => {
     const value = text.toLowerCase();
@@ -293,6 +449,13 @@ export const VideoAdsFlow = () => {
     const [voiceOpen, setVoiceOpen] = useState(false);
     const [editingScene, setEditingScene] = useState(null);
     const [promptOpen, setPromptOpen] = useState(false);
+    const [wallet, setWallet] = useState(readWallet);
+    const [studioScreen, setStudioScreen] = useState(null);
+    const [exportAd, setExportAd] = useState(null);
+    const [plansReturn, setPlansReturn] = useState("upgrade");
+    const [remixTarget, setRemixTarget] = useState(null);
+    const [remixPrompt, setRemixPrompt] = useState("");
+    const [editingAd, setEditingAd] = useState(null);
 
     useEffect(() => {
         try {
@@ -303,13 +466,23 @@ export const VideoAdsFlow = () => {
     }, [saved]);
 
     useEffect(() => {
+        writeWallet(wallet);
+    }, [wallet]);
+
+    useEffect(() => {
         if (!generating) return undefined;
         if (generating.progress >= 100) {
             const id = setTimeout(() => {
                 setSaved((current) => [generating.ad, ...current]);
                 setCreated(generating.ad);
                 setGenerating(null);
-                toast.success(generating.remix ? "Remix saved to your drafts." : "Draft saved in this browser.");
+                toast.success(
+                    generating.kind === "remix"
+                        ? "Remix saved to your drafts."
+                        : generating.kind === "edit"
+                            ? "Edit saved to your drafts."
+                            : "Draft saved in this browser."
+                );
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }, 650);
             return () => clearTimeout(id);
@@ -324,8 +497,18 @@ export const VideoAdsFlow = () => {
 
     const update = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
 
-    const actorSrc = draft.actorMode === "custom" ? draft.customActor?.src : actorById(draft.actorId).src;
-    const actorName = draft.actorMode === "custom" ? draft.customActor?.name || "Your actor" : actorById(draft.actorId).name;
+    const actorSrc =
+        draft.mode === "graphic"
+            ? null
+            : draft.actorMode === "custom"
+                ? draft.customActor?.src
+                : actorById(draft.actorId).src;
+    const actorName =
+        draft.mode === "graphic"
+            ? ""
+            : draft.actorMode === "custom"
+                ? draft.customActor?.name || "Your actor"
+                : actorById(draft.actorId).name;
     const backgroundSrc =
         draft.backgroundId === "custom"
             ? draft.customBackground?.src
@@ -336,46 +519,52 @@ export const VideoAdsFlow = () => {
         draft.backgroundId === "custom"
             ? draft.customBackground?.name || "Your photo"
             : draft.backgroundId === "default"
-                ? "Actor's default background"
+                ? draft.mode === "graphic"
+                    ? "Clean graphic background"
+                    : "Actor's default background"
                 : backgroundById(draft.backgroundId)?.name || "Studio backdrop";
 
     const times = sceneTimes(draft.duration);
     const credits = creditsFor(draft.duration, draft.actorMode);
-    const progress = Math.round(((step + 1) / STEPS.length) * 100);
+    const steps = stepsFor(draft.mode);
+    const stepId = steps[step]?.id || "brief";
+    const progress = Math.round(((step + 1) / steps.length) * 100);
 
     const startFlow = (mode) => {
-        setDraft({
-            ...EMPTY_DRAFT,
-            mode,
-            actorMode: mode === "human" ? "custom" : "preset",
-            actorId: mode === "human" ? null : "aanya",
-        });
+        setDraft(freshDraft(mode));
         setStarted(true);
         setCreated(null);
         setGenerating(null);
         setStep(0);
         setEditingScene(null);
+        setRemixTarget(null);
+        setEditingAd(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const resetAll = () => {
-        setDraft(EMPTY_DRAFT);
+        setDraft(freshDraft("human"));
         setStarted(false);
         setCreated(null);
         setGenerating(null);
         setStep(0);
+        setRemixTarget(null);
+        setRemixPrompt("");
+        setEditingAd(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const goNext = () => {
-        if (step === 0 && draft.scenes.length === 0) {
-            const concept = conceptById(draft.concept);
-            setDraft((current) => ({ ...current, scenes: buildScenes(concept.id, current) }));
+        if (stepId === "brief" && draft.scenes.length === 0) {
+            setDraft((current) => ({
+                ...current,
+                scenes: generateScenes(current.mode, current.concept, current),
+            }));
         }
-        if (step === 4) {
+        if (stepId === "settings") {
             setDraft((current) => (current.prompt.trim() ? current : { ...current, prompt: buildPrompt(current) }));
         }
-        setStep((current) => Math.min(current + 1, STEPS.length - 1));
+        setStep((current) => Math.min(current + 1, steps.length - 1));
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -388,12 +577,13 @@ export const VideoAdsFlow = () => {
         if (draft.scenesDirty && !window.confirm("Switch concept and rebuild the script? Your edits to this script will be replaced.")) {
             return;
         }
-        const index = CONCEPTS.findIndex((concept) => concept.id === draft.concept);
-        const next = CONCEPTS[(index + direction + CONCEPTS.length) % CONCEPTS.length];
+        const list = conceptsFor(draft.mode);
+        const index = list.findIndex((concept) => concept.id === draft.concept);
+        const next = list[(index + direction + list.length) % list.length];
         setDraft((current) => ({
             ...current,
             concept: next.id,
-            scenes: buildScenes(next.id, current),
+            scenes: generateScenes(current.mode, next.id, current),
             scenesDirty: false,
             prompt: "",
         }));
@@ -406,7 +596,7 @@ export const VideoAdsFlow = () => {
         }
         setDraft((current) => ({
             ...current,
-            scenes: buildScenes(current.concept, current),
+            scenes: generateScenes(current.mode, current.concept, current),
             scenesDirty: false,
             prompt: "",
         }));
@@ -491,19 +681,99 @@ export const VideoAdsFlow = () => {
         toast.success("Prompt regenerated.");
     };
 
-    const canContinue = useMemo(() => {
-        if (step === 0) return Boolean(draft.business.trim() && draft.offer.trim());
-        if (step === 1) return draft.scenes.length > 0 && draft.scenes.every((scene) => scene.script.trim());
-        if (step === 2) return draft.actorMode === "custom" ? Boolean(draft.customActor?.src) : Boolean(draft.actorId);
-        if (step === 3) return Boolean(draft.backgroundId);
-        if (step === 4) return true;
-        return Boolean(draft.prompt.trim());
-    }, [draft, step]);
+    const rememberBusiness = (source = draft) => {
+        try {
+            writeBusinessSnapshot(source);
+        } catch (error) {
+            console.error("Could not save business context.", error);
+        }
+    };
 
-    const startGeneration = (ad, remix = false) => {
+    const fetchBusinessFromWebsite = () => {
+        const result = extractBusinessFromWebsite(draft.website);
+        if (!result.ok) {
+            toast.error(result.error);
+            return;
+        }
+        const data = result.data;
+        setDraft((current) => {
+            const existing = new Set((current.images || []).map((image) => image.src));
+            const newImages = (data.images || []).filter((image) => !existing.has(image.src));
+            const next = {
+                ...current,
+                website: data.website,
+                business: current.business.trim() ? current.business : data.business,
+                city: current.city.trim() ? current.city : data.city || "",
+                offer: current.offer.trim() ? current.offer : data.offer || "",
+                businessContext: data.businessContext,
+                images: [...(current.images || []), ...newImages].slice(0, MAX_BUSINESS_IMAGES),
+            };
+            rememberBusiness(next);
+            return next;
+        });
+        toast.success(`Business details added from ${result.website} (sample data).`);
+    };
+
+    const updateContext = (key, value) => {
+        setDraft((current) => {
+            if (!current.businessContext) return current;
+            const next = {
+                ...current,
+                businessContext: { ...current.businessContext, [key]: value, source: "manual" },
+            };
+            rememberBusiness(next);
+            return next;
+        });
+    };
+
+    const addImages = async (event) => {
+        const files = Array.from(event.target.files || []);
+        event.target.value = "";
+        if (!files.length) return;
+        const room = MAX_BUSINESS_IMAGES - (draft.images?.length || 0);
+        if (room <= 0) {
+            toast.error(`You can add up to ${MAX_BUSINESS_IMAGES} images.`);
+            return;
+        }
+        const added = [];
+        for (const file of files.slice(0, room)) {
+            try {
+                const src = await readImageFile(file, 900);
+                added.push({ id: `img-${Date.now()}-${added.length}`, src, name: file.name, source: "upload" });
+            } catch (error) {
+                toast.error(error.message);
+            }
+        }
+        if (!added.length) return;
+        setDraft((current) => {
+            const next = { ...current, images: [...(current.images || []), ...added].slice(0, MAX_BUSINESS_IMAGES) };
+            rememberBusiness(next);
+            return next;
+        });
+        toast.success(`${added.length} ${added.length === 1 ? "image" : "images"} added.`);
+    };
+
+    const removeImage = (id) => {
+        setDraft((current) => {
+            const next = { ...current, images: (current.images || []).filter((image) => image.id !== id) };
+            rememberBusiness(next);
+            return next;
+        });
+    };
+
+    const canContinue = useMemo(() => {
+        if (stepId === "brief") return Boolean(draft.business.trim() && draft.offer.trim());
+        if (stepId === "concept") return draft.scenes.length > 0 && draft.scenes.every((scene) => scene.script.trim());
+        if (stepId === "actor") return draft.actorMode === "custom" ? Boolean(draft.customActor?.src) : Boolean(draft.actorId);
+        if (stepId === "background") return Boolean(draft.backgroundId);
+        if (stepId === "settings") return true;
+        return Boolean(draft.prompt.trim());
+    }, [draft, stepId]);
+
+    const startGeneration = (ad, kind = "new") => {
         setVoiceOpen(false);
         setCreated(null);
-        setGenerating({ ad, remix, progress: 0 });
+        setGenerating({ ad, kind, remix: kind !== "new", progress: 0 });
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -512,63 +782,317 @@ export const VideoAdsFlow = () => {
             toast.error("Add a creative prompt before generating.");
             return;
         }
-        startGeneration({
-            ...draft,
-            id: `${Date.now()}`,
-            status: "Draft",
-            credits,
-            actorName,
-            backgroundName,
-            createdAt: new Date().toISOString(),
-            remixOf: null,
-        });
+        if (wallet.credits < COST_NEW_AD) {
+            setStudioScreen("upgrade");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        setWallet((current) => spendCredits(current, COST_NEW_AD));
+        rememberBusiness(draft);
+        startGeneration(
+            {
+                ...draft,
+                id: `${Date.now()}`,
+                status: "Draft",
+                credits,
+                actorName,
+                backgroundName: draft.mode === "graphic" ? backgroundName : backgroundName,
+                createdAt: new Date().toISOString(),
+                remixOf: null,
+                remixMode: null,
+                remixRequest: "",
+                remixChanges: [],
+            },
+            "new"
+        );
     };
 
-    const remixAd = (ad) => {
-        const conceptIndex = CONCEPTS.findIndex((concept) => concept.id === ad.concept);
-        const nextConcept = CONCEPTS[(conceptIndex + 1) % CONCEPTS.length];
-        const nextVoice = VOICES[(VOICES.findIndex((voice) => voice.id === ad.voiceId) + 1) % VOICES.length];
-        const nextActor = AI_ACTORS[(AI_ACTORS.findIndex((actor) => actor.id === ad.actorId) + 1) % AI_ACTORS.length];
-        const keepCustomActor = ad.actorMode === "custom";
-
-        const remix = {
+    // Reads a remix or edit prompt and changes only the parts it names. Used by the remix dialog and the editor.
+    const planSelectiveRemix = (ad, rawPrompt, options = {}) => {
+        const text = (rawPrompt || "").trim();
+        const next = {
             ...ad,
-            ...EMPTY_DRAFT,
-            ...ad,
-            id: `${Date.now()}`,
-            concept: nextConcept.id,
-            actorMode: keepCustomActor ? "custom" : "preset",
-            actorId: keepCustomActor ? null : nextActor.id,
-            customActor: keepCustomActor ? ad.customActor : null,
-            voiceId: nextVoice.id,
-            prompt: "",
-            status: "Draft",
-            createdAt: new Date().toISOString(),
-            remixOf: ad.id,
-            remixCount: (ad.remixCount || 0) + 1,
+            scenes: (ad.scenes || []).map((scene) => ({ ...scene })),
+            images: (ad.images || []).map((image) => ({ ...image })),
         };
-        const actorNameForRemix = keepCustomActor ? ad.actorName : nextActor.name;
-        const adForRemix = { ...remix, scenes: buildScenes(nextConcept.id, remix), actorName: actorNameForRemix };
-        adForRemix.prompt = buildPrompt(adForRemix);
-        adForRemix.credits = creditsFor(adForRemix.duration, adForRemix.actorMode);
+        if (!text) return { ad: next, changes: [] };
+        const graphic = next.mode === "graphic";
+        const scopedScene = options.sceneId ? next.scenes.find((scene) => scene.id === options.sceneId) : null;
+        const changes = [];
+        let handled = false;
 
-        setDraft({ ...adForRemix, scenes: adForRemix.scenes.map((scene) => ({ ...scene })) });
+        if (BG_INTENT.test(text)) {
+            let pick = matchBackground(text);
+            const currentId = scopedScene ? scopedScene.backgroundId || ad.backgroundId : next.backgroundId;
+            const namesPlace =
+                /(cafe|gallery|rooftop|charminar|banana|grove|lobby|terrace|garden|outdoor|indoor|street|temple|market)/i.test(
+                    text
+                );
+            if (/(change|swap|different|new|another)/i.test(text) && !namesPlace) {
+                const currentIndex = ALL_BACKGROUNDS.findIndex((item) => item.id === currentId);
+                pick = ALL_BACKGROUNDS[(currentIndex + 1 + ALL_BACKGROUNDS.length) % ALL_BACKGROUNDS.length];
+            }
+            if (scopedScene) {
+                scopedScene.backgroundId = pick.id;
+                scopedScene.backgroundName = pick.name;
+                changes.push({ label: `Background (${options.startLabel || "this part"})`, value: pick.name });
+            } else {
+                next.backgroundId = pick.id;
+                next.backgroundPrompt = text;
+                next.customBackground = null;
+                changes.push({ label: "Background", value: pick.name });
+            }
+            handled = true;
+        }
+
+        if (TEXT_INTENT.test(text)) {
+            const replacement = quotedText(text) || toValue(text);
+            const target = scopedScene || next.scenes[next.scenes.length - 1];
+            if (replacement && target) {
+                const line = `“${shorten(replacement.replace(/[.”]+$/, ""), 88)}.”`;
+                target.script = line;
+                changes.push({ label: scopedScene ? `Text (${options.startLabel || "this part"})` : "Close line", value: line });
+            } else {
+                changes.push({ label: "Text", value: shorten(text, 52) });
+            }
+            handled = true;
+        }
+
+        if (TONE_INTENT.test(text)) {
+            if (graphic) {
+                next.toneNote = shorten(text, 80);
+                changes.push({ label: "Tone", value: "Graphic pacing and mood updated" });
+            } else {
+                const voiceMatch = VOICE_MATCH.find((item) => item.pattern.test(text));
+                let voice = voiceMatch ? VOICES.find((item) => item.id === voiceMatch.id) : null;
+                if (!voice || voice.id === next.voiceId) {
+                    const currentIndex = VOICES.findIndex((item) => item.id === next.voiceId);
+                    voice = VOICES[(currentIndex + 1 + VOICES.length) % VOICES.length];
+                }
+                next.voiceId = voice.id;
+                changes.push({ label: "Voice", value: `${voice.name} · ${voice.style}` });
+            }
+            handled = true;
+        }
+
+        if (ACTOR_INTENT.test(text) && !graphic) {
+            if (/custom|my own|upload|from my team|real face/i.test(text) && next.customActor?.src) {
+                next.actorMode = "custom";
+                next.actorId = null;
+                next.actorName = next.customActor.name || "Your actor";
+                changes.push({ label: "Actor", value: "Your custom actor" });
+            } else {
+                const currentIndex = AI_ACTORS.findIndex((actor) => actor.id === next.actorId);
+                const actor = AI_ACTORS[(currentIndex + 1 + AI_ACTORS.length) % AI_ACTORS.length];
+                next.actorMode = "preset";
+                next.actorId = actor.id;
+                next.actorName = actor.name;
+                next.customActor = null;
+                changes.push({ label: "Actor", value: actor.name });
+            }
+            handled = true;
+        }
+
+        if (CONCEPT_INTENT.test(text) && !scopedScene) {
+            const list = conceptsFor(next.mode);
+            const currentIndex = list.findIndex((concept) => concept.id === next.concept);
+            const concept = list[(currentIndex + 1 + list.length) % list.length];
+            next.concept = concept.id;
+            next.scenes = generateScenes(next.mode, concept.id, next);
+            next.scenesDirty = false;
+            changes.push({ label: "Concept", value: concept.label });
+            handled = true;
+        }
+
+        let language = null;
+        if (/\bhinglish\b/i.test(text)) language = LANGUAGES[0];
+        else if (/\benglish\b/i.test(text)) language = LANGUAGES[1];
+        else if (/\bhindi\b/i.test(text)) language = LANGUAGES[2];
+        else if (/\btamil\b/i.test(text)) language = LANGUAGES[3];
+        else if (/\btelugu\b/i.test(text)) language = LANGUAGES[4];
+        if (language && language !== next.language) {
+            next.language = language;
+            changes.push({ label: "Language", value: language.split(" (")[0] });
+            handled = true;
+        }
+
+        let duration = null;
+        if (/\bshort(er)?\b|\b10 ?s(ec)?\b|\b15 ?s(ec)?\b/i.test(text)) duration = "15s";
+        else if (/\blong(er)?\b|\b60 ?s(ec)?\b/i.test(text)) duration = "60s";
+        else if (/\b30 ?s(ec)?\b/i.test(text)) duration = "30s";
+        if (duration && duration !== next.duration) {
+            next.duration = duration;
+            changes.push({ label: "Duration", value: duration });
+            handled = true;
+        }
+
+        if (!handled) {
+            changes.push({ label: "Direction", value: shorten(text, 52) });
+        }
+
+        return { ad: next, changes };
+    };
+
+    const describeRemixChanges = (ad, promptText) =>
+        (promptText || "").trim() ? planSelectiveRemix(ad, promptText).changes : [];
+
+    const openRemix = (ad) => {
+        if (wallet.credits < COST_REMIX) {
+            setStudioScreen("upgrade");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        setRemixPrompt("");
+        setRemixTarget(normalizeAdDraft(ad));
+    };
+
+    const applyRemix = (ad, promptText = "") => {
+        if (wallet.credits < COST_REMIX) {
+            setRemixTarget(null);
+            setStudioScreen("upgrade");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        setWallet((current) => spendCredits(current, COST_REMIX));
+        setRemixTarget(null);
+        const text = promptText.trim();
+        const graphic = ad.mode === "graphic";
+        let nextAd;
+
+        if (!text) {
+            const list = conceptsFor(ad.mode);
+            const conceptIndex = list.findIndex((concept) => concept.id === ad.concept);
+            const nextConcept = list[(conceptIndex + 1 + list.length) % list.length];
+            const keepCustomActor = !graphic && ad.actorMode === "custom";
+            const nextVoice =
+                VOICES[(VOICES.findIndex((voice) => voice.id === ad.voiceId) + 1 + VOICES.length) % VOICES.length];
+            const nextActor = graphic
+                ? null
+                : AI_ACTORS[(AI_ACTORS.findIndex((actor) => actor.id === ad.actorId) + 1 + AI_ACTORS.length) % AI_ACTORS.length];
+            const base = {
+                ...EMPTY_DRAFT,
+                ...ad,
+                id: `${Date.now()}`,
+                mode: ad.mode === "graphic" ? "graphic" : "human",
+                concept: nextConcept.id,
+                actorMode: graphic || !keepCustomActor ? "preset" : "custom",
+                actorId: graphic ? null : keepCustomActor ? null : nextActor.id,
+                customActor: keepCustomActor ? ad.customActor : null,
+                voiceId: nextVoice.id,
+                scenesDirty: false,
+                status: "Draft",
+                createdAt: new Date().toISOString(),
+                remixOf: ad.id,
+                remixCount: (ad.remixCount || 0) + 1,
+                remixMode: "full",
+                remixRequest: "",
+            };
+            base.actorName = graphic ? "" : keepCustomActor ? ad.actorName : nextActor.name;
+            base.scenes = generateScenes(base.mode, nextConcept.id, base);
+            base.prompt = buildPrompt(base);
+            base.remixChanges = [
+                { label: "Concept", value: nextConcept.label },
+                ...(graphic
+                    ? []
+                    : [
+                          { label: "Actor", value: keepCustomActor ? ad.actorName : nextActor.name },
+                          { label: "Voice", value: `${nextVoice.name} · ${nextVoice.style}` },
+                      ]),
+            ];
+            nextAd = base;
+        } else {
+            const plan = planSelectiveRemix(ad, text);
+            nextAd = {
+                ...plan.ad,
+                id: `${Date.now()}`,
+                status: "Draft",
+                createdAt: new Date().toISOString(),
+                remixOf: ad.id,
+                remixCount: (ad.remixCount || 0) + 1,
+                remixMode: "selective",
+                remixRequest: text,
+                remixChanges: plan.changes,
+            };
+            nextAd.prompt = `${buildPrompt(nextAd)} Requested change: ${text}`;
+        }
+
+        nextAd.credits = creditsFor();
+        setDraft(normalizeAdDraft(nextAd));
         setStarted(true);
         setEditingScene(null);
-        setStep(5);
-        startGeneration(adForRemix, true);
+        setStep(stepsFor(nextAd.mode).length - 1);
+        startGeneration(nextAd, "remix");
+    };
+
+    const openEditor = (ad) => {
+        setEditingAd(normalizeAdDraft(ad));
+        setRemixTarget(null);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const applyEditorEdit = ({
+        ad,
+        sceneId,
+        prompt: editPrompt,
+        script,
+        scriptChanged,
+        image,
+        startLabel,
+        endLabel,
+        sceneLabel,
+    }) => {
+        if (wallet.credits < COST_REMIX) {
+            setEditingAd(null);
+            setStudioScreen("upgrade");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+        setWallet((current) => spendCredits(current, COST_REMIX));
+        const text = (editPrompt || "").trim();
+        const scenes = (ad.scenes || []).map((scene) =>
+            scene.id === sceneId
+                ? { ...scene, ...(scriptChanged ? { script: script.trim() } : {}), ...(image ? { image } : {}) }
+                : scene
+        );
+        const base = { ...ad, scenes };
+        const plan = text ? planSelectiveRemix(base, text, { sceneId, startLabel }) : { ad: base, changes: [] };
+        const changes = [
+            ...(scriptChanged ? [{ label: `Text (${startLabel}–${endLabel})`, value: shorten(script.trim(), 52) }] : []),
+            ...(image ? [{ label: `Image (${startLabel}–${endLabel})`, value: image.name || "New image" }] : []),
+            ...plan.changes,
+        ];
+        if (text && !changes.length) {
+            changes.push({ label: `Direction (${startLabel}–${endLabel})`, value: shorten(text, 52) });
+        }
+        const edited = {
+            ...plan.ad,
+            id: `${Date.now()}`,
+            status: "Draft",
+            createdAt: new Date().toISOString(),
+            remixOf: ad.remixMode === "edit" && ad.remixOf ? ad.remixOf : ad.id,
+            remixCount: (ad.remixCount || 0) + 1,
+            remixMode: "edit",
+            remixRequest: text,
+            remixChanges: changes,
+            editRange: `${startLabel}–${endLabel}`,
+            credits: creditsFor(),
+        };
+        edited.prompt = `${buildPrompt(edited)}${text ? ` Edit in ${startLabel}–${endLabel} (${sceneLabel}): ${text}` : ""}`;
+        setEditingAd(null);
+        setDraft(normalizeAdDraft(edited));
+        setStarted(true);
+        setEditingScene(null);
+        setStep(stepsFor(edited.mode).length - 1);
+        startGeneration(edited, "edit");
     };
 
     const openSaved = (ad) => {
-        setDraft({
-            ...EMPTY_DRAFT,
-            ...ad,
-            scenes: (ad.scenes || []).map((scene) => ({ ...scene })),
-        });
+        const next = normalizeAdDraft(ad);
+        setDraft(next);
         setStarted(true);
         setCreated(null);
         setGenerating(null);
-        setStep(5);
+        setStep(stepsFor(next.mode).length - 1);
         setEditingScene(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -579,6 +1103,131 @@ export const VideoAdsFlow = () => {
         if (created?.id === ad.id) setCreated(null);
         toast.success("Draft deleted.");
     };
+
+    const openUpgrade = () => {
+        setStudioScreen("upgrade");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const openPlans = (from = "upgrade") => {
+        setPlansReturn(from);
+        setStudioScreen("plans");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const openExport = (ad) => {
+        setExportAd(ad);
+        setStudioScreen("export");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const closeStudioScreen = () => {
+        setStudioScreen(null);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const downloadAd = (quality) => {
+        if (!exportAd) return;
+        const slug =
+            (exportAd.business || "purple-ad")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "purple-ad";
+        const link = document.createElement("a");
+        link.href = sampleVideoFor(exportAd.concept);
+        link.download = `${slug}-ad-${quality === "pro" ? "hd-1080p" : "720p-watermark"}.mp4`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        toast.success(
+            quality === "pro" ? "HD download started." : "Download started (720p, Purple watermark)."
+        );
+    };
+
+    if (studioScreen === "upgrade") {
+        return (
+            <UpgradeToKeepCreatingScreen
+                credits={wallet.credits}
+                onBack={closeStudioScreen}
+                onStartTrial={() => openPlans("upgrade")}
+                onBuyTopUp={() => {
+                    setStudioScreen("topups");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+            />
+        );
+    }
+
+    if (studioScreen === "plans") {
+        return (
+            <PurplePlansScreen
+                onBack={() => {
+                    setStudioScreen(plansReturn);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                onStart={(planId) => {
+                    setWallet((current) => applyPlan(current, planId));
+                    setStudioScreen("trial");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+            />
+        );
+    }
+
+    if (studioScreen === "trial") {
+        return (
+            <TrialActiveScreen
+                planId={wallet.plan === "free" ? "trial" : wallet.plan}
+                onReturn={closeStudioScreen}
+                onViewBilling={() => toast("Billing details are sample data in this preview.")}
+            />
+        );
+    }
+
+    if (studioScreen === "topups") {
+        return (
+            <CreditTopUpsScreen
+                credits={wallet.credits}
+                onBack={() => {
+                    setStudioScreen("upgrade");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                onExploreProfessional={() => openPlans("topups")}
+                onPurchase={(pack) => {
+                    setWallet((current) => addTopUp(current, pack));
+                    toast.success(`${pack.credits} credits added.`);
+                    closeStudioScreen();
+                }}
+            />
+        );
+    }
+
+    if (studioScreen === "export") {
+        return (
+            <ExportAdvertisementScreen
+                ad={exportAd}
+                hdUnlocked={hdExportsUnlocked(wallet)}
+                onBack={closeStudioScreen}
+                onUpgrade={() => openPlans("export")}
+                onDownload={downloadAd}
+            />
+        );
+    }
+
+    if (editingAd) {
+        return (
+            <AdEditorScreen
+                ad={editingAd}
+                credits={wallet.credits}
+                videoSrc={sampleVideoFor(editingAd.concept)}
+                onBack={() => {
+                    setEditingAd(null);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                onApply={applyEditorEdit}
+            />
+        );
+    }
 
     const stageProps = {
         draft,
@@ -603,6 +1252,10 @@ export const VideoAdsFlow = () => {
         regeneratePrompt,
         promptOpen,
         setPromptOpen,
+        fetchBusinessFromWebsite,
+        updateContext,
+        addImages,
+        removeImage,
     };
 
     return (
@@ -620,14 +1273,22 @@ export const VideoAdsFlow = () => {
                             Make your first video ad.
                         </h1>
                         <p className="mt-4 max-w-xl text-base text-neutral-600">
-                            Two ways to make it — with an AI actor, or with your own. Same steps either way: concept,
-                            script, backdrop, voice and format.
+                            Two creation types — Human Creation with an actor, or Graphic Creation with motion graphics,
+                            logo and typography. Same simple steps either way.
                         </p>
                     </div>
-                    <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
                         <span className="inline-flex items-center gap-2">
                             <Clapperboard className="h-4 w-4" /> {saved.length} saved
                         </span>
+                        <button
+                            type="button"
+                            data-testid="va-credits-pill"
+                            onClick={openUpgrade}
+                            className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-2.5 normal-case tracking-normal text-ink transition-colors hover:border-ink"
+                        >
+                            <Sparkles className="h-4 w-4" /> {wallet.credits} {wallet.credits === 1 ? "Credit" : "Credits"}
+                        </button>
                         {(started || created) && (
                             <button
                                 onClick={resetAll}
@@ -650,19 +1311,17 @@ export const VideoAdsFlow = () => {
                             draft={draft}
                             actorSrc={actorSrc}
                             backgroundSrc={backgroundSrc}
-                            onEdit={() => {
-                                setCreated(null);
-                                setStep(5);
-                            }}
-                            onRemix={() => remixAd(created)}
+                            onRemix={() => openRemix(created)}
+                            onEdit={() => openEditor(created)}
                             onAgain={resetAll}
+                            onExport={() => openExport(created)}
                         />
                     ) : (
                         <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
                             <div>
                                 <div className="flex items-center justify-between gap-3">
                                     <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
-                                        {draft.mode === "human" ? "Human creation" : "AI creation"} · Step {step + 1} of {STEPS.length}
+                                        {categoryLabel(draft.mode)} · Step {step + 1} of {steps.length}
                                     </span>
                                     <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
                                         {progress}% complete
@@ -673,12 +1332,12 @@ export const VideoAdsFlow = () => {
                                 </div>
 
                                 <div className="mt-7">
-                                    {step === 0 && <BriefStep {...stageProps} />}
-                                    {step === 1 && <ConceptStep {...stageProps} />}
-                                    {step === 2 && <ActorStep {...stageProps} />}
-                                    {step === 3 && <BackgroundStep {...stageProps} />}
-                                    {step === 4 && <SettingsStep {...stageProps} />}
-                                    {step === 5 && <PromptStep {...stageProps} />}
+                                    {stepId === "brief" && <BriefStep {...stageProps} />}
+                                    {stepId === "concept" && <ConceptStep {...stageProps} />}
+                                    {stepId === "actor" && <ActorStep {...stageProps} />}
+                                    {stepId === "background" && <BackgroundStep {...stageProps} />}
+                                    {stepId === "settings" && <SettingsStep {...stageProps} />}
+                                    {stepId === "prompt" && <PromptStep {...stageProps} />}
                                 </div>
 
                                 <div className="mt-9 flex flex-wrap items-center gap-3 border-t border-neutral-100 pt-6">
@@ -691,7 +1350,7 @@ export const VideoAdsFlow = () => {
                                         </button>
                                     )}
                                     <div className="ml-auto flex items-center gap-3">
-                                        {step < STEPS.length - 1 ? (
+                                        {step < steps.length - 1 ? (
                                             <button
                                                 data-testid="va-continue"
                                                 disabled={!canContinue}
@@ -733,7 +1392,7 @@ export const VideoAdsFlow = () => {
                                     Your video ads
                                 </h2>
                                 <p className="mt-2 text-sm text-neutral-500">
-                                    Drafts saved in this browser. Nothing is published or charged from here.
+                                    Drafts saved in this browser. Nothing is published from here.
                                 </p>
                             </div>
                             <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
@@ -746,13 +1405,28 @@ export const VideoAdsFlow = () => {
                                     key={ad.id}
                                     ad={ad}
                                     onOpen={() => openSaved(ad)}
+                                    onEdit={() => openEditor(ad)}
                                     onDelete={() => deleteSaved(ad)}
+                                    onExport={() => openExport(ad)}
                                 />
                             ))}
                         </div>
                     </section>
                 )}
             </div>
+
+            {remixTarget && (
+                <RemixDialog
+                    ad={remixTarget}
+                    videoSrc={sampleVideoFor(remixTarget.concept)}
+                    prompt={remixPrompt}
+                    onPromptChange={setRemixPrompt}
+                    changes={describeRemixChanges(remixTarget, remixPrompt)}
+                    credits={wallet.credits}
+                    onClose={() => setRemixTarget(null)}
+                    onApply={() => applyRemix(remixTarget, remixPrompt)}
+                />
+            )}
 
             {voiceOpen && (
                 <VoiceSheet
@@ -769,62 +1443,98 @@ export const VideoAdsFlow = () => {
     );
 };
 
+const CREATION_CARDS = [
+    {
+        id: "human",
+        title: "Human Creation",
+        tag: "Actor-led",
+        copy: "Ad formats built around an actor — a preset AI actor or a custom actor you upload.",
+        points: ["AI actors", "Custom actor", "Talking ads"],
+        video: "/assets/site/videos/ad-2.mp4",
+        icon: UserRound,
+        cta: "Start with Human Creation",
+    },
+    {
+        id: "graphic",
+        title: "Graphic Creation",
+        tag: "Graphic-led",
+        copy: "Motion graphics, logo-based ads, typography and other graphic-led creatives.",
+        points: ["Motion graphics", "Logo ads", "Typography"],
+        video: "/assets/site/videos/ad-4.mp4",
+        icon: Shapes,
+        cta: "Start with Graphic Creation",
+    },
+];
+
 const ChoiceScreen = ({ onChoose }) => (
     <div className="pb-2">
         <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            How do you want to make it?
+            Choose your creation type.
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-500">
-            Pick a starting point. Both paths take you through the same builder — you can switch actor type later.
+            Pick the kind of ad you want to make. Each card shows a sample of the output. To switch type, use Start
+            over.
         </p>
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            <button
-                data-testid="va-choose-human"
-                onClick={() => onChoose("human")}
-                className="group relative flex flex-col items-start rounded-[1.75rem] border border-neutral-200 bg-white p-6 text-left transition-colors hover:border-ink"
-            >
-                <span className="absolute right-5 top-5 rounded-full bg-paper px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">
-                    Your people
-                </span>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white">
-                    <UserRound className="h-5 w-5" />
-                </span>
-                <strong className="mt-5 font-display text-xl font-bold text-ink">Human creation</strong>
-                <span className="mt-2 text-sm leading-relaxed text-neutral-500">
-                    Upload a photo of yourself or someone from your team. The ad is built around a real face.
-                </span>
-                <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-xs font-bold text-ink transition-colors group-hover:border-ink">
-                    Start with my actor <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-            </button>
-
-            <button
-                data-testid="va-choose-ai"
-                onClick={() => onChoose("ai")}
-                className="group relative flex flex-col items-start rounded-[1.75rem] border border-neutral-200 bg-white p-6 text-left transition-colors hover:border-ink"
-            >
-                <span className="absolute right-5 top-5 rounded-full bg-ink px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">
-                    Fastest
-                </span>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white">
-                    <Sparkles className="h-5 w-5" />
-                </span>
-                <strong className="mt-5 font-display text-xl font-bold text-ink">AI creation</strong>
-                <span className="mt-2 text-sm leading-relaxed text-neutral-500">
-                    Choose a preset AI actor and let Purple write, cast and cut the ad from your offer.
-                </span>
-                <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white">
-                    Start with an AI actor <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-            </button>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            {CREATION_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                    <button
+                        key={card.id}
+                        type="button"
+                        data-testid={`va-choose-${card.id}`}
+                        onClick={() => onChoose(card.id)}
+                        className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200 bg-white text-left transition-colors hover:border-ink"
+                    >
+                        <span className="relative block aspect-[4/3] overflow-hidden bg-ink">
+                            <LazyVideo
+                                src={card.video}
+                                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                            <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/35" />
+                            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-ink backdrop-blur-sm">
+                                <Play className="h-3 w-3 fill-ink" /> Sample output
+                            </span>
+                            <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                                {card.tag}
+                            </span>
+                            <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
+                                <span className="min-w-0">
+                                    <span className="block font-display text-xl font-bold text-white">{card.title}</span>
+                                    <span className="mt-0.5 block text-[11px] text-white/75">9:16 sample video ad</span>
+                                </span>
+                                <span className="grid h-10 w-10 flex-none place-items-center rounded-2xl bg-white text-ink">
+                                    <Icon className="h-5 w-5" />
+                                </span>
+                            </span>
+                        </span>
+                        <span className="flex flex-1 flex-col p-5">
+                            <span className="text-sm leading-relaxed text-neutral-600">{card.copy}</span>
+                            <span className="mt-4 flex flex-wrap gap-1.5">
+                                {card.points.map((point) => (
+                                    <span
+                                        key={point}
+                                        className="rounded-full bg-paper px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-neutral-500"
+                                    >
+                                        {point}
+                                    </span>
+                                ))}
+                            </span>
+                            <span className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 text-xs font-bold text-white transition-colors group-hover:bg-neutral-700">
+                                {card.cta} <ArrowRight className="h-3.5 w-3.5" />
+                            </span>
+                        </span>
+                    </button>
+                );
+            })}
         </div>
 
         <div className="mt-5 flex items-start gap-3 rounded-2xl bg-paper p-4">
             <Sparkles className="mt-0.5 h-4 w-4 flex-none text-ink" />
             <p className="text-xs leading-relaxed text-neutral-600">
                 This is a preview builder. Rendering isn’t switched on here — your work is saved as a draft in this
-                browser, and no credits are spent.
+                browser. Generating a new ad costs 3 credits and a remix or edit costs 1 credit from your studio wallet.
             </p>
         </div>
     </div>
@@ -848,6 +1558,9 @@ const Field = ({ label, hint, children }) => (
 const inputClass =
     "mt-2 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3.5 text-sm font-bold text-ink outline-none transition-colors placeholder:font-semibold placeholder:text-neutral-300 focus:border-ink";
 
+const contextInputClass =
+    "mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs font-bold text-ink outline-none transition-colors placeholder:font-semibold placeholder:text-neutral-300 focus:border-ink";
+
 const Segmented = ({ options, value, onChange, format = (option) => option }) => (
     <div className="mt-2 flex gap-1 rounded-xl border border-neutral-200 bg-paper p-1">
         {options.map((option) => (
@@ -864,57 +1577,239 @@ const Segmented = ({ options, value, onChange, format = (option) => option }) =>
     </div>
 );
 
-const BriefStep = ({ draft, update }) => (
-    <div>
-        <StepHeading
-            title="Start with your business."
-            copy="The script, on-screen text and end card are all written around this."
-        />
-        <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            <Field label="Business name">
-                <input
-                    data-testid="va-business-input"
-                    value={draft.business}
-                    onChange={(event) => update("business", event.target.value)}
-                    placeholder="e.g. Sunday Flower Studio"
-                    maxLength={80}
-                    className={inputClass}
-                />
-            </Field>
-            <Field label="City or neighbourhood">
-                <input
-                    value={draft.city}
-                    onChange={(event) => update("city", event.target.value)}
-                    placeholder="e.g. Indiranagar, Bengaluru"
-                    maxLength={80}
-                    className={inputClass}
-                />
-            </Field>
-            <div className="sm:col-span-2">
-                <Field label="What are you promoting?" hint="Be specific — this becomes the hook and the end card.">
+const BriefStep = ({ draft, update, fetchBusinessFromWebsite, updateContext, addImages, removeImage }) => {
+    const graphic = draft.mode === "graphic";
+    const context = draft.businessContext;
+    const colors = Array.isArray(context?.colors) ? context.colors : [];
+    const images = Array.isArray(draft.images) ? draft.images : [];
+
+    return (
+        <div>
+            <StepHeading
+                title="Start with your business."
+                copy="Enter your website and Purple fills the context for you, or add the details yourself. The script, on-screen text and end card are written around this."
+            />
+
+            <div className="mt-6 rounded-2xl border border-neutral-200 p-4">
+                <Field
+                    label="Business website (optional)"
+                    hint="Enter your domain, like purplebusiness.in. Purple reads your business, offerings, brand and images from it."
+                >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+                        <input
+                            data-testid="va-website-input"
+                            value={draft.website}
+                            onChange={(event) => update("website", event.target.value)}
+                            placeholder="e.g. purplebusiness.in"
+                            maxLength={120}
+                            inputMode="url"
+                            className={`${inputClass} flex-1`}
+                        />
+                        <button
+                            type="button"
+                            data-testid="va-website-fetch"
+                            disabled={!draft.website.trim()}
+                            onClick={fetchBusinessFromWebsite}
+                            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-ink px-4 py-3.5 text-xs font-bold text-white transition-colors hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-2"
+                        >
+                            <Wand2 className="h-4 w-4" /> Auto-fill from website
+                        </button>
+                    </div>
+                </Field>
+                <p className="mt-2 flex items-start gap-2 text-[10px] leading-relaxed text-neutral-400">
+                    <Globe className="mt-0.5 h-3.5 w-3.5 flex-none" />
+                    Preview: website reading uses sample data. Connect the live reader to fetch real pages.
+                </p>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <Field label="Business name">
                     <input
-                        data-testid="va-offer-input"
-                        value={draft.offer}
-                        onChange={(event) => update("offer", event.target.value)}
-                        placeholder="e.g. A complimentary first consultation this month"
-                        maxLength={120}
+                        data-testid="va-business-input"
+                        value={draft.business}
+                        onChange={(event) => update("business", event.target.value)}
+                        placeholder="e.g. Sunday Flower Studio"
+                        maxLength={80}
                         className={inputClass}
                     />
                 </Field>
+                <Field label="City or neighbourhood">
+                    <input
+                        value={draft.city}
+                        onChange={(event) => update("city", event.target.value)}
+                        placeholder="e.g. Indiranagar, Bengaluru"
+                        maxLength={80}
+                        className={inputClass}
+                    />
+                </Field>
+                <div className="sm:col-span-2">
+                    <Field label="What are you promoting?" hint="Be specific — this becomes the hook and the end card.">
+                        <input
+                            data-testid="va-offer-input"
+                            value={draft.offer}
+                            onChange={(event) => update("offer", event.target.value)}
+                            placeholder="e.g. A complimentary first consultation this month"
+                            maxLength={120}
+                            className={inputClass}
+                        />
+                    </Field>
+                </div>
+            </div>
+
+            {context && (
+                <section data-testid="va-context-card" className="mt-5 rounded-2xl bg-paper p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-500">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-ink" /> Business context
+                        </span>
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">
+                            {context.source === "website" ? "From website · sample" : "Added by you"}
+                        </span>
+                    </div>
+                    <p className="mt-2 text-[11px] leading-relaxed text-neutral-500">
+                        Purple uses this for this ad and future ad generations. Edit anything that is not right.
+                    </p>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        <label className="block">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                                Category
+                            </span>
+                            <input
+                                data-testid="va-context-category"
+                                value={context.category || ""}
+                                onChange={(event) => updateContext("category", event.target.value)}
+                                placeholder="e.g. Japanese restaurant"
+                                maxLength={60}
+                                className={contextInputClass}
+                            />
+                        </label>
+                        <label className="block">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                                Brand tone
+                            </span>
+                            <input
+                                data-testid="va-context-tone"
+                                value={context.tone || ""}
+                                onChange={(event) => updateContext("tone", event.target.value)}
+                                placeholder="e.g. Warm and playful"
+                                maxLength={80}
+                                className={contextInputClass}
+                            />
+                        </label>
+                        <label className="block sm:col-span-2">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                                Business description
+                            </span>
+                            <textarea
+                                data-testid="va-context-description"
+                                rows={2}
+                                value={context.description || ""}
+                                onChange={(event) => updateContext("description", event.target.value)}
+                                placeholder="What the business does and what it offers"
+                                maxLength={240}
+                                className={`${contextInputClass} resize-none leading-relaxed`}
+                            />
+                        </label>
+                        <label className="block sm:col-span-2">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                                Target audience
+                            </span>
+                            <input
+                                data-testid="va-context-audience"
+                                value={context.audience || ""}
+                                onChange={(event) => updateContext("audience", event.target.value)}
+                                placeholder="e.g. Families in Indiranagar"
+                                maxLength={120}
+                                className={contextInputClass}
+                            />
+                        </label>
+                    </div>
+                    {colors.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                                Brand colours
+                            </span>
+                            {colors.map((color) => (
+                                <span
+                                    key={`${color.hex}-${color.name}`}
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[10px] font-bold text-neutral-600"
+                                >
+                                    <span
+                                        className="h-3 w-3 rounded-full border border-neutral-200"
+                                        style={{ backgroundColor: color.hex }}
+                                    />
+                                    {color.name || color.hex}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+                </section>
+            )}
+
+            <section className="mt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
+                        Images <span className="font-semibold normal-case tracking-normal">(optional)</span>
+                    </span>
+                    <span className="text-[10px] text-neutral-400">
+                        {images.length}/{MAX_BUSINESS_IMAGES} · product photos, logo, shop front
+                    </span>
+                </div>
+                <div data-testid="va-images-list" className="mt-2 grid grid-cols-4 gap-2">
+                    {images.map((image) => (
+                        <span
+                            key={image.id}
+                            className="relative block aspect-square overflow-hidden rounded-xl border border-neutral-200 bg-paper"
+                        >
+                            <img src={image.src} alt={image.name} className="h-full w-full object-cover" />
+                            <span className="absolute inset-x-0 bottom-0 truncate bg-black/55 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-white">
+                                {image.source === "website" ? "From website" : "Yours"}
+                            </span>
+                            <button
+                                type="button"
+                                data-testid={`va-image-remove-${image.id}`}
+                                onClick={() => removeImage(image.id)}
+                                aria-label={`Remove ${image.name}`}
+                                className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-white/95 text-ink shadow-sm transition-colors hover:bg-white"
+                            >
+                                <X className="h-3.5 w-3.5" />
+                            </button>
+                        </span>
+                    ))}
+                    {images.length < MAX_BUSINESS_IMAGES && (
+                        <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-neutral-300 bg-paper text-center transition-colors hover:border-ink">
+                            <ImagePlus className="h-4 w-4 text-ink" />
+                            <span className="text-[9px] font-bold text-ink">Add images</span>
+                            <input
+                                data-testid="va-images-upload"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                multiple
+                                className="hidden"
+                                onChange={addImages}
+                            />
+                        </label>
+                    )}
+                </div>
+                <p className="mt-2 text-[10px] leading-relaxed text-neutral-400">
+                    Add photos of your product, shop or team. Website images arrive here automatically when you
+                    auto-fill.
+                </p>
+            </section>
+
+            <div className="mt-5 flex items-start gap-3 rounded-2xl bg-paper p-4">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-xl bg-white text-ink">
+                    {graphic ? <Shapes className="h-4 w-4" /> : <UserRound className="h-4 w-4" />}
+                </span>
+                <p className="text-xs leading-relaxed text-neutral-600">
+                    {graphic
+                        ? "Graphic creation: no actor needed. You will pick a graphic style next, then write the on-screen copy."
+                        : "Human creation: you will pick a preset AI actor or upload your own actor in the Actor step."}
+                </p>
             </div>
         </div>
-        <div className="mt-5 flex items-start gap-3 rounded-2xl bg-paper p-4">
-            <span className="grid h-8 w-8 flex-none place-items-center rounded-xl bg-white text-ink">
-                {draft.mode === "human" ? <UserRound className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-            </span>
-            <p className="text-xs leading-relaxed text-neutral-600">
-                {draft.mode === "human"
-                    ? "Human creation: you’ll upload your actor’s photo in step 3. Use someone you have permission to feature."
-                    : "AI creation: you’ll pick a preset AI actor in step 3. You can still switch to your own actor there."}
-            </p>
-        </div>
-    </div>
-);
+    );
+};
 
 const ConceptStep = ({
     draft,
@@ -929,14 +1824,20 @@ const ConceptStep = ({
     backgroundSrc,
     times,
 }) => {
+    const graphic = draft.mode === "graphic";
+    const list = conceptsFor(draft.mode);
     const concept = conceptById(draft.concept);
-    const index = CONCEPTS.findIndex((item) => item.id === draft.concept);
+    const index = list.findIndex((item) => item.id === draft.concept);
 
     return (
         <div>
             <StepHeading
-                title="Select a concept."
-                copy="Pick the structure, then edit any line. Scenes carry the actor and backdrop you choose next."
+                title={graphic ? "Select a graphic concept." : "Select a concept."}
+                copy={
+                    graphic
+                        ? "Pick the graphic format, then edit any line of on-screen copy. Scenes keep the style you choose next."
+                        : "Pick the structure, then edit any line. Scenes carry the actor and backdrop you choose next."
+                }
             />
 
             <div className="mt-6 flex items-center justify-between gap-2 rounded-full border border-neutral-200 bg-white p-1.5">
@@ -949,7 +1850,7 @@ const ConceptStep = ({
                 </button>
                 <div className="min-w-0 text-center">
                     <p className="font-display text-sm font-bold text-ink">
-                        Concept {index + 1} of {CONCEPTS.length}
+                        Concept {index + 1} of {list.length}
                     </p>
                     <p className="text-xs text-neutral-500">
                         {concept.label} · {concept.blurb}
@@ -966,7 +1867,7 @@ const ConceptStep = ({
 
             <div className="mt-6 flex items-center justify-between gap-3">
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
-                    Concept {index + 1} script
+                    {graphic ? `Concept ${index + 1} on-screen copy` : `Concept ${index + 1} script`}
                 </span>
                 <div className="flex items-center gap-2">
                     <button
@@ -1003,15 +1904,17 @@ const ConceptStep = ({
 
                                     <div className="mt-3 flex gap-2.5">
                                         <div className="flex flex-none flex-col gap-1.5">
-                                            <span className="h-11 w-9 overflow-hidden rounded-lg bg-paper">
-                                                {actorSrc ? (
-                                                    <img src={actorSrc} alt="" className="h-full w-full object-cover" />
-                                                ) : (
-                                                    <span className="grid h-full w-full place-items-center text-neutral-400">
-                                                        <UserRound className="h-4 w-4" />
-                                                    </span>
-                                                )}
-                                            </span>
+                                            {!graphic && (
+                                                <span className="h-11 w-9 overflow-hidden rounded-lg bg-paper">
+                                                    {actorSrc ? (
+                                                        <img src={actorSrc} alt="" className="h-full w-full object-cover" />
+                                                    ) : (
+                                                        <span className="grid h-full w-full place-items-center text-neutral-400">
+                                                            <UserRound className="h-4 w-4" />
+                                                        </span>
+                                                    )}
+                                                </span>
+                                            )}
                                             <span className="h-9 w-9 overflow-hidden rounded-lg bg-paper">
                                                 {backgroundSrc ? (
                                                     <img src={backgroundSrc} alt="" className="h-full w-full object-cover" />
@@ -1042,7 +1945,9 @@ const ConceptStep = ({
                                                     </button>
                                                 </>
                                             ) : (
-                                                <p className="text-sm leading-relaxed text-neutral-600">“{scene.script}”</p>
+                                                <p className="text-sm leading-relaxed text-neutral-600">
+                                                    {graphic ? scene.script : `“${scene.script}”`}
+                                                </p>
                                             )}
                                         </div>
                                     </div>
@@ -1095,7 +2000,7 @@ const ActorStep = ({
         <div>
             <StepHeading
                 title="Select an actor."
-                copy={custom ? "Upload your own actor and pick the voice they speak with." : "Choose a preset AI actor for the ad."}
+                copy="Use a preset AI actor, or switch to a custom actor and upload your own photo."
             />
 
             <div className="mt-6 grid grid-cols-2 gap-2 rounded-full border border-neutral-200 bg-paper p-1.5">
@@ -1214,7 +2119,7 @@ const ActorStep = ({
             </button>
 
             <p className="mt-4 text-[11px] leading-relaxed text-neutral-400">
-                Preset actors are synthetic. Prefer a real face? Switch to Custom actor — it's the human creation path.
+                Preset actors are synthetic. Prefer a real face? Switch to Custom actor and upload your own photo.
             </p>
         </div>
     );
@@ -1232,7 +2137,14 @@ const BackgroundStep = ({
 
     return (
         <div>
-            <StepHeading title="Select a background." copy="Set the backdrop for every scene. You can change it per concept later." />
+            <StepHeading
+                title={draft.mode === "graphic" ? "Pick a visual style." : "Select a background."}
+                copy={
+                    draft.mode === "graphic"
+                        ? "Choose the backdrop mood for your graphic ad. Your logo, colours and images sit over it."
+                        : "Set the backdrop for every scene. You can change it per concept later."
+                }
+            />
 
             <button
                 onClick={() => update("backgroundId", "default")}
@@ -1244,9 +2156,13 @@ const BackgroundStep = ({
                     <UserRound className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block font-display text-sm font-bold text-ink">Actor's default background</span>
+                    <span className="block font-display text-sm font-bold text-ink">
+                        {draft.mode === "graphic" ? "Clean graphic background" : "Actor's default background"}
+                    </span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500">
-                        Keep the actor's built-in background — no extra composition needed.
+                        {draft.mode === "graphic"
+                            ? "Let Purple build the backdrop from your brand colours."
+                            : "Keep the actor's built-in background — no extra composition needed."}
                     </span>
                 </span>
                 <span
@@ -1373,14 +2289,21 @@ const BackgroundStep = ({
 
 const SettingsStep = ({ draft, update, credits }) => (
     <div>
-        <StepHeading title="Video settings." copy="Length, format and how the product appears in the scene." />
+        <StepHeading
+            title="Video settings."
+            copy={
+                draft.mode === "graphic"
+                    ? "Length, format and the language of your on-screen text."
+                    : "Length, format and how the product appears in the scene."
+            }
+        />
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-4 py-3">
             <span className="inline-flex items-center gap-2 text-xs font-bold text-ink">
-                <Sparkles className="h-4 w-4" /> Estimated: {credits.toFixed(1)} credits
+                <Sparkles className="h-4 w-4" /> Cost: {credits} credits per new ad
             </span>
             <span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">
-                No credits spent in preview
+                Paid from your wallet
             </span>
         </div>
 
@@ -1393,7 +2316,9 @@ const SettingsStep = ({ draft, update, credits }) => (
                     <Languages className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">Script language</span>
+                    <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                        {draft.mode === "graphic" ? "Text language" : "Script language"}
+                    </span>
                     <span className="block truncate text-sm font-bold text-ink">{draft.language}</span>
                 </span>
                 <ChevronRight className="h-4 w-4 flex-none rotate-90 text-neutral-400" />
@@ -1408,28 +2333,30 @@ const SettingsStep = ({ draft, update, credits }) => (
             </div>
         </div>
 
-        <div className="mt-6">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">Product placement</span>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {PLACEMENTS.map(({ id, label, desc, icon: Icon }) => {
-                    const selected = draft.placement === id;
-                    return (
-                        <button
-                            key={id}
-                            onClick={() => update("placement", id)}
-                            aria-pressed={selected}
-                            className={`rounded-2xl border p-3 text-left transition-colors ${
-                                selected ? "border-ink bg-paper" : "border-neutral-200 hover:border-neutral-400"
-                            }`}
-                        >
-                            <Icon className={`h-4 w-4 ${selected ? "text-ink" : "text-neutral-400"}`} />
-                            <span className="mt-2 block text-xs font-bold text-ink">{label}</span>
-                            <span className="mt-0.5 block text-[10px] leading-snug text-neutral-500">{desc}</span>
-                        </button>
-                    );
-                })}
+        {draft.mode !== "graphic" && (
+            <div className="mt-6">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">Product placement</span>
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {PLACEMENTS.map(({ id, label, desc, icon: Icon }) => {
+                        const selected = draft.placement === id;
+                        return (
+                            <button
+                                key={id}
+                                onClick={() => update("placement", id)}
+                                aria-pressed={selected}
+                                className={`rounded-2xl border p-3 text-left transition-colors ${
+                                    selected ? "border-ink bg-paper" : "border-neutral-200 hover:border-neutral-400"
+                                }`}
+                            >
+                                <Icon className={`h-4 w-4 ${selected ? "text-ink" : "text-neutral-400"}`} />
+                                <span className="mt-2 block text-xs font-bold text-ink">{label}</span>
+                                <span className="mt-0.5 block text-[10px] leading-snug text-neutral-500">{desc}</span>
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
-        </div>
+        )}
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
@@ -1443,8 +2370,8 @@ const SettingsStep = ({ draft, update, credits }) => (
         </div>
 
         <p className="mt-5 text-[11px] leading-relaxed text-neutral-400">
-            Credit estimates are indicative and scale with length. Custom actors add 2 credits. Nothing is charged in
-            this preview.
+            A new ad costs 3 credits and a remix costs 1 credit. Credits come from your studio wallet and are spent
+            when you generate.
         </p>
     </div>
 );
@@ -1456,7 +2383,14 @@ const PromptStep = ({
     setVoiceOpen,
 }) => (
     <div>
-        <StepHeading title="Creative prompt & voice." copy="This is the direction the render is built from. Edit anything." />
+        <StepHeading
+            title={draft.mode === "graphic" ? "Creative prompt." : "Creative prompt & voice."}
+            copy={
+                draft.mode === "graphic"
+                    ? "This is the direction the graphic render is built from. Edit anything."
+                    : "This is the direction the render is built from. Edit anything."
+            }
+        />
 
         <div className="mt-6 rounded-2xl border border-neutral-200 p-4">
             <div className="flex items-center justify-between gap-2">
@@ -1489,6 +2423,8 @@ const PromptStep = ({
             </div>
         </div>
 
+        {draft.mode !== "graphic" && (
+            <>
         <div className="mt-6 rounded-2xl border border-neutral-200 p-4">
             <div className="flex items-start gap-3">
                 <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-paper text-ink">
@@ -1527,12 +2463,14 @@ const PromptStep = ({
             </span>
             <span className="text-[11px] font-bold text-ink underline underline-offset-4">Change</span>
         </button>
+            </>
+        )}
 
         <div className="mt-5 flex items-start gap-3 rounded-2xl bg-paper p-4">
             <Video className="mt-0.5 h-4 w-4 flex-none text-ink" />
             <p className="text-xs leading-relaxed text-neutral-600">
-                Generating here saves your direction as a draft. Rendering, credits and publishing switch on with a
-                Purple Business account.
+                Generating here saves your direction as a draft and spends 3 credits from your studio wallet.
+                Publishing switches on with a Purple Business account.
             </p>
         </div>
     </div>
@@ -1541,6 +2479,8 @@ const PromptStep = ({
 const PreviewCard = ({ draft, actorSrc, actorName, backgroundSrc }) => {
     const scene = draft.scenes[0];
     const placement = placementById(draft.placement);
+    const graphic = draft.mode === "graphic";
+    const images = Array.isArray(draft.images) ? draft.images : [];
 
     return (
         <aside className="lg:sticky lg:top-28 lg:self-start">
@@ -1576,19 +2516,31 @@ const PreviewCard = ({ draft, actorSrc, actorName, backgroundSrc }) => {
                             {draft.business.trim() || "Your business"}
                         </span>
                         <span className="rounded-full bg-black/40 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                            {draft.actorMode === "custom" ? "Your actor" : "AI actor"}
+                            {graphic ? "Graphic" : draft.actorMode === "custom" ? "Your actor" : "AI actor"}
                         </span>
                     </div>
 
-                    {actorSrc && (
+                    {!graphic && actorSrc && (
                         <div className="absolute bottom-[4.6rem] left-3 h-24 w-[4.5rem] overflow-hidden rounded-xl ring-2 ring-white/70 shadow-lg">
                             <img src={actorSrc} alt={actorName} className="h-full w-full object-cover" />
+                        </div>
+                    )}
+                    {graphic && images.length > 0 && (
+                        <div className="absolute right-2.5 top-11 flex flex-col gap-1.5">
+                            {images.slice(0, 3).map((image) => (
+                                <span
+                                    key={image.id}
+                                    className="block h-11 w-11 overflow-hidden rounded-lg bg-paper ring-2 ring-white/70 shadow"
+                                >
+                                    <img src={image.src} alt="" className="h-full w-full object-cover" />
+                                </span>
+                            ))}
                         </div>
                     )}
 
                     <div className="absolute inset-x-0 bottom-0 p-3.5">
                         <span className="rounded-full bg-white/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                            {scene?.label || "Hook"} · {placement.label}
+                            {scene?.label || "Hook"} · {graphic ? "Graphic" : placement.label}
                         </span>
                         <p className="mt-2 font-display text-sm font-bold leading-snug text-white">
                             {scene?.script || "Your script appears here."}
@@ -1600,7 +2552,7 @@ const PreviewCard = ({ draft, actorSrc, actorName, backgroundSrc }) => {
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                    {[conceptById(draft.concept).label, draft.duration, draft.ratio, actorName].map((chip) => (
+                    {[conceptById(draft.concept).label, draft.duration, draft.ratio, graphic ? "Graphic-led" : actorName].map((chip) => (
                         <span
                             key={chip}
                             className="rounded-full border border-neutral-200 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500"
@@ -1620,8 +2572,13 @@ const PreviewCard = ({ draft, actorSrc, actorName, backgroundSrc }) => {
 
 const GeneratingPanel = ({ generating }) => {
     const ad = generating.ad;
-    const actorSrc =
-        ad.actorMode === "custom" ? ad.customActor?.src : actorById(ad.actorId).src;
+    const graphic = ad.mode === "graphic";
+    const editing = generating.kind === "edit";
+    const actorSrc = graphic
+        ? null
+        : ad.actorMode === "custom"
+            ? ad.customActor?.src
+            : actorById(ad.actorId).src;
     const backgroundSrc =
         ad.backgroundId === "custom"
             ? ad.customBackground?.src
@@ -1658,10 +2615,10 @@ const GeneratingPanel = ({ generating }) => {
 
                 <div className="min-w-0 flex-1">
                     <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
-                        <Sparkles className="h-3.5 w-3.5" /> {generating.remix ? "Remixing" : "Generating"}
+                        <Sparkles className="h-3.5 w-3.5" /> {editing ? "Applying edit" : generating.remix ? "Remixing" : "Generating"}
                     </span>
                     <h2 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-3xl">
-                        {generating.remix ? "Spinning a new cut." : "Putting your ad together."}
+                        {editing ? "Applying your edit." : generating.remix ? "Spinning a new cut." : "Putting your ad together."}
                     </h2>
                     <p className="mt-2 text-sm text-neutral-500">
                         {ad.business} · {conceptById(ad.concept).label} · {ad.duration} · {ad.ratio}
@@ -1707,8 +2664,7 @@ const GeneratingPanel = ({ generating }) => {
                     </ul>
 
                     <p className="mt-5 text-[11px] leading-relaxed text-neutral-400">
-                        Simulated preview. The footage shown is a sample stand-in, and no credits are spent or
-                        published.
+                        Simulated preview. The footage shown is a sample stand-in, and nothing is published.
                     </p>
                 </div>
             </div>
@@ -1716,33 +2672,76 @@ const GeneratingPanel = ({ generating }) => {
     );
 };
 
-const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onAgain }) => (
+const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onAgain, onExport }) => {
+    const graphic = ad.mode === "graphic";
+    const edited = ad.remixMode === "edit";
+    const changes = Array.isArray(ad.remixChanges) ? ad.remixChanges : [];
+    return (
     <div data-testid="va-success" className="mx-auto max-w-2xl py-4 text-center sm:py-8">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ink">
             <CheckCircle2 className="h-8 w-8 text-white" />
         </span>
         {ad.remixOf && (
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">
-                <Shuffle className="h-3 w-3" /> Remix {ad.remixCount || 1}
+            <span
+                data-testid="va-remix-badge"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500"
+            >
+                {edited ? <Wand2 className="h-3 w-3" /> : <Shuffle className="h-3 w-3" />}{" "}
+                {edited
+                    ? `Edited${ad.editRange ? ` · ${ad.editRange}` : ""}`
+                    : `${ad.remixMode === "selective" ? "Selective remix" : "Remix"} ${ad.remixCount || 1}`}
             </span>
         )}
         <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
             Saved to your drafts.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-500">
-            Your {ad.duration} {ad.ratio} {ad.mode === "human" ? "human-actor" : "AI-actor"} ad for {ad.business} is
-            drafted. Rendering isn’t switched on in this preview, so nothing has been charged or published.
+            Your {ad.duration} {ad.ratio} {graphic ? "graphic-led" : "actor-led"} ad for {ad.business} is drafted.
+            Rendering and publishing are not switched on in this preview yet.
         </p>
 
+        {changes.length > 0 && (
+            <div
+                data-testid="va-remix-changes"
+                className="mx-auto mt-5 max-w-xl rounded-[1.5rem] border border-neutral-200 bg-paper/60 p-4 text-left"
+            >
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                    {edited ? "Changes applied" : "What changed"}
+                </span>
+                <ul className="mt-2 space-y-1.5">
+                    {changes.map((change, changeIndex) => (
+                        <li
+                            key={`${change.label}-${changeIndex}`}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-ink"
+                        >
+                            <Check className="mt-0.5 h-3.5 w-3.5 flex-none" strokeWidth={3} />
+                            <span>
+                                <strong>{change.label}:</strong> {change.value}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+                {ad.remixRequest && (
+                    <p className="mt-2 text-[11px] italic leading-relaxed text-neutral-500">“{ad.remixRequest}”</p>
+                )}
+            </div>
+        )}
+
         <div className="mt-8 grid gap-3 rounded-[1.75rem] border border-neutral-200 p-5 text-left sm:grid-cols-2">
-            <SummaryRow label="Creation flow" value={ad.mode === "human" ? "Human creation" : "AI creation"} />
+            <SummaryRow label="Creation type" value={categoryLabel(ad.mode)} />
             <SummaryRow label="Concept" value={conceptById(ad.concept).label} />
-            <SummaryRow label="Actor" value={ad.actorName} />
+            {!graphic && <SummaryRow label="Actor" value={ad.actorName} />}
             <SummaryRow label="Background" value={ad.backgroundName} />
-            <SummaryRow label="Voice & language" value={`${voiceById(ad.voiceId).name} · ${ad.language.split(" (")[0]}`} />
+            {!graphic && (
+                <SummaryRow
+                    label="Voice & language"
+                    value={`${voiceById(ad.voiceId).name} · ${ad.language.split(" (")[0]}`}
+                />
+            )}
             <SummaryRow label="Format" value={`${ad.ratio} · ${ad.duration}`} />
-            <SummaryRow label="Product placement" value={placementById(ad.placement).label} />
-            <SummaryRow label="Estimated credits" value={`${Number(ad.credits || creditsFor(ad.duration, ad.actorMode)).toFixed(1)}`} />
+            {!graphic && <SummaryRow label="Product placement" value={placementById(ad.placement).label} />}
+            {ad.images?.length > 0 && <SummaryRow label="Images" value={`${ad.images.length} attached`} />}
+            <SummaryRow label="Credits spent" value={`${Number(ad.credits || creditsFor())}`} />
         </div>
 
         <div className="mx-auto mt-6 max-w-[240px]">
@@ -1766,7 +2765,7 @@ const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onA
                         Draft
                     </span>
                 </div>
-                {actorSrc && (
+                {!graphic && actorSrc && (
                     <div className="absolute bottom-16 left-3 h-20 w-16 overflow-hidden rounded-xl ring-2 ring-white/70">
                         <img src={actorSrc} alt={ad.actorName} className="h-full w-full object-cover" />
                     </div>
@@ -1779,13 +2778,21 @@ const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onA
 
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <button
+                data-testid="va-export-ad"
+                onClick={onExport}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-neutral-700 sm:w-auto"
+            >
+                <ArrowDown className="h-4 w-4" /> Export advertisement
+            </button>
+            <button
                 data-testid="va-remix"
                 onClick={onRemix}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-neutral-700 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-300 px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:border-ink sm:w-auto"
             >
                 <Shuffle className="h-4 w-4" /> Remix this ad
             </button>
             <button
+                data-testid="va-edit-ad"
                 onClick={onEdit}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-300 px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:border-ink sm:w-auto"
             >
@@ -1798,8 +2805,9 @@ const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onA
                 Make another video ad
             </button>
         </div>
-        <p className="mt-3 text-[11px] text-neutral-400">
-            Remix keeps your brief and spins a fresh concept, actor and voice into a new draft.
+        <p className="mt-3 text-[11px] leading-relaxed text-neutral-400">
+            Remix changes only what you ask for — leave the box empty for a fresh concept, actor and voice. Edit opens a
+            simple editor to change one part of the video, a line or an image.
         </p>
         <a
             href="#saved"
@@ -1808,7 +2816,8 @@ const SuccessPanel = ({ ad, draft, actorSrc, backgroundSrc, onEdit, onRemix, onA
             See saved drafts
         </a>
     </div>
-);
+    );
+};
 
 const SummaryRow = ({ label, value }) => (
     <div className="rounded-2xl bg-paper p-4">
@@ -1817,7 +2826,8 @@ const SummaryRow = ({ label, value }) => (
     </div>
 );
 
-const SavedCard = ({ ad, onOpen, onDelete }) => {
+const SavedCard = ({ ad, onOpen, onEdit, onDelete, onExport }) => {
+    const graphic = ad.mode === "graphic";
     const src =
         ad.backgroundId === "custom"
             ? ad.customBackground?.src
@@ -1841,8 +2851,8 @@ const SavedCard = ({ ad, onOpen, onDelete }) => {
                     <Play className="ml-0.5 h-5 w-5 fill-white text-white" />
                 </span>
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-ink">
-                    {ad.remixOf ? "Remix · " : ""}
-                    {ad.mode === "human" ? "Human" : "AI"} · {conceptById(ad.concept).label}
+                    {ad.remixOf ? (ad.remixMode === "edit" ? "Edited · " : "Remix · ") : ""}
+                    {categoryShort(ad.mode)} · {conceptById(ad.concept).label}
                 </span>
                 <span className="absolute bottom-3 right-3 rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                     {ad.ratio} · {ad.duration}
@@ -1853,15 +2863,31 @@ const SavedCard = ({ ad, onOpen, onDelete }) => {
                     {ad.scenes?.[0]?.script || "Untitled video ad"}
                 </p>
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
-                    {ad.business} · {ad.actorName} · {formatDate(ad.createdAt)}
+                    {ad.business} · {graphic ? "Graphic-led" : ad.actorName} · {formatDate(ad.createdAt)}
                 </p>
                 <div className="mt-auto flex items-center justify-between gap-2 pt-5">
-                    <button
-                        onClick={onOpen}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-ink transition-colors hover:text-neutral-500"
-                    >
-                        Open draft <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={onOpen}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-ink transition-colors hover:text-neutral-500"
+                        >
+                            Open draft <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                            onClick={onEdit}
+                            data-testid={`va-saved-edit-${ad.id}`}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-ink transition-colors hover:text-neutral-500"
+                        >
+                            <Pencil className="h-3.5 w-3.5" /> Edit
+                        </button>
+                        <button
+                            onClick={onExport}
+                            data-testid={`va-saved-export-${ad.id}`}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] transition-colors hover:text-[#4C1D95]"
+                        >
+                            <ArrowDown className="h-3.5 w-3.5" /> Export
+                        </button>
+                    </div>
                     <button
                         onClick={onDelete}
                         aria-label={`Delete ${ad.business} draft`}
