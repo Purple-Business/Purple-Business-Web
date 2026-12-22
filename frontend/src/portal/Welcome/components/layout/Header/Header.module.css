@@ -1,0 +1,208 @@
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border-card);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px 4px 24px;
+  background-color: #ffffff;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
+  color: #111827;
+}
+
+@media (min-width: 1024px) {
+  .statusBar {
+    display: none;
+  }
+}
+
+.time {
+  letter-spacing: -0.35px;
+  font-size: 14px;
+}
+
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusIcon {
+  color: #111827;
+}
+
+.brandBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 14px 16px;
+  background-color: #fdfdfd;
+}
+
+@media (min-width: 1024px) {
+  .brandBar {
+    justify-content: space-between;
+    padding: 14px 32px;
+  }
+}
+
+.brandContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.brandLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.purpleLogoBadge {
+  width: 36px;
+  height: 36px;
+  background-color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.purpleText {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-display);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 0.95;
+  color: #1a1a1a;
+  letter-spacing: -0.68px;
+}
+
+.purpleTextLine {
+  display: block;
+}
+
+.logoDivider {
+  width: 1px;
+  height: 38px;
+  background-color: #e5e7eb;
+}
+
+.merchantBrand {
+  display: flex;
+  align-items: center;
+}
+
+.kairoLogoImg {
+  height: 38px;
+  width: auto;
+  max-width: 115px;
+  object-fit: contain;
+}
+
+/* Desktop controls */
+.desktopControls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  width: 280px;
+}
+
+.searchIcon {
+  color: #94a3b8;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  font-size: var(--font-size-sm);
+  color: #1e293b;
+  outline: none;
+  width: 100%;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: #64748b;
+  background-color: #f8fafc;
+  border: 1px solid var(--color-border-subtle);
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.headerBtn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.notifDot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-live-bg);
+  color: var(--color-live-text);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border: 1px solid var(--color-live-border);
+}
+
+.livePulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-live-text);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 155, 88, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(39, 155, 88, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 155, 88, 0); }
+}

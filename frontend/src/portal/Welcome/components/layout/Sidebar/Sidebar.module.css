@@ -1,0 +1,201 @@
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--color-border-card);
+    padding: 24px 16px;
+    min-height: calc(100vh - 72px);
+    position: sticky;
+    top: 72px;
+    flex-shrink: 0;
+  }
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.8px;
+  padding: 0 12px 10px 12px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: #475569;
+  text-decoration: none;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+}
+
+.linkLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.linkIcon {
+  color: #64748b;
+  transition: color var(--transition-fast);
+}
+
+.navLink:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.navLink:hover .linkIcon {
+  color: var(--color-primary);
+}
+
+.active {
+  background-color: #f1edff;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.active .linkIcon {
+  color: var(--color-primary);
+}
+
+.badge {
+  background-color: var(--color-live-bg);
+  color: var(--color-live-text);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.merchantCard {
+  background-color: #f8fafc;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: auto;
+  margin-bottom: 16px;
+}
+
+.merchantHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.merchantAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e62b2b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.merchantInfo {
+  overflow: hidden;
+}
+
+.merchantName {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.merchantSub {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.optimizationRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.optLabel {
+  color: #64748b;
+}
+
+.optScore {
+  color: #e62b2b;
+  font-weight: 700;
+}
+
+.progressBar {
+  height: 6px;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #e62b2b;
+  border-radius: 9999px;
+}
+
+.completeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.completeBtn:hover {
+  text-decoration: underline;
+}
+
+.footerNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  padding: 0 4px;
+}
+
+.shieldIcon {
+  color: #10b981;
+  flex-shrink: 0;
+}

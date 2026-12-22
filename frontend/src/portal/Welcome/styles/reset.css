@@ -1,0 +1,59 @@
+/* Scoped reset and base styles for the Merchant Business Portal */
+.purple-business-portal,
+.purple-business-portal *,
+.purple-business-portal *::before,
+.purple-business-portal *::after {
+  box-sizing: border-box;
+}
+
+.purple-business-portal {
+  min-height: 100vh;
+  width: 100%;
+  font-family: var(--font-family-sans);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.purple-business-portal button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+}
+
+.purple-business-portal button:focus-visible,
+.purple-business-portal a:focus-visible,
+.purple-business-portal input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.purple-business-portal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.purple-business-portal ul,
+.purple-business-portal ol {
+  list-style: none;
+}
+
+.purple-business-portal img,
+.purple-business-portal svg {
+  display: block;
+  max-width: 100%;
+}
+
+.purple-business-portal input,
+.purple-business-portal select,
+.purple-business-portal textarea {
+  font-family: inherit;
+  font-size: inherit;
+}

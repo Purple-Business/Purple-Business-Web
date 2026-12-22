@@ -1,0 +1,1099 @@
+.pageRoot {
+  /* Design tokens extracted from Figma Photos frame */
+  --pho-bg-white: #ffffff;
+  --pho-bg-soft: #f7f7fc;
+  --pho-bg-upload: #f9f9fc;
+  --pho-bg-dimmed: rgba(0, 0, 0, 0.5);
+  --pho-bg-dark: #1a1a1a;
+  --pho-bg-pill: rgba(24, 30, 44, 0.74);
+  --pho-bg-placeholder: #eef0f7;
+  --pho-text-primary: #131b2e;
+  --pho-text-secondary: #5c6375;
+  --pho-text-muted: #797588;
+  --pho-text-inverse: #ffffff;
+  --pho-accent-purple: #5d38ff;
+  --pho-accent-purple-cta: #6849e3;
+  --pho-accent-purple-soft: rgba(93, 56, 255, 0.08);
+  --pho-green-verified: #279b58;
+  --pho-green-bg: #e8f8ed;
+  --pho-border-subtle: #e5e7eb;
+  --pho-border-card: #ecebf2;
+  --pho-danger: #dc2626;
+  --pho-danger-bg: #fef2f2;
+  --pho-hover-inverse: rgba(255, 255, 255, 0.14);
+  --pho-shadow-card: 0 1px 3px rgba(19, 27, 46, 0.05);
+  --pho-shadow-elevated: 0 18px 44px rgba(19, 27, 46, 0.18);
+  --pho-shadow-focus: 0 0 0 3px rgba(93, 56, 255, 0.24);
+  --pho-radius-sheet: 20px;
+  --pho-radius-upload: 14px;
+  --pho-radius-card: 12px;
+  --pho-radius-btn: 10px;
+  --pho-radius-full: 9999px;
+  --pho-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pho-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pho-transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--pho-bg-white);
+  color: var(--pho-text-primary);
+  font-family: var(--pho-font-sans);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageRoot *,
+.pageRoot *::before,
+.pageRoot *::after {
+  box-sizing: border-box;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+/* Desktop/Tablet Navigation Bar (hidden on mobile <= 767px) */
+.desktopNavbar {
+  display: none;
+}
+
+/* Mobile Backdrop Layer */
+.backdropStage {
+  position: fixed;
+  inset: 0;
+  background: var(--pho-bg-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.backdropHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 23px;
+}
+
+.brandBtn,
+.partnerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px;
+  border: none;
+  border-radius: var(--pho-radius-btn);
+  background: transparent;
+  cursor: pointer;
+  transition: opacity var(--pho-transition);
+}
+
+.brandBtn:hover,
+.partnerBtn:hover {
+  opacity: 0.8;
+}
+
+.brandBtn:focus-visible,
+.partnerBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.purpleSquare {
+  position: relative;
+  width: 33.35px;
+  height: 33.35px;
+  border-radius: 10.76px;
+  background: var(--pho-bg-dark);
+  border: 2.15px solid var(--pho-bg-dark);
+  flex-shrink: 0;
+}
+
+.purpleMarkInner {
+  position: absolute;
+  left: 5px;
+  top: 7.5px;
+  pointer-events: none;
+}
+
+.purpleMarkOuter {
+  position: absolute;
+  left: 4px;
+  top: 6.5px;
+  pointer-events: none;
+}
+
+.purpleWordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--pho-font-display);
+  font-size: 16.17px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.65px;
+  color: var(--pho-bg-dark);
+}
+
+.headerDivider {
+  display: block;
+  width: 1px;
+  height: 37px;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.headerLogoCrop {
+  position: relative;
+  display: block;
+  width: 89px;
+  height: 37px;
+  overflow: hidden;
+}
+
+.headerLogoImg {
+  position: absolute;
+  left: 0;
+  top: -71.08%;
+  width: 100%;
+  height: 240.96%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.dimOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--pho-bg-dimmed);
+  z-index: 3;
+}
+
+.reopenContainer {
+  position: relative;
+  z-index: 5;
+  margin-top: 32px;
+}
+
+.reopenBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-accent-purple);
+  color: var(--pho-text-inverse);
+  font-family: var(--pho-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--pho-shadow-elevated);
+}
+
+/* Main White Sheet Container */
+.sheetContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: 82px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.floatingCloseBtn {
+  position: absolute;
+  top: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 49px;
+  height: 49px;
+  min-width: 49px;
+  min-height: 49px;
+  padding: 0;
+  border: none;
+  border-radius: var(--pho-radius-full);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  transition: transform var(--pho-transition);
+}
+
+.floatingCloseBtn:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.floatingCloseBtn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.floatingCloseBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.closeCircleBg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.closeXText {
+  position: relative;
+  z-index: 1;
+  font-family: var(--pho-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.6px;
+  color: var(--pho-text-inverse);
+}
+
+.sheetCard {
+  width: 100%;
+  flex: 1;
+  background: var(--pho-bg-white);
+  border-radius: var(--pho-radius-sheet) var(--pho-radius-sheet) 0 0;
+  padding: 28px 20px 40px;
+}
+
+/* Upload Card (matches Figma rounded card with purple camera badge & 2 buttons) */
+.uploadCard {
+  background: var(--pho-bg-upload);
+  border: 1px solid var(--pho-border-card);
+  border-radius: var(--pho-radius-upload);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.uploadIconBadge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-accent-purple);
+  color: var(--pho-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.uploadTitle {
+  margin: 0 0 6px;
+  font-family: var(--pho-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--pho-text-primary);
+}
+
+.uploadSubtitle {
+  margin: 0 0 16px;
+  max-width: 290px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--pho-text-secondary);
+}
+
+.uploadActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.takePhotoBtn,
+.browseFilesBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--pho-radius-btn);
+  font-family: var(--pho-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--pho-transition), background-color var(--pho-transition), transform var(--pho-transition);
+}
+
+.takePhotoBtn {
+  border: none;
+  background: var(--pho-accent-purple-cta);
+  color: var(--pho-text-inverse);
+}
+
+.takePhotoBtn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.browseFilesBtn {
+  border: 1px solid var(--pho-border-subtle);
+  background: var(--pho-bg-white);
+  color: var(--pho-text-primary);
+}
+
+.browseFilesBtn:hover:not(:disabled) {
+  background: var(--pho-bg-soft);
+}
+
+.takePhotoBtn:active:not(:disabled),
+.browseFilesBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.takePhotoBtn:disabled,
+.browseFilesBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.takePhotoBtn:focus-visible,
+.browseFilesBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--pho-shadow-focus);
+}
+
+/* Desktop Toolbar (hidden on mobile <= 767px) */
+.desktopToolbar {
+  display: none;
+}
+
+.sectionHeadingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--pho-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--pho-text-primary);
+}
+
+/* 2-Column Mobile Photo Grid */
+.photosGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photoCard {
+  position: relative;
+  background: var(--pho-bg-white);
+  border: 1px solid var(--pho-border-card);
+  border-radius: var(--pho-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pho-shadow-card);
+  transition: border-color var(--pho-transition), box-shadow var(--pho-transition);
+}
+
+.photoCardSelected {
+  border-color: var(--pho-accent-purple);
+  box-shadow: 0 0 0 2px var(--pho-accent-purple-soft);
+}
+
+.photoThumbBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--pho-bg-placeholder);
+  overflow: hidden;
+}
+
+.photoThumbTrigger {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: block;
+  cursor: pointer;
+}
+
+.photoThumbTrigger:focus-visible {
+  outline: none;
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brokenPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pho-text-muted);
+  background: var(--pho-bg-placeholder);
+}
+
+.categoryPill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-bg-pill);
+  color: var(--pho-text-inverse);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  pointer-events: none;
+}
+
+.coverPill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-accent-purple);
+  color: var(--pho-text-inverse);
+  font-size: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.cardMenuBtn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.cardMenuCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-bg-pill);
+  color: var(--pho-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--pho-transition);
+}
+
+.cardMenuBtn:hover .cardMenuCircle {
+  transform: scale(1.06);
+}
+
+.cardMenuBtn:focus-visible {
+  outline: none;
+}
+
+.cardMenuBtn:focus-visible .cardMenuCircle {
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 40px;
+  right: 8px;
+  z-index: 25;
+  min-width: 164px;
+  padding: 6px;
+  background: var(--pho-bg-white);
+  border: 1px solid var(--pho-border-card);
+  border-radius: var(--pho-radius-btn);
+  box-shadow: var(--pho-shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--pho-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pho-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdownItem:hover:not(:disabled) {
+  background: var(--pho-bg-soft);
+}
+
+.dropdownItem:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dropdownDanger {
+  color: var(--pho-danger);
+}
+
+.photoMeta {
+  padding: 10px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.photoCaption {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--pho-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.photoStatsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.viewsText {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--pho-text-secondary);
+}
+
+.verifiedIcon {
+  color: var(--pho-green-verified);
+  flex-shrink: 0;
+}
+
+/* Modals & Forms */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--pho-bg-dimmed);
+}
+
+.modalDialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--pho-bg-white);
+  border-radius: var(--pho-radius-sheet) var(--pho-radius-sheet) 0 0;
+  padding: 20px 22px 26px;
+  box-shadow: var(--pho-shadow-elevated);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: var(--pho-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pho-text-primary);
+}
+
+.modalCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--pho-border-subtle);
+  border-radius: var(--pho-radius-full);
+  background: var(--pho-bg-white);
+  color: var(--pho-text-primary);
+  cursor: pointer;
+}
+
+.modalCloseBtn:hover {
+  background: var(--pho-bg-soft);
+}
+
+.modalCloseBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.previewFrame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--pho-radius-card);
+  background: var(--pho-bg-placeholder);
+  overflow: hidden;
+}
+
+.cameraStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--pho-radius-card);
+  background: var(--pho-bg-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cameraVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cameraFallback {
+  padding: 20px;
+  text-align: center;
+  color: var(--pho-text-inverse);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fieldCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pho-text-secondary);
+}
+
+.textInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--pho-border-subtle);
+  border-radius: var(--pho-radius-btn);
+  font-family: var(--pho-font-sans);
+  font-size: 13px;
+  color: var(--pho-text-primary);
+  background: var(--pho-bg-white);
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: var(--pho-accent-purple);
+  box-shadow: var(--pho-shadow-focus);
+}
+
+.textInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorMsg {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pho-danger);
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--pho-radius-btn);
+  font-family: var(--pho-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--pho-transition), background-color var(--pho-transition);
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--pho-accent-purple-cta);
+  color: var(--pho-text-inverse);
+}
+
+.secondaryBtn {
+  border: 1px solid var(--pho-border-subtle);
+  background: var(--pho-bg-white);
+  color: var(--pho-text-primary);
+}
+
+.dangerBtn {
+  border: none;
+  background: var(--pho-danger);
+  color: var(--pho-text-inverse);
+}
+
+.primaryBtn:hover:not(:disabled),
+.dangerBtn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  background: var(--pho-bg-soft);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled,
+.dangerBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lightboxMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lightboxNavRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toastWrapper {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 32px);
+  max-width: 370px;
+  pointer-events: none;
+}
+
+.toastCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--pho-radius-card);
+  background: var(--pho-bg-dark);
+  color: var(--pho-text-inverse);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--pho-shadow-elevated);
+  pointer-events: auto;
+}
+
+.toastSuccessIcon {
+  color: var(--pho-green-verified);
+  flex-shrink: 0;
+}
+
+.toastInfoIcon {
+  color: var(--pho-accent-purple-cta);
+  flex-shrink: 0;
+}
+
+.toastMsg {
+  flex: 1;
+}
+
+.toastCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pho-text-inverse);
+  cursor: pointer;
+}
+
+.toastCloseBtn:hover {
+  background: var(--pho-hover-inverse);
+}
+
+/* =====================================================================
+   Tablet (768-1023px: 3 columns) & Desktop (>= 1024px: 4 columns)
+   ===================================================================== */
+@media (min-width: 768px) {
+  .pageRoot {
+    background: var(--pho-bg-soft);
+  }
+
+  .backdropStage,
+  .floatingCloseBtn {
+    display: none;
+  }
+
+  .desktopNavbar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    background: var(--pho-bg-white);
+    border-bottom: 1px solid var(--pho-border-card);
+    box-shadow: var(--pho-shadow-card);
+  }
+
+  .desktopNavbarInner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .desktopNavLeft,
+  .desktopNavRight {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .liveStatusPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--pho-radius-full);
+    background: var(--pho-green-bg);
+    color: var(--pho-green-verified);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .liveDot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--pho-radius-full);
+    background: var(--pho-green-verified);
+  }
+
+  .desktopBackBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--pho-border-subtle);
+    border-radius: var(--pho-radius-btn);
+    background: var(--pho-bg-white);
+    color: var(--pho-text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .desktopBackBtn:hover {
+    background: var(--pho-bg-soft);
+  }
+
+  .sheetContainer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 56px;
+  }
+
+  .sheetCard {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .uploadCard {
+    background: var(--pho-bg-white);
+    padding: 28px;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .uploadLead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .uploadIconBadge {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .uploadSubtitle {
+    margin-bottom: 0;
+    max-width: 460px;
+  }
+
+  .desktopToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--pho-bg-white);
+    border: 1px solid var(--pho-border-card);
+    border-radius: var(--pho-radius-card);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--pho-shadow-card);
+  }
+
+  .filterPills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filterPill {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--pho-border-subtle);
+    border-radius: var(--pho-radius-full);
+    background: var(--pho-bg-white);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pho-text-secondary);
+    cursor: pointer;
+  }
+
+  .filterPillActive {
+    border-color: var(--pho-accent-purple);
+    background: var(--pho-accent-purple-soft);
+    color: var(--pho-accent-purple);
+  }
+
+  .toolbarRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .searchWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--pho-border-subtle);
+    border-radius: var(--pho-radius-btn);
+    background: var(--pho-bg-white);
+  }
+
+  .searchInput {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    width: 180px;
+    color: var(--pho-text-primary);
+  }
+
+  .photosGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .modalBackdrop {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modalDialog {
+    border-radius: var(--pho-radius-sheet);
+    padding: 24px 28px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sheetContainer {
+    padding: 36px 32px 64px;
+  }
+
+  .photosGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}

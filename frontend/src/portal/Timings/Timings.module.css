@@ -1,0 +1,1201 @@
+.pageRoot {
+  /* Design tokens extracted from Figma Timings frame (16:2) */
+  --tim-bg-white: #ffffff;
+  --tim-bg-soft: #f7f7fc;
+  --tim-bg-row: #f9f9f9;
+  --tim-bg-dimmed: rgba(0, 0, 0, 0.5);
+  --tim-bg-dark: #1a1a1a;
+  --tim-text-primary: #131b2e;
+  --tim-text-secondary: #484556;
+  --tim-text-muted: #797588;
+  --tim-text-inverse: #ffffff;
+  --tim-accent-purple: #5323e6;
+  --tim-accent-purple-cta: #6849e3;
+  --tim-accent-purple-soft: rgba(83, 35, 230, 0.08);
+  --tim-badge-green-bg: rgba(108, 248, 187, 0.3);
+  --tim-badge-green-text: #006c49;
+  --tim-badge-amber-bg: #ffddb8;
+  --tim-badge-amber-text: #774a00;
+  --tim-live-green-bg: #e8f8ed;
+  --tim-live-green-text: #279b58;
+  --tim-switch-off: #d1d5db;
+  --tim-border-subtle: #e5e7eb;
+  --tim-border-card: #ecebf2;
+  --tim-danger: #dc2626;
+  --tim-danger-bg: #fef2f2;
+  --tim-hover-inverse: rgba(255, 255, 255, 0.14);
+  --tim-shadow-sheet: 0 18px 44px rgba(19, 27, 46, 0.18);
+  --tim-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --tim-shadow-focus: 0 0 0 3px rgba(83, 35, 230, 0.22);
+  --tim-radius-sheet: 20px;
+  --tim-radius-card: 12px;
+  --tim-radius-row: 8px;
+  --tim-radius-slot: 6px;
+  --tim-radius-badge: 4px;
+  --tim-radius-full: 9999px;
+  --tim-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tim-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tim-transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--tim-bg-white);
+  color: var(--tim-text-primary);
+  font-family: var(--tim-font-sans);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageRoot *,
+.pageRoot *::before,
+.pageRoot *::after {
+  box-sizing: border-box;
+}
+
+/* Desktop/Tablet Navigation Bar (hidden on mobile <= 767px) */
+.desktopNavbar {
+  display: none;
+}
+
+/* Mobile Backdrop Layer (matches Figma top: 0..270px with logo + 3D booth + dim overlay) */
+.backdropStage {
+  position: fixed;
+  inset: 0;
+  background: var(--tim-bg-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.backdropHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 23px;
+}
+
+.brandBtn,
+.partnerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px;
+  border: none;
+  border-radius: var(--tim-radius-row);
+  background: transparent;
+  cursor: pointer;
+  transition: opacity var(--tim-transition);
+}
+
+.brandBtn:hover,
+.partnerBtn:hover {
+  opacity: 0.8;
+}
+
+.brandBtn:focus-visible,
+.partnerBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.purpleSquare {
+  position: relative;
+  width: 33.35px;
+  height: 33.35px;
+  border-radius: 10.76px;
+  background: var(--tim-bg-dark);
+  border: 2.15px solid var(--tim-bg-dark);
+  flex-shrink: 0;
+}
+
+.purpleMarkInner {
+  position: absolute;
+  left: 5px;
+  top: 7.5px;
+  pointer-events: none;
+}
+
+.purpleMarkOuter {
+  position: absolute;
+  left: 4px;
+  top: 6.5px;
+  pointer-events: none;
+}
+
+.purpleWordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--tim-font-display);
+  font-size: 16.17px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.65px;
+  color: var(--tim-bg-dark);
+}
+
+.headerDivider {
+  display: block;
+  width: 1px;
+  height: 37px;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.headerLogoCrop {
+  position: relative;
+  display: block;
+  width: 89px;
+  height: 37px;
+  overflow: hidden;
+}
+
+.headerLogoImg {
+  position: absolute;
+  left: 0;
+  top: -71.08%;
+  width: 100%;
+  height: 240.96%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.boothPreviewWrap {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 363px;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.boothPreviewImg {
+  width: 100%;
+  height: auto;
+  max-height: 259px;
+  object-fit: cover;
+  border-radius: var(--tim-radius-card);
+}
+
+.dimOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--tim-bg-dimmed);
+  z-index: 3;
+}
+
+.reopenContainer {
+  position: relative;
+  z-index: 5;
+  margin-top: 24px;
+}
+
+.reopenBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-accent-purple);
+  color: var(--tim-text-inverse);
+  font-family: var(--tim-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--tim-shadow-sheet);
+  transition: transform var(--tim-transition), opacity var(--tim-transition);
+}
+
+.reopenBtn:hover {
+  opacity: 0.92;
+}
+
+.reopenBtn:active {
+  transform: scale(0.97);
+}
+
+.reopenBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+/* Main White Sheet Container (matches Figma top: 270px, X at top: 200px -> -70px above sheet) */
+.sheetContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: 270px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.floatingCloseBtn {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 49px;
+  height: 49px;
+  min-width: 49px;
+  min-height: 49px;
+  padding: 0;
+  border: none;
+  border-radius: var(--tim-radius-full);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  transition: transform var(--tim-transition), opacity var(--tim-transition);
+}
+
+.floatingCloseBtn:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.floatingCloseBtn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.floatingCloseBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.closeCircleBg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.closeXText {
+  position: relative;
+  z-index: 1;
+  font-family: var(--tim-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.6px;
+  color: var(--tim-text-inverse);
+}
+
+.sheetCard {
+  width: 100%;
+  flex: 1;
+  background: var(--tim-bg-white);
+  border-radius: var(--tim-radius-sheet) var(--tim-radius-sheet) 0 0;
+  padding: 20px 16px 36px;
+}
+
+.desktopHeaderBlock,
+.desktopSidebar {
+  display: none;
+}
+
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scheduleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scheduleTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.08px;
+  color: var(--tim-text-primary);
+}
+
+.scheduleSubtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+  color: var(--tim-text-secondary);
+}
+
+.settingsCircleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -6px -6px 0;
+  border: none;
+  border-radius: var(--tim-radius-full);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.settingsCircleInner {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-bg-row);
+  color: var(--tim-accent-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--tim-transition), transform var(--tim-transition);
+}
+
+.settingsCircleBtn:hover .settingsCircleInner {
+  background: var(--tim-accent-purple-soft);
+}
+
+.settingsCircleBtn:active .settingsCircleInner {
+  transform: scale(0.94);
+}
+
+.settingsCircleBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+/* Weekly Days List */
+.daysList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dayCard {
+  background: var(--tim-bg-row);
+  border-radius: var(--tim-radius-row);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color var(--tim-transition);
+}
+
+.dayRowMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.dayRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dayLabelBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  min-height: 36px;
+  padding: 2px 4px 2px 0;
+  border: none;
+  border-radius: var(--tim-radius-slot);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity var(--tim-transition);
+}
+
+.dayLabelBtn:hover {
+  opacity: 0.8;
+}
+
+.dayLabelBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.dayShortName {
+  width: 36px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+  color: var(--tim-text-primary);
+}
+
+.dayHoursGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dayTimeText {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+  color: var(--tim-text-primary);
+}
+
+.dayClosedText {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--tim-text-muted);
+}
+
+.dayNoteText {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+  color: var(--tim-text-secondary);
+}
+
+.tagGreen {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-badge-green-bg);
+  color: var(--tim-badge-green-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+}
+
+.tagPurple {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--tim-radius-badge);
+  background: var(--tim-bg-white);
+  color: var(--tim-accent-purple);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.275px;
+}
+
+.tagAmber {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--tim-radius-badge);
+  background: var(--tim-badge-amber-bg);
+  color: var(--tim-badge-amber-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.275px;
+}
+
+/* Split shift sub-cards */
+.splitSlotsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.slotCardBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--tim-radius-slot);
+  background: var(--tim-bg-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--tim-transition), box-shadow var(--tim-transition);
+}
+
+.slotCardBtn:hover {
+  border-color: var(--tim-accent-purple);
+  box-shadow: var(--tim-shadow-card);
+}
+
+.slotCardBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.slotLabel {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.275px;
+  color: var(--tim-text-muted);
+}
+
+.slotTime {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+  color: var(--tim-text-primary);
+}
+
+/* Toggle Switch (matches Figma 36x20 inside 44px touch area) */
+.toggleBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -12px -4px -12px 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggleBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.toggleBtn:focus-visible {
+  outline: none;
+}
+
+.toggleBtn:focus-visible .toggleTrack {
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.toggleTrack {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-switch-off);
+  transition: background-color var(--tim-transition);
+}
+
+.toggleTrackOn {
+  background: var(--tim-accent-purple);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-bg-white);
+  transition: transform var(--tim-transition);
+}
+
+.toggleTrackOn .toggleThumb {
+  transform: translateX(16px);
+}
+
+/* Weekend Accordion */
+.accordionBtn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordionBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.accordionChevron {
+  color: var(--tim-text-secondary);
+  transition: transform var(--tim-transition);
+  flex-shrink: 0;
+}
+
+.accordionChevronOpen {
+  transform: rotate(90deg);
+}
+
+.weekendExpandedList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--tim-border-subtle);
+}
+
+.weekendSubRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--tim-radius-slot);
+  background: var(--tim-bg-white);
+}
+
+/* Modals & Forms */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--tim-bg-dimmed);
+}
+
+.modalDialog {
+  width: 100%;
+  max-width: 500px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--tim-bg-white);
+  border-radius: var(--tim-radius-sheet) var(--tim-radius-sheet) 0 0;
+  padding: 20px 22px 26px;
+  box-shadow: var(--tim-shadow-sheet);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: var(--tim-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tim-text-primary);
+}
+
+.modalCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--tim-border-subtle);
+  border-radius: var(--tim-radius-full);
+  background: var(--tim-bg-white);
+  color: var(--tim-text-primary);
+  cursor: pointer;
+}
+
+.modalCloseBtn:hover {
+  background: var(--tim-bg-soft);
+}
+
+.modalCloseBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--tim-radius-row);
+  background: var(--tim-bg-row);
+}
+
+.switchRowLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tim-text-primary);
+}
+
+.slotsEditorList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slotEditorBox {
+  padding: 12px;
+  border: 1px solid var(--tim-border-subtle);
+  border-radius: var(--tim-radius-row);
+  background: var(--tim-bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slotEditorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timeInputsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fieldCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tim-text-secondary);
+}
+
+.textInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--tim-border-subtle);
+  border-radius: var(--tim-radius-row);
+  font-family: var(--tim-font-sans);
+  font-size: 13px;
+  color: var(--tim-text-primary);
+  background: var(--tim-bg-white);
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: var(--tim-accent-purple);
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.textInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.removeSlotBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--tim-radius-slot);
+  background: var(--tim-danger-bg);
+  color: var(--tim-danger);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.removeSlotBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.addSlotBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px dashed var(--tim-accent-purple);
+  border-radius: var(--tim-radius-row);
+  background: var(--tim-accent-purple-soft);
+  color: var(--tim-accent-purple);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addSlotBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.errorMsg {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tim-danger);
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--tim-radius-row);
+  font-family: var(--tim-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--tim-transition), background-color var(--tim-transition);
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--tim-accent-purple-cta);
+  color: var(--tim-text-inverse);
+}
+
+.primaryBtn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.secondaryBtn {
+  border: 1px solid var(--tim-border-subtle);
+  background: var(--tim-bg-white);
+  color: var(--tim-text-primary);
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  background: var(--tim-bg-soft);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--tim-shadow-focus);
+}
+
+.holidaysModalList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.holidayItemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--tim-border-card);
+  border-radius: var(--tim-radius-row);
+  background: var(--tim-bg-row);
+}
+
+.holidayMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.holidayTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tim-text-primary);
+}
+
+.holidaySub {
+  font-size: 12px;
+  color: var(--tim-text-secondary);
+}
+
+.toastWrapper {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 32px);
+  max-width: 370px;
+  pointer-events: none;
+}
+
+.toastCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--tim-radius-card);
+  background: var(--tim-bg-dark);
+  color: var(--tim-text-inverse);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--tim-shadow-sheet);
+  pointer-events: auto;
+}
+
+.toastSuccessIcon {
+  color: var(--tim-live-green-text);
+  flex-shrink: 0;
+}
+
+.toastInfoIcon {
+  color: var(--tim-accent-purple-cta);
+  flex-shrink: 0;
+}
+
+.toastMsg {
+  flex: 1;
+}
+
+.toastCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tim-text-inverse);
+  cursor: pointer;
+}
+
+.toastCloseBtn:hover {
+  background: var(--tim-hover-inverse);
+}
+
+/* =====================================================================
+   Tablet & Desktop Website Adaptation (>= 768px & >= 1024px)
+   Mobile <= 767px remains exact to Figma frame 16:2.
+   ===================================================================== */
+@media (min-width: 768px) {
+  .pageRoot {
+    background: var(--tim-bg-soft);
+  }
+
+  .backdropStage,
+  .floatingCloseBtn {
+    display: none;
+  }
+
+  .desktopNavbar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    background: var(--tim-bg-white);
+    border-bottom: 1px solid var(--tim-border-card);
+    box-shadow: var(--tim-shadow-card);
+  }
+
+  .desktopNavbarInner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .desktopNavLeft,
+  .desktopNavRight {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .liveStatusPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--tim-radius-full);
+    background: var(--tim-live-green-bg);
+    color: var(--tim-live-green-text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .liveDot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--tim-radius-full);
+    background: var(--tim-live-green-text);
+  }
+
+  .desktopBackBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--tim-border-subtle);
+    border-radius: var(--tim-radius-row);
+    background: var(--tim-bg-white);
+    color: var(--tim-text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--tim-transition);
+  }
+
+  .desktopBackBtn:hover {
+    background: var(--tim-bg-soft);
+  }
+
+  .sheetContainer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 56px;
+  }
+
+  .sheetCard {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .desktopHeaderBlock {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .desktopPageTitle {
+    margin: 0;
+    font-family: var(--tim-font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--tim-text-primary);
+  }
+
+  .desktopPageSubtitle {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--tim-text-secondary);
+  }
+
+  .desktopHeaderActions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .layoutGrid {
+    gap: 20px;
+  }
+
+  .desktopSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sideCard {
+    background: var(--tim-bg-white);
+    border: 1px solid var(--tim-border-card);
+    border-radius: var(--tim-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--tim-shadow-card);
+  }
+
+  .sideCardTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tim-text-primary);
+  }
+
+  .sideStatVal {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--tim-text-primary);
+  }
+
+  .scheduleSection {
+    background: var(--tim-bg-white);
+    border: 1px solid var(--tim-border-card);
+    border-radius: var(--tim-radius-card);
+    padding: 24px;
+    box-shadow: var(--tim-shadow-card);
+  }
+
+  .modalBackdrop {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modalDialog {
+    border-radius: var(--tim-radius-sheet);
+    padding: 24px 28px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sheetContainer {
+    padding: 36px 32px 64px;
+  }
+
+  .layoutGrid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .desktopSidebar {
+    position: sticky;
+    top: 92px;
+  }
+}
