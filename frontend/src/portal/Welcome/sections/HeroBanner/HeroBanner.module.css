@@ -1,0 +1,39 @@
+.heroSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0 8px 0;
+}
+
+.heroImageWrapper {
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-normal);
+}
+
+@media (min-width: 1024px) {
+  .heroImageWrapper {
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--color-border-card);
+    padding: 16px;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.heroImage {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  transition: transform var(--transition-normal);
+}
+
+.heroImageWrapper:hover .heroImage {
+  transform: scale(1.02);
+}

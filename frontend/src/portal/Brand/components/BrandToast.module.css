@@ -1,0 +1,82 @@
+.toastWrapper {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 32px);
+  max-width: 370px;
+  pointer-events: none;
+  animation: toastSlideUp var(--brand-transition) forwards;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--brand-radius-card);
+  background: var(--brand-bg-dark);
+  color: var(--brand-text-inverse);
+  font-family: var(--brand-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--brand-shadow-sheet);
+  pointer-events: auto;
+}
+
+.toastSuccess .iconSlot {
+  color: var(--brand-status-green);
+}
+
+.toastInfo .iconSlot {
+  color: var(--brand-accent-purple);
+}
+
+.iconSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.message {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.dismissBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--brand-text-inverse);
+  opacity: 0.72;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: opacity var(--brand-transition), background-color var(--brand-transition);
+}
+
+.dismissBtn:hover {
+  opacity: 1;
+  background: var(--brand-hover-inverse);
+}
+
+.dismissBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--brand-shadow-focus);
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

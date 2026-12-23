@@ -10,10 +10,12 @@ import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
 import AdsSection from "@/pages/AdsSection";
 import { CampaignPlanner } from "@/components/site/CampaignPlanner";
 
-const BooksPage = lazy(() => import("@/pages/BooksPage"));
-const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
+// Check with your team whether main's components (BooksIndex, BookReader) replace these:
+const BooksIndex = lazy(() => import("@/components/books/BooksIndex"));
+const BookReader = lazy(() => import("@/components/books/BookReader"));
+const PortalApp = lazy(() => import("@/portal/PortalApp"));
+
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));
-const BusinessPage = lazy(() => import("@/pages/BusinessPage"));
 const CustomerAiPage = lazy(() => import("@/pages/CustomerAiPage"));
 const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
 const CampaignPartsScreen = lazy(() => import("@/components/onboarding/CampaignPartsScreen"));
@@ -30,19 +32,14 @@ const ScrollManager = () => {
   return null;
 };
 
-/**
- * Connects a standalone onboarding screen callback to the next client-side route without duplicate pushes.
- */
 function OnboardingStepRoute({ Component, callbackProp, nextPath }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-
   const handleAdvance = () => {
     if (pathname !== nextPath) {
       navigate(nextPath);
     }
   };
-
   return <Component {...{ [callbackProp]: handleAdvance }} />;
 }
 
@@ -52,11 +49,13 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
+        
+        {/* Updated from main */}
         <Route
           path="/books"
           element={
             <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-              <BooksPage />
+              <BooksIndex />
             </Suspense>
           }
         />
@@ -64,10 +63,20 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/books/:slug"
           element={
             <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-              <BookReaderPage />
+              <BookReader />
             </Suspense>
           }
         />
+        <Route
+          path="/business/*"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#f9f9fb]" />}>
+              <PortalApp />
+            </Suspense>
+          }
+        />
+
+        {/* Kept from customer-ai-build */}
         <Route
           path="/questionnaire"
           element={
@@ -88,11 +97,7 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/onboarding/campaign-parts"
           element={
             <Suspense fallback={<div className="min-h-screen bg-[#F8F9FB]" />}>
-              <OnboardingStepRoute
-                Component={CampaignPartsScreen}
-                callbackProp="onContinue"
-                nextPath="/onboarding/how-ads-reach-people"
-              />
+              <OnboardingStepRoute Component={CampaignPartsScreen} callbackProp="onContinue" nextPath="/onboarding/how-ads-reach-people" />
             </Suspense>
           }
         />
@@ -100,11 +105,7 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/onboarding/how-ads-reach-people"
           element={
             <Suspense fallback={<div className="min-h-screen bg-white" />}>
-              <OnboardingStepRoute
-                Component={HowAdsReachPeopleScreen}
-                callbackProp="onGetStarted"
-                nextPath="/onboarding/campaign-party"
-              />
+              <OnboardingStepRoute Component={HowAdsReachPeopleScreen} callbackProp="onGetStarted" nextPath="/onboarding/campaign-party" />
             </Suspense>
           }
         />
@@ -112,11 +113,7 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/onboarding/campaign-party"
           element={
             <Suspense fallback={<div className="min-h-screen bg-white" />}>
-              <OnboardingStepRoute
-                Component={CampaignPartyScreen}
-                callbackProp="onGetStarted"
-                nextPath="/onboarding/competitor-ad-search"
-              />
+              <OnboardingStepRoute Component={CampaignPartyScreen} callbackProp="onGetStarted" nextPath="/onboarding/competitor-ad-search" />
             </Suspense>
           }
         />
@@ -130,8 +127,8 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
         />
         <Route path="/video-ads" element={<><Nav /><VideoAdsFlow /></>} />
         <Route path="/customer-ai" element={<Navigate to="/customer" replace />} />
+
         <Route element={<DashboardLayout />}>
-          <Route path="/business" element={<BusinessPage />} />
           <Route path="/customer" element={<CustomerAiPage />} />
           <Route path="/plan" element={<div className="dashboard-page dashboard-page-planner"><CampaignPlanner /></div>} />
           <Route path="/ads" element={<div className="dashboard-page dashboard-page-ads"><AdsSection /></div>} />
@@ -144,7 +141,6 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
 
 function App() {
   const [businessName, setBusinessName] = useState("");
-
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.13, smoothWheel: true });
     window.__lenis = lenis;

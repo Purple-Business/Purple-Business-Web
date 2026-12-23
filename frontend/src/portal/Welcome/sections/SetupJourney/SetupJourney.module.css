@@ -1,0 +1,182 @@
+.journeySection {
+  width: 100%;
+}
+
+.journeyCard {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-journey);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  min-height: 124px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.journeyTrackImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.stepperContainer {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  pointer-events: none;
+}
+
+.stepNode {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step1 {
+  left: 36px;
+  bottom: 12px;
+}
+
+.step2 {
+  left: 104px;
+  bottom: 26px;
+}
+
+.step3 {
+  left: 168px;
+  bottom: 38px;
+}
+
+.step4 {
+  left: 236px;
+  bottom: 48px;
+}
+
+.step5 {
+  left: 290px;
+  bottom: 58px;
+}
+
+@media (min-width: 1024px) {
+  .step4 {
+    left: 280px;
+  }
+  .step5 {
+    left: 360px;
+  }
+}
+
+.stepNumCompleted,
+.stepNumCurrent {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.stepNumLocked {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.completedMarker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.currentMarkerHalo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: rgba(93, 56, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.currentMarkerRing {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.currentMarkerCheck {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lockedMarker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lockIcon {
+  font-size: 9px;
+}
+
+.journeyContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 92px;
+}
+
+.journeyTitleWrapper {
+  max-width: 240px;
+}
+
+.journeyTitle {
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: #161616;
+  line-height: 1.25;
+  letter-spacing: -0.32px;
+  margin: 0;
+}
+
+.journeyContinueBtn {
+  background-color: var(--color-purple-cta);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  height: 36px;
+  box-shadow: 0 2px 4px rgba(104, 73, 227, 0.25);
+  flex-shrink: 0;
+}

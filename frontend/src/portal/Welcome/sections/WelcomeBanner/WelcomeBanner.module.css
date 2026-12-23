@@ -1,0 +1,183 @@
+.welcomeContainer {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .welcomeContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.welcomeTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcomeHeading {
+  font-family: var(--font-family-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.welcomeSub {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.welcomeSub strong {
+  color: #334155;
+}
+
+.quickActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* KPI Grid */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.kpiCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.kpiCard:hover {
+  background: #ffffff;
+  border-color: #c7d2fe;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(93, 56, 255, 0.08);
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpiLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.kpiBadgeAlert {
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.kpiBadgeGreen {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.kpiBadgePurple {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.kpiValueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpiBigNumber {
+  font-family: var(--font-family-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.kpiIconAlert {
+  color: #e62b2b;
+}
+
+.kpiIconGreen {
+  color: #10b981;
+}
+
+.kpiIconPurple {
+  color: var(--color-primary);
+}
+
+.starsCluster {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.kpiProgressBar {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.kpiProgressFill {
+  height: 100%;
+  background: #e62b2b;
+  border-radius: 9999px;
+}
+
+.kpiHint {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
