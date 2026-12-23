@@ -265,6 +265,8 @@ export default function OnboardingPage() {
 
   const restart = () => {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem("purple_business_city_claim");
+    window.localStorage.removeItem("purple_business_city_building");
     setMobile("");
     setOtp("");
     setBusinessName("");

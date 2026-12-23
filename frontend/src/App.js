@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
+import CityPage from "@/pages/CityPage";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import DashboardSectionPlaceholder from "@/components/navigation/DashboardSectionPlaceholder";
 import { Nav } from "@/components/site/Nav";
@@ -72,6 +73,8 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
+        <Route path="/explore" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
+        <Route path="/city" element={<CityPage />} />
         
         {/* Updated from main */}
         <Route

@@ -197,6 +197,22 @@ body {
     animation: stickman-swing-b 0.55s ease-in-out infinite;
 }
 
+@keyframes city-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.35); }
+}
+.city-pulse {
+    animation: city-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes city-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.city-rise {
+    animation: city-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Pages rendered inside the dashboard shell: the shell supplies its own nav,
    so drop the standalone top/bottom spacing and the duplicated page frame. */
 .dashboard-page-planner .campaign-app {
