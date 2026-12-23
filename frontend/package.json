@@ -64,7 +64,8 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "test": "craco test"
+    "test": "craco test",
+    "postinstall": "node -e \"const fs=require('fs'); if(fs.existsSync('node_modules/schema-utils/node_modules/ajv') && !fs.existsSync('node_modules/ajv-keywords/node_modules/ajv')){fs.cpSync('node_modules/schema-utils/node_modules/ajv','node_modules/ajv-keywords/node_modules/ajv',{recursive:true})}\""
   },
   "browserslist": {
     "production": [

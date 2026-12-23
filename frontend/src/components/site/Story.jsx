@@ -353,7 +353,7 @@ export const Compare = () => (
                 <div data-testid="bento-app-video" className="group flex h-full flex-col rounded-[2rem] bg-white p-6 transition-transform duration-300 hover:-translate-y-1">
                     <p className="font-display text-base font-bold tracking-[-0.02em] text-ink">One app for all of it.</p>
                     <div className="mt-5 flex-1 overflow-hidden rounded-2xl bg-white">
-                        <LazyVideo src="/assets/video-app.mp4" className="h-full min-h-[200px] w-full object-cover [filter:brightness(1.25)]" />
+                        <LazyVideo src="/assets/site/videos/video-app.mp4" className="h-full min-h-[200px] w-full object-cover [filter:brightness(1.25)]" />
                     </div>
                 </div>
             </Reveal>

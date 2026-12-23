@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="bgAarav" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#E6E0FA"/>
+    </radialGradient>
+    <linearGradient id="teeAarav" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7B52D8"/>
+      <stop offset="100%" stop-color="#5834B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="180" fill="url(#bgAarav)"/>
+  <!-- T-shirt -->
+  <path d="M78 360C82 290 120 250 180 250C240 250 278 290 282 360H78Z" fill="url(#teeAarav)"/>
+  <path d="M142 254C154 276 206 276 218 254" fill="#D59E7C"/>
+  <!-- Neck -->
+  <rect x="158" y="212" width="44" height="52" rx="18" fill="#D59E7C"/>
+  <!-- Ears -->
+  <circle cx="114" cy="176" r="14" fill="#D59E7C"/>
+  <circle cx="246" cy="176" r="14" fill="#D59E7C"/>
+  <!-- Face -->
+  <path d="M118 152C118 110 146 88 180 88C214 88 242 110 242 152C242 198 214 234 180 234C146 234 118 198 118 152Z" fill="#DFAA88"/>
+  <!-- Hair -->
+  <path d="M108 158C104 108 134 74 180 72C226 70 256 104 252 158C244 128 222 108 182 110C148 112 122 128 108 158Z" fill="#231E29"/>
+  <path d="M132 84C150 62 196 58 224 84" stroke="#2D2736" stroke-width="24" stroke-linecap="round"/>
+  <!-- Brows -->
+  <path d="M138 148C146 142 160 142 168 148" stroke="#231E29" stroke-width="5" stroke-linecap="round"/>
+  <path d="M192 148C200 142 214 142 222 148" stroke="#231E29" stroke-width="5" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <ellipse cx="154" cy="166" rx="7" ry="8" fill="#1F1924"/>
+  <circle cx="156.5" cy="163" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="206" cy="166" rx="7" ry="8" fill="#1F1924"/>
+  <circle cx="208.5" cy="163" r="2.2" fill="#FFFFFF"/>
+  <!-- Nose & Smile -->
+  <path d="M180 170C178 180 178 186 184 188" stroke="#B67C5C" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M158 200C170 214 190 214 202 200" stroke="#7A3A32" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M161 201C171 210 189 210 199 201" fill="#FFFFFF"/>
+</svg>

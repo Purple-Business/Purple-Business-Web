@@ -86,15 +86,6 @@ body {
     animation: marquee-x 48s linear infinite;
 }
 
-@keyframes float-soft {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-.animate-float-soft {
-    animation: float-soft 5s ease-in-out infinite;
-}
-
-/* ---- 3D book mockup ---- */
 .book-scene {
     perspective: 1400px;
 }
@@ -162,7 +153,6 @@ body {
     border-radius: 0 2px 2px 0;
 }
 
-/* ---- book reader typography ---- */
 .reader-p {
     font-family: "Lora", Georgia, serif;
     font-weight: 400;
@@ -188,7 +178,6 @@ body {
     color: #0b0812;
 }
 
-/* ---- stickman walking limbs ---- */
 .stickman-limb {
     transform-box: fill-box;
     transform-origin: 50% 0;
@@ -206,6 +195,31 @@ body {
 }
 .stickman-swing-b {
     animation: stickman-swing-b 0.55s ease-in-out infinite;
+}
+
+/* Pages rendered inside the dashboard shell: the shell supplies its own nav,
+   so drop the standalone top/bottom spacing and the duplicated page frame. */
+.dashboard-page-planner .campaign-app {
+    min-height: 0;
+    padding: 28px 16px 0;
+    background: transparent;
+}
+
+.dashboard-page-ads [data-testid="video-ads-flow"] {
+    min-height: 0;
+    padding-top: 64px;
+}
+
+@media (min-width: 768px) {
+    .dashboard-page-ads [data-testid="video-ads-flow"] {
+        padding-top: 28px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .dashboard-page-ads [data-testid="video-ads-flow"] aside {
+        top: 6rem;
+    }
 }
 
 @layer base {

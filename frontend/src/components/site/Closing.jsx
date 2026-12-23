@@ -105,7 +105,7 @@ export const Footer = () => {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
             <div className="grid gap-12 md:grid-cols-5">
                 <div className="md:col-span-2">
-                    <img src="/assets/logo-dark.png" alt="Purple Business" className="h-10 w-auto rounded-[10px]" />
+                    <img src="/assets/brand/logo-dark.png" alt="Purple Business" className="h-10 w-auto rounded-[10px]" />
                     <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-500">
                         AI for small business growth. Reach new customers, make the everyday work easier, and keep
                         improving the business you’ve built.

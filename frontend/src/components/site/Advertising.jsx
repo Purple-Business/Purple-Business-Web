@@ -1,15 +1,14 @@
-import { motion } from "framer-motion";
 import {
-    ArrowRight, Bell, CheckCircle2, Heart, Image as ImageIcon, MessageCircle, Play, Search, Send, Star,
+    ArrowRight, Bell, Heart, Image as ImageIcon, MessageCircle, Play, Search, Send,
 } from "lucide-react";
-import { BlackCTA, EASE, LazyVideo, Reveal, Section } from "./shared";
+import { BlackCTA, LazyVideo, Reveal, Section } from "./shared";
 
 const ADS = [
-    { src: "/assets/ad-1.mp4", label: "Festive offer · Jewellery", aspect: "aspect-[9/16]" },
-    { src: "/assets/ad-2.mp4", label: "Founder story · Services", aspect: "aspect-[3/4]" },
-    { src: "/assets/ad-3.mp4", label: "Product film · Construction", aspect: "aspect-[4/5]" },
-    { src: "/assets/ad-4.mp4", label: "App promo · UGC-style", aspect: "aspect-[9/16]" },
-    { src: "/assets/ad-5.mp4", label: "Talking head · Services", aspect: "aspect-[3/4]" },
+    { src: "/assets/site/videos/ad-1.mp4", label: "Festive offer · Jewellery", aspect: "aspect-[9/16]" },
+    { src: "/assets/site/videos/ad-2.mp4", label: "Founder story · Services", aspect: "aspect-[3/4]" },
+    { src: "/assets/site/videos/ad-3.mp4", label: "Product film · Construction", aspect: "aspect-[4/5]" },
+    { src: "/assets/site/videos/ad-4.mp4", label: "App promo · UGC-style", aspect: "aspect-[9/16]" },
+    { src: "/assets/site/videos/ad-5.mp4", label: "Talking head · Services", aspect: "aspect-[3/4]" },
 ];
 
 export const VideoAds = () => (
@@ -40,7 +39,7 @@ export const VideoAds = () => (
         </div>
 
         <div className="mt-10 text-center">
-            <BlackCTA testId="video-ads-cta">Make my first video ad</BlackCTA>
+            <BlackCTA testId="video-ads-cta" to="/video-ads">Make my first video ad</BlackCTA>
         </div>
     </Section>
 );

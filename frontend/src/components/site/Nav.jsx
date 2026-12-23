@@ -51,7 +51,7 @@ export const Nav = () => {
                         onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))}
                         aria-label="Purple Business — back to top"
                     >
-                        <img src="/assets/logo-dark.png" alt="Purple Business" className="h-8 w-auto rounded-lg" />
+                        <img src="/assets/brand/logo-dark.png" alt="Purple Business" className="h-8 w-auto rounded-lg" />
                     </button>
                     <div className="ml-3 hidden items-center gap-0.5 lg:flex">
                         {LINKS.map(([label, href, id]) => (
@@ -71,13 +71,20 @@ export const Nav = () => {
                         >
                             Books
                         </button>
+                        <button
+                            data-testid="nav-link-business"
+                            onClick={() => { setOpen(false); navigate("/business"); }}
+                            className="rounded-full px-4 py-2 text-sm font-bold text-purple-700 bg-purple-50 transition-colors hover:bg-purple-100"
+                        >
+                            Business
+                        </button>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                     <button
                         data-testid="nav-cta-become"
-                        onClick={() => go("#become")}
+                        onClick={() => { setOpen(false); navigate("/onboarding"); }}
                         className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors duration-300 hover:bg-neutral-700 sm:inline-flex"
                     >
                         Become a Purple Business
@@ -113,8 +120,15 @@ export const Nav = () => {
                         Books
                     </button>
                     <button
+                        data-testid="nav-link-business-mobile"
+                        onClick={() => { setOpen(false); navigate("/business"); }}
+                        className="block w-full py-3 text-left font-display text-xl font-bold text-purple-700"
+                    >
+                        Business
+                    </button>
+                    <button
                         data-testid="nav-cta-become-mobile"
-                        onClick={() => go("#become")}
+                        onClick={() => { setOpen(false); navigate("/onboarding"); }}
                         className="mt-3 w-full rounded-full bg-ink py-3.5 text-base font-bold text-white"
                     >
                         Become a Purple Business
