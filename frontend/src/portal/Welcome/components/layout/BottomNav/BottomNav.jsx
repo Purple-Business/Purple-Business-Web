@@ -5,10 +5,10 @@ import styles from './BottomNav.module.css';
 
 const NAV_ITEMS = [
   { path: '/business', label: 'Business', icon: Home },
-  { path: '/business/customer', label: 'Customer', icon: Users },
-  { path: '/business/plan', label: 'Plan', icon: TrendingUp },
-  { path: '/business/ads', label: 'Ads', icon: Megaphone },
-  { path: '/business/tools', label: 'Tools', icon: LayoutGrid },
+  { path: '/customer', label: 'Customer', icon: Users },
+  { path: '/plan', label: 'Plan', icon: TrendingUp },
+  { path: '/ads', label: 'Ads', icon: Megaphone },
+  { path: '/tools', label: 'Tools', icon: LayoutGrid },
 ];
 
 export default function BottomNav() {
@@ -16,12 +16,9 @@ export default function BottomNav() {
     <nav className={styles.bottomNav} aria-label="Mobile Navigation">
       <div className={styles.navContainer}>
         {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
-          <NavLink
+                      <NavLink
             key={path}
             to={path}
-            onClick={(e) => {
-              if (path !== '/business') e.preventDefault();
-            }}
             className={({ isActive }) =>
               `${styles.navItem} ${isActive ? styles.active : ''}`
             }
