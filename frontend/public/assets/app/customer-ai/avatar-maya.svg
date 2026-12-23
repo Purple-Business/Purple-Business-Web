@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="bgMaya" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#F6F3FF"/>
+      <stop offset="100%" stop-color="#E9E4FA"/>
+    </radialGradient>
+    <linearGradient id="blazerMaya" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E7A84"/>
+      <stop offset="100%" stop-color="#28525A"/>
+    </linearGradient>
+    <linearGradient id="hairMaya" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3C374F"/>
+      <stop offset="100%" stop-color="#211D2D"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="180" fill="url(#bgMaya)"/>
+  <!-- Back hair -->
+  <ellipse cx="180" cy="176" rx="88" ry="86" fill="url(#hairMaya)"/>
+  <!-- Shoulders / Blazer -->
+  <path d="M84 360C88 292 126 254 180 254C234 254 272 292 276 360H84Z" fill="url(#blazerMaya)"/>
+  <path d="M148 258L180 340L212 258C202 254 191 253 180 253C169 253 158 254 148 258Z" fill="#FFFFFF"/>
+  <!-- Neck -->
+  <rect x="160" y="216" width="40" height="50" rx="18" fill="#E9B496"/>
+  <!-- Headphones around neck -->
+  <path d="M126 256C126 286 234 286 234 256" stroke="#CFC9BE" stroke-width="14" stroke-linecap="round"/>
+  <rect x="114" y="246" width="32" height="44" rx="14" transform="rotate(-14 130 268)" fill="#E6E1D6" stroke="#BEB7AB" stroke-width="3"/>
+  <rect x="214" y="246" width="32" height="44" rx="14" transform="rotate(14 230 268)" fill="#E6E1D6" stroke="#BEB7AB" stroke-width="3"/>
+  <!-- Ears -->
+  <circle cx="116" cy="174" r="14" fill="#E9B496"/>
+  <circle cx="244" cy="174" r="14" fill="#E9B496"/>
+  <!-- Face -->
+  <path d="M118 156C118 112 146 88 180 88C214 88 242 112 242 156C242 198 214 232 180 232C146 232 118 198 118 156Z" fill="#F2C2A5"/>
+  <!-- Hair bangs -->
+  <path d="M108 162C108 108 140 76 180 76C220 76 252 108 252 162C242 132 216 118 182 122C154 125 128 136 108 162Z" fill="url(#hairMaya)"/>
+  <path d="M100 184C98 144 114 116 130 110C122 146 122 180 128 214C112 210 102 200 100 184Z" fill="#2B2638"/>
+  <path d="M260 184C262 144 246 116 230 110C238 146 238 180 232 214C248 210 258 200 260 184Z" fill="#2B2638"/>
+  <!-- Eyebrows -->
+  <path d="M140 148C148 143 160 143 167 148" stroke="#2D2638" stroke-width="4" stroke-linecap="round"/>
+  <path d="M193 148C200 143 212 143 220 148" stroke="#2D2638" stroke-width="4" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <ellipse cx="154" cy="164" rx="7" ry="8" fill="#251F2E"/>
+  <circle cx="156.5" cy="161" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="206" cy="164" rx="7" ry="8" fill="#251F2E"/>
+  <circle cx="208.5" cy="161" r="2.2" fill="#FFFFFF"/>
+  <!-- Glasses -->
+  <circle cx="154" cy="165" r="21" stroke="#6E5A4F" stroke-width="3.2" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="206" cy="165" r="21" stroke="#6E5A4F" stroke-width="3.2" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M175 164C178 160 182 160 185 164" stroke="#6E5A4F" stroke-width="3"/>
+  <!-- Blush -->
+  <ellipse cx="137" cy="186" rx="10" ry="6" fill="#E99187" fill-opacity="0.4"/>
+  <ellipse cx="223" cy="186" rx="10" ry="6" fill="#E99187" fill-opacity="0.4"/>
+  <!-- Nose & Smile -->
+  <path d="M180 170C178 178 178 184 183 185" stroke="#C98D72" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M161 198C171 210 189 210 199 198" stroke="#A64B4A" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M164 199C173 206 187 206 196 199" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>

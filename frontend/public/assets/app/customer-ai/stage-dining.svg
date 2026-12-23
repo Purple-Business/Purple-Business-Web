@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7FBEF"/>
+      <stop offset="55%" stop-color="#F6FFF8"/>
+      <stop offset="100%" stop-color="#FFF5E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="340" rx="24" fill="url(#bg4)"/>
+  <circle cx="606" cy="94" r="90" fill="#CCF5DC" fill-opacity="0.6"/>
+  <!-- Table -->
+  <ellipse cx="430" cy="204" rx="168" ry="62" fill="#FFFFFF" stroke="#D1EADF" stroke-width="4"/>
+  <!-- Plates -->
+  <circle cx="352" cy="192" r="30" fill="#FFE6D5" stroke="#F4A261" stroke-width="4"/>
+  <circle cx="430" cy="184" r="36" fill="#FFF0F0" stroke="#EF4444" stroke-width="4"/>
+  <circle cx="508" cy="196" r="28" fill="#E8F5E9" stroke="#22C55E" stroke-width="4"/>
+  <!-- Sparkles -->
+  <path d="M168 112L174 130L192 136L174 142L168 160L162 142L144 136L162 130L168 112Z" fill="#10B981"/>
+  <path d="M214 90L217 100L227 103L217 106L214 116L211 106L201 103L211 100L214 90Z" fill="#F59E0B"/>
+  <text x="64" y="274" font-family="sans-serif" font-size="18" font-weight="700" fill="#047857">Stage 4 · Dining</text>
+  <text x="64" y="298" font-family="sans-serif" font-size="13" fill="#4E7363">Atmosphere, food delight &amp; group fun</text>
+</svg>
