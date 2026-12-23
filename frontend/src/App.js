@@ -74,8 +74,9 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
     <>
       <ScrollManager />
       <Routes>
-        <Route path="/" element={<CityPage />} />
+        <Route path="/" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
         <Route path="/explore" element={<LandingPage businessName={businessName} onBusinessName={onBusinessName} />} />
+        <Route path="/city" element={<CityPage />} />
         <Route
           path="/books"
           element={

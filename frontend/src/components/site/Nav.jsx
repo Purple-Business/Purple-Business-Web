@@ -72,6 +72,13 @@ export const Nav = () => {
                             Books
                         </button>
                         <button
+                            data-testid="nav-link-city"
+                            onClick={() => { setOpen(false); navigate("/city"); }}
+                            className="rounded-full bg-purple-50 px-4 py-2 text-sm font-bold text-purple-700 transition-colors hover:bg-purple-100"
+                        >
+                            3D City
+                        </button>
+                        <button
                             data-testid="nav-link-business"
                             onClick={() => { setOpen(false); navigate("/business"); }}
                             className="rounded-full px-4 py-2 text-sm font-bold text-purple-700 bg-purple-50 transition-colors hover:bg-purple-100"
@@ -118,6 +125,13 @@ export const Nav = () => {
                         className="block w-full py-3 text-left font-display text-xl font-bold text-ink"
                     >
                         Books
+                    </button>
+                    <button
+                        data-testid="nav-link-city-mobile"
+                        onClick={() => { setOpen(false); navigate("/city"); }}
+                        className="block w-full py-3 text-left font-display text-xl font-bold text-purple-700"
+                    >
+                        3D City
                     </button>
                     <button
                         data-testid="nav-link-business-mobile"
