@@ -330,10 +330,13 @@ export default function OnboardingPage() {
             We saved the setup for <span className="font-bold text-neutral-800">{businessName}</span>. Your onboarding details are ready in this browser.
           </p>
           <div className="mt-8 w-full space-y-3">
-            <PrimaryButton data-testid="onboarding-open-dashboard" onClick={() => navigate("/business")}>
-              Open your dashboard <ArrowRight className="h-4 w-4" />
+            <PrimaryButton data-testid="onboarding-continue" onClick={() => navigate("/onboarding/pricing")}>
+              Continue <ArrowRight className="h-4 w-4" />
             </PrimaryButton>
-            <button type="button" onClick={() => navigate("/")} className="w-full py-3 text-sm font-semibold text-neutral-500 hover:text-neutral-900">
+            <button type="button" onClick={() => navigate("/business")} className="w-full py-3 text-sm font-semibold text-neutral-600 hover:text-neutral-900">
+              Open your dashboard
+            </button>
+            <button type="button" onClick={() => navigate("/")} className="w-full py-1 text-sm font-semibold text-neutral-500 hover:text-neutral-900">
               Back to Purple Business
             </button>
             <button
