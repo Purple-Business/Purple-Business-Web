@@ -11,9 +11,8 @@ import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
 import AdsSection from "@/pages/AdsSection";
 import { CampaignPlanner } from "@/components/site/CampaignPlanner";
 
-// Check with your team whether main's components (BooksIndex, BookReader) replace these:
-const BooksIndex = lazy(() => import("@/components/books/BooksIndex"));
-const BookReader = lazy(() => import("@/components/books/BookReader"));
+const BooksIndex = lazy(() => import("@/pages/BooksPage"));
+const BookReader = lazy(() => import("@/pages/BookReaderPage"));
 const PortalApp = lazy(() => import("@/portal/PortalApp"));
 
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));

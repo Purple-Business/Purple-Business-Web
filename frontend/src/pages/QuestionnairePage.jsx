@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, MoreVertical } from "lucide-react";
+import { readStorageJson, writeStorageJson } from "@/lib/storage";
 import { CATEGORIES } from "@/components/questionnaire/questionnaireData";
 import BusinessBasicsModule from "@/components/questionnaire/modules/BusinessBasicsModule";
 import CustomersModule from "@/components/questionnaire/modules/CustomersModule";
@@ -50,11 +51,56 @@ const INITIAL_MODULE_DATA = {
 
 const INITIAL_COMPLETED = Object.fromEntries(CATEGORIES.map((c) => [c.id, false]));
 
+const QUESTIONNAIRE_STORAGE_KEY = "purple_business_questionnaire_state";
+const ONBOARDING_STORAGE_KEY = "purple_business_onboarding_progress";
+
+const DEFAULT_ROADMAP_MILESTONES = [
+  { step: 1, categoryId: "business-basics", status: "completed", label: "Business Basics" },
+  { step: 2, categoryId: "customers", status: "completed", label: "Customers" },
+  { step: 3, categoryId: "products-services", status: "completed", label: "Products & Services" },
+  { step: 4, categoryId: "marketing-sales", status: "locked", label: "Marketing & Sales" },
+];
+
+function readSavedQuestionnaireState() {
+  const saved = readStorageJson(QUESTIONNAIRE_STORAGE_KEY, null);
+  return {
+    moduleData: saved?.moduleData
+      ? { ...INITIAL_MODULE_DATA, ...saved.moduleData }
+      : INITIAL_MODULE_DATA,
+    completedMap: saved?.completedMap
+      ? { ...INITIAL_COMPLETED, ...saved.completedMap }
+      : INITIAL_COMPLETED,
+  };
+}
+
+function syncOnboardingMilestones(nextCompletedMap) {
+  const existing = readStorageJson(ONBOARDING_STORAGE_KEY, null);
+  const base = Array.isArray(existing) && existing.length === 4
+    ? existing
+    : DEFAULT_ROADMAP_MILESTONES.map(({ step, status, label }) => ({ step, status, label }));
+
+  const updated = base.map((item) => {
+    const def = DEFAULT_ROADMAP_MILESTONES.find((m) => m.step === item.step);
+    if (def && nextCompletedMap[def.categoryId]) {
+      return { ...item, status: "completed" };
+    }
+    return item;
+  });
+
+  writeStorageJson(ONBOARDING_STORAGE_KEY, updated);
+}
+
 export default function QuestionnairePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [activeCategory, setActiveCategory] = useState(null);
-  const [moduleData, setModuleData] = useState(INITIAL_MODULE_DATA);
-  const [completedMap, setCompletedMap] = useState(INITIAL_COMPLETED);
+  const [initialState] = useState(readSavedQuestionnaireState);
+  const [moduleData, setModuleData] = useState(initialState.moduleData);
+  const [completedMap, setCompletedMap] = useState(initialState.completedMap);
+
+  useEffect(() => {
+    writeStorageJson(QUESTIONNAIRE_STORAGE_KEY, { moduleData, completedMap });
+  }, [moduleData, completedMap]);
 
   const updateCategoryData = (categoryId, updater) => {
     setModuleData((prev) => ({
@@ -64,11 +110,14 @@ export default function QuestionnairePage() {
   };
 
   const handleFinish = (categoryId) => {
-    setCompletedMap((prev) => ({ ...prev, [categoryId]: true }));
+    const nextCompleted = { ...completedMap, [categoryId]: true };
+    setCompletedMap(nextCompleted);
+    syncOnboardingMilestones(nextCompleted);
     setActiveCategory(null);
   };
 
   const ActiveModuleComponent = activeCategory ? MODULE_REGISTRY[activeCategory.id] : null;
+  const returnPath = location.state?.from || "/business";
 
   return (
     <div className="min-h-screen bg-[#F6F5F2] text-[#0B0812] font-body flex flex-col items-center">
@@ -85,7 +134,7 @@ export default function QuestionnairePage() {
             <>
               <div className="px-5 pt-6 pb-2 flex items-center justify-between">
                 <button
-                  onClick={() => navigate("/")}
+                  onClick={() => navigate(returnPath)}
                   className="w-10 h-10 rounded-full bg-neutral-100/80 hover:bg-neutral-200/70 flex items-center justify-center text-neutral-800 transition-colors"
                   aria-label="Back"
                 >
