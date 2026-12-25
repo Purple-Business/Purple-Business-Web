@@ -1,4 +1,4 @@
-import BusinessOnboardingProgress from "@/components/business/onboarding/BusinessOnboardingProgress";
+import BusinessOnboardingProgress from "@/components/questionnaire/BusinessOnboardingProgress";
 
 export default function SetupJourney() {
   return <BusinessOnboardingProgress embedded />;

@@ -11,7 +11,6 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { AppRoutes } from "@/App";
 import DashboardLayout from "@/layouts/DashboardLayout";
-import BusinessPage from "@/pages/BusinessPage";
 import BooksPage from "@/pages/BooksPage";
 import BookReaderPage from "@/pages/BookReaderPage";
 import DashboardSectionPlaceholder from "@/components/navigation/DashboardSectionPlaceholder";
@@ -32,14 +31,13 @@ afterEach(() => {
   container.remove();
 });
 
-test("renders BusinessPage inside DashboardLayout with brand details modal trigger", async () => {
+test("renders DashboardSectionPlaceholder inside DashboardLayout", async () => {
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={["/business"]}>
+      <MemoryRouter initialEntries={["/tools"]}>
         <Routes>
           <Route element={<DashboardLayout />}>
-            <Route path="/business" element={<BusinessPage />} />
-            <Route path="/customer" element={<DashboardSectionPlaceholder title="Customer" />} />
+            <Route path="/tools" element={<DashboardSectionPlaceholder title="Tools" />} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -51,16 +49,7 @@ test("renders BusinessPage inside DashboardLayout with brand details modal trigg
   });
 
   expect(container.querySelector('[data-testid="desktop-dashboard-nav"]')).not.toBeNull();
-  expect(container.querySelector('[data-testid="business-hero-showcase"]')).not.toBeNull();
-  expect(container.querySelector('[data-testid="google-profile-card"]') || container.textContent.includes("Kairo Sushi")).toBeTruthy();
-
-  const trigger = container.querySelector('[data-testid="brand-details-trigger"]');
-  await act(async () => {
-    trigger.click();
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  });
-
-  expect(document.body.querySelector('[data-testid="brand-details-modal"]')).not.toBeNull();
+  expect(container.textContent).toContain("Tools");
 });
 
 test("renders BooksPage and BookReaderPage cleanly", () => {

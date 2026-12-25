@@ -109,16 +109,10 @@ npm start
 
 ## Screens & Features
 
-### Purple Business Dashboard (`/business`)
+### Purple Business Portal (`/business/*`)
 
-- **Business Showcase (`BusinessHeroShowcase`)**: Responsive brand dual-logo header and 3D storefront showcase with triggers for Brand Details.
-- **Brand Details Modal (`BrandDetailsModal`)**: Overlay modal displaying Business Name, Logo, Brand Colors, Typography, and discovery platforms (Storefront, Website, Zomato, Swiggy, Justdial) without shifting underlying dashboard scroll layout.
-- **Onboarding Progress (`BusinessOnboardingProgress`)**: Curved roadmap card with step statuses and navigation into `/questionnaire`.
-- **Google Business Profile (`GoogleProfileCard`)**: Live profile card, ratings/reviews preview modal, hours modal, interactive optimization score checklist, and locally persisted AI auto-reply/auto-update demo toggles.
-- **Purple Business Page (`PurpleBusinessPageCard`)**: Shareable page URL with clipboard copy, public page preview/editor demo dialogs, metrics, recommendation modals, and review QR standee modal.
-- **What You Sell (`WhatYouSellSection`)**: Responsive product carousel with empty-state Questionnaire prompt and product detail modals.
-- **Business Integrations (`BusinessIntegrationsSection`)**: Meta Business Suite workspace switcher alongside WhatsApp Business, Payments & QR Gateways, POS / Billing statistics, and Accounting & Tally setup dialogs.
-- **Search & Analytics (`SearchAnalyticsSection`)**: Google Search Console 28-day impressions chart & top queries, plus Google Analytics 4 stream card with copyable measurement ID.
+- **Merchant Overview (`portal/Welcome`)**: Brand banner, embedded onboarding progress card (`BusinessOnboardingProgress` -> `/questionnaire`), Google Business Profile highlights, Purple Business Page links, product catalog preview, Meta Suite switcher, and Search Console / GA4 cards.
+- **Merchant Detail Views (`portal/*`)**: Dedicated sub-routes for `/business/brand`, `/business/timings`, `/business/statistics`, `/business/reviews`, and `/business/photos`.
 - **Responsive Dashboard Navigation (`BottomNavigation`)**: Sticky desktop top bar and mobile bottom pill dock across `Business`, `Customer`, `Plan`, `Ads`, and `Tools`.
 
 ### Questionnaire (`/questionnaire`)
@@ -153,32 +147,36 @@ Purple-Business-Web/
 │   │   │   ├── app/
 │   │   │   │   ├── _references/legal/
 │   │   │   │   ├── business/
-│   │   │   │   │   ├── analytics/
-│   │   │   │   │   ├── brand-details/
 │   │   │   │   │   ├── catalog/
 │   │   │   │   │   ├── google-profile/
 │   │   │   │   │   ├── integrations/
-│   │   │   │   │   ├── purple-page/
 │   │   │   │   │   └── showcase/
+│   │   │   │   ├── customer-ai/
+│   │   │   │   ├── onboarding/
 │   │   │   │   └── questionnaire/
 │   │   │   ├── books/
 │   │   │   ├── brand/
-│   │   │   └── site/
+│   │   │   ├── site/
+│   │   │   └── video-ads/
 │   │   └── index.html
 │   ├── src/
 │   │   ├── __tests__/               # Jest + jsdom test suites
 │   │   ├── components/
 │   │   │   ├── books/               # 3D book component
-│   │   │   ├── business/            # Feature-scoped dashboard modules (UI, data, modals)
+│   │   │   ├── competitor-ads/      # Competitor ad search screens
+│   │   │   ├── customer-ai/         # Customer AI modules & modals
 │   │   │   ├── navigation/          # BottomNavigation & placeholder sections
-│   │   │   ├── questionnaire/       # 10 assessment modules, shared step shells, dataset
+│   │   │   ├── onboarding/          # Campaign onboarding screens
+│   │   │   ├── questionnaire/       # 10 assessment modules, Setup card, dataset
 │   │   │   ├── site/                # Marketing landing sections
-│   │   │   └── ui/                  # Active Radix/shadcn primitives (accordion, dialog, slider, sonner, switch)
+│   │   │   ├── ui/                  # Active Radix/shadcn primitives (accordion, dialog, slider, sonner)
+│   │   │   └── video-ads/           # Video ads studio screens & helpers
 │   │   ├── data/                    # Book content dataset
 │   │   ├── fonts/                   # Gilroy font files
 │   │   ├── layouts/                 # Route layouts (DashboardLayout)
-│   │   ├── lib/                     # Shared utilities (cn, clipboard, storage)
+│   │   ├── lib/                     # Shared utilities (cn, storage)
 │   │   ├── pages/                   # Route-level page components
+│   │   ├── portal/                  # Purple Business portal (/business/*)
 │   │   ├── App.js                   # Route definitions and Lenis setup
 │   │   ├── index.css                # Global styles & Tailwind layers
 │   │   ├── index.js                 # App entrypoint & QueryClientProvider
