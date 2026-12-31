@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   CheckCircle2,
   ChevronDown,
   LocateFixed,
@@ -12,9 +11,12 @@ import {
   ShieldCheck,
   Upload,
 } from "lucide-react";
+import ConnectGoogleBusiness from "@/components/onboarding/ConnectGoogleBusiness";
 import { readStorageJson, writeStorageJson } from "@/lib/storage";
 
 const STORAGE_KEY = "purple_business_signup";
+const GOOGLE_STATUS_KEY = "purple_business_google_status";
+const GOOGLE_SCREENS = { connected: "status", pending: "pending", verification: "verify" };
 const DEMO_OTP = "1234";
 const STEPS = ["Mobile OTP", "Business details", "Google Business", "Location"];
 const GOOGLE_BUSINESSES = [
@@ -131,9 +133,7 @@ export default function OnboardingPage() {
   const [businessName, setBusinessName] = useState(stored.businessName || "");
   const [logo, setLogo] = useState(stored.logo || "");
   const [googleConnected, setGoogleConnected] = useState(Boolean(stored.googleConnected));
-  const [googleSearch, setGoogleSearch] = useState("");
   const [selectedBusiness, setSelectedBusiness] = useState(stored.selectedBusiness || "");
-  const [businessNotListed, setBusinessNotListed] = useState(false);
   const [location, setLocation] = useState(stored.location || "");
   const [showMap, setShowMap] = useState(false);
   const [mapPin, setMapPin] = useState("");
@@ -152,10 +152,6 @@ export default function OnboardingPage() {
       completed: screen === "complete",
     });
   }, [businessName, logo, googleConnected, selectedBusiness, location, screen]);
-
-  const filteredBusinesses = GOOGLE_BUSINESSES.filter((business) =>
-    `${business.name} ${business.address}`.toLowerCase().includes(googleSearch.toLowerCase())
-  );
 
   const back = () => {
     setError("");
@@ -219,19 +215,6 @@ export default function OnboardingPage() {
     setScreen("google");
   };
 
-  const continueToLocation = () => {
-    if (!googleConnected) {
-      setError("Connect a Google account or choose that your business isn’t listed.");
-      return;
-    }
-    if (!businessNotListed && !selectedBusiness) {
-      setError("Choose a business listing, or select “My business isn’t listed”.");
-      return;
-    }
-    setError("");
-    setScreen("location");
-  };
-
   const useCurrentLocation = () => {
     setLocationError("");
     if (!navigator.geolocation) {
@@ -265,6 +248,7 @@ export default function OnboardingPage() {
 
   const restart = () => {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(GOOGLE_STATUS_KEY);
     window.localStorage.removeItem("purple_business_city_claim");
     window.localStorage.removeItem("purple_business_city_building");
     setMobile("");
@@ -272,9 +256,7 @@ export default function OnboardingPage() {
     setBusinessName("");
     setLogo("");
     setGoogleConnected(false);
-    setGoogleSearch("");
     setSelectedBusiness("");
-    setBusinessNotListed(false);
     setLocation("");
     setShowMap(false);
     setMapPin("");
@@ -361,9 +343,31 @@ export default function OnboardingPage() {
     );
   }
 
+  if (screen === "google") {
+    return (
+      <ConnectGoogleBusiness
+        businessName={businessName}
+        initialScreen={
+          googleConnected
+            ? GOOGLE_SCREENS[window.localStorage.getItem(GOOGLE_STATUS_KEY)] || "status"
+            : "search"
+        }
+        onBack={() => setScreen("business")}
+        onContinue={({ businessName: chosenName, address, status }) => {
+          setGoogleConnected(true);
+          setSelectedBusiness(chosenName);
+          if (address) setLocation((current) => current || address);
+          setError("");
+          setScreen("location");
+          window.localStorage.setItem(GOOGLE_STATUS_KEY, status);
+        }}
+      />
+    );
+  }
+
   return (
     <main className="flex h-[100dvh] items-center justify-center overflow-hidden bg-[#F7F6FA] px-4 py-3">
-      <StepFrame step={screen === "phone" || screen === "otp" ? 1 : screen === "business" ? 2 : screen === "google" ? 3 : 4} onBack={back}>
+      <StepFrame step={screen === "phone" || screen === "otp" ? 1 : screen === "business" ? 2 : 4} onBack={back}>
         {screen === "phone" && (
           <form onSubmit={sendCode} className="flex min-h-0 flex-1 flex-col">
             <PhoneArtwork />
@@ -487,95 +491,6 @@ export default function OnboardingPage() {
             {error && <p role="alert" className="mt-2 text-xs font-semibold text-red-600">{error}</p>}
             <div className="mt-auto pt-6">
               <PrimaryButton data-testid="business-continue" onClick={continueToGoogle}>
-                Continue <ArrowRight className="h-4 w-4" />
-              </PrimaryButton>
-            </div>
-          </div>
-        )}
-
-        {screen === "google" && (
-          <div className="flex min-h-0 flex-1 flex-col">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#6846E8]">Google Business</p>
-            <h1 className="mt-2 font-display text-[25px] font-bold leading-tight tracking-[-0.04em] text-[#171717]">
-              Connect your Google business
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-              Choose a business profile to help set up your Purple page.
-            </p>
-            {!googleConnected ? (
-              <div className="mt-7 rounded-2xl border border-neutral-200 p-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-100 bg-white text-lg font-bold">
-                    <span className="bg-gradient-to-r from-blue-500 via-red-500 to-yellow-500 bg-clip-text text-transparent">G</span>
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-neutral-800">Google Business Profile</p>
-                    <p className="mt-0.5 text-xs text-neutral-500">Find your existing business listing</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  data-testid="connect-google"
-                  onClick={() => { setGoogleConnected(true); setError(""); }}
-                  className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 text-sm font-bold text-neutral-700 transition hover:bg-neutral-50"
-                >
-                  <span className="font-bold text-[#4285F4]">G</span> Continue with Google
-                </button>
-                <p className="mt-3 text-center text-[10px] leading-relaxed text-neutral-400">
-                  Demo preview. Google sign-in and profile access are not connected.
-                </p>
-              </div>
-            ) : (
-              <>
-                <label htmlFor="google-search" className="mb-2 mt-6 text-xs font-bold text-neutral-700">Search businesses</label>
-                <div className="flex h-11 items-center gap-2 rounded-xl border border-neutral-200 px-3 focus-within:border-[#6846E8]">
-                  <Search className="h-4 w-4 shrink-0 text-neutral-400" />
-                  <input
-                    id="google-search"
-                    data-testid="google-business-search"
-                    value={googleSearch}
-                    onChange={(event) => setGoogleSearch(event.target.value)}
-                    placeholder="Search business name"
-                    className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none"
-                  />
-                </div>
-                <div className="mt-3 flex-1 space-y-2 overflow-y-auto">
-                  {filteredBusinesses.map((business) => (
-                    <button
-                      type="button"
-                      key={business.name}
-                      data-testid={`google-business-${business.name.toLowerCase().replace(/\s+/g, "-")}`}
-                      onClick={() => { setSelectedBusiness(business.name); setBusinessNotListed(false); setError(""); }}
-                      className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${selectedBusiness === business.name && !businessNotListed ? "border-[#6846E8] bg-[#F8F6FF]" : "border-neutral-200 hover:border-neutral-300"}`}
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F1F4] text-xs font-bold text-neutral-600">
-                        {business.name.slice(0, 1)}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-bold text-neutral-800">{business.name}</span>
-                        <span className="mt-0.5 block truncate text-[10px] text-neutral-500">{business.category} · {business.address}</span>
-                      </span>
-                      <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${selectedBusiness === business.name && !businessNotListed ? "border-[#6846E8] bg-[#6846E8] text-white" : "border-neutral-300"}`}>
-                        {selectedBusiness === business.name && !businessNotListed && <Check className="h-3 w-3" />}
-                      </span>
-                    </button>
-                  ))}
-                  {filteredBusinesses.length === 0 && <p className="py-5 text-center text-xs text-neutral-500">No demo listings match. Try another search or choose “My business isn’t listed”.</p>}
-                </div>
-                <button
-                  type="button"
-                  data-testid="business-not-listed"
-                  onClick={() => { setBusinessNotListed(true); setSelectedBusiness(""); setError(""); }}
-                  className={`mt-3 flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left text-xs font-semibold ${businessNotListed ? "border-[#6846E8] bg-[#F8F6FF] text-neutral-800" : "border-neutral-200 text-neutral-600"}`}
-                >
-                  <span className={`h-4 w-4 rounded-full border ${businessNotListed ? "border-[#6846E8] bg-[#6846E8] ring-2 ring-white ring-inset" : "border-neutral-300"}`} />
-                  My business isn&apos;t listed above
-                </button>
-              </>
-            )}
-            {error && <p role="alert" className="mt-2 text-xs font-semibold text-red-600">{error}</p>}
-            <div className="mt-auto pt-5">
-              <PrimaryButton data-testid="google-continue" onClick={continueToLocation}>
                 Continue <ArrowRight className="h-4 w-4" />
               </PrimaryButton>
             </div>
