@@ -5,10 +5,12 @@ import styles from './Sidebar.module.css';
 
 const NAV_ITEMS = [
   { path: '/business', label: 'Business Overview', icon: Home, badge: 'Live' },
-  { path: '/business/customer', label: 'Customers & Reviews', icon: Users },
-  { path: '/business/plan', label: 'Growth & Planning', icon: TrendingUp },
-  { path: '/business/ads', label: 'Campaigns & Ads', icon: Megaphone },
-  { path: '/business/tools', label: 'Integrations & Tools', icon: LayoutGrid },
+  { path: '/customer', label: 'Customers & Reviews', icon: Users },
+  { path: '/plan', label: 'Growth & Planning', icon: TrendingUp },
+  { path: '/ads', label: 'Campaigns & Ads', icon: Megaphone },
+  { path: '/tools', label: 'Integrations & Tools', icon: LayoutGrid },
+  { path: '/questionnaire', label: 'Questionnaire', icon: LayoutGrid },
+  { path: '/video-ads', label: 'Video Ads', icon: Megaphone },
   { path: '/business/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -22,9 +24,6 @@ export default function Sidebar() {
             <NavLink
               key={path}
               to={path}
-              onClick={(e) => {
-                if (path !== '/business') e.preventDefault();
-              }}
               className={({ isActive }) =>
                 `${styles.navLink} ${isActive ? styles.active : ''}`
               }
@@ -56,8 +55,7 @@ export default function Sidebar() {
           <div className={styles.progressFill} style={{ width: '21%' }} />
         </div>
         <NavLink
-          to="/business/plan"
-          onClick={(e) => e.preventDefault()}
+          to="/plan"
           className={styles.completeBtn}
         >
           <span>Complete Profile</span>

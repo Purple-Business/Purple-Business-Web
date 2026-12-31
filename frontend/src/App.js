@@ -11,8 +11,8 @@ import { VideoAdsFlow } from "@/components/site/VideoAdsFlow";
 import AdsSection from "@/pages/AdsSection";
 import { CampaignPlanner } from "@/components/site/CampaignPlanner";
 
-const BooksIndex = lazy(() => import("@/pages/BooksPage"));
-const BookReader = lazy(() => import("@/pages/BookReaderPage"));
+const BooksPage = lazy(() => import("@/pages/BooksPage"));
+const BookReaderPage = lazy(() => import("@/pages/BookReaderPage"));
 const PortalApp = lazy(() => import("@/portal/PortalApp"));
 
 const QuestionnairePage = lazy(() => import("@/pages/QuestionnairePage"));
@@ -80,7 +80,7 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/books"
           element={
             <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-              <BooksIndex />
+              <BooksPage />
             </Suspense>
           }
         />
@@ -88,7 +88,7 @@ export function AppRoutes({ businessName = "", onBusinessName = () => {} }) {
           path="/books/:slug"
           element={
             <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-              <BookReader />
+              <BookReaderPage />
             </Suspense>
           }
         />

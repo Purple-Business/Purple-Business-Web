@@ -118,6 +118,8 @@ export default function Statistics() {
     if (!isBackendMode()) return undefined;
     loadRangeData('today');
     return undefined;
+    // Run only on mount; reloading on customFrom/customTo changes would reset the range.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
